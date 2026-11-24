@@ -1,5 +1,7 @@
 # Santa Teresa — composição do concept_street
 
+**Task 2.13:** rua caótica com narração única, observações dos sete pontos entre cidade/quintal, roupas/objetos e rastros ramificados. As interações iniciais agora têm variantes de investigação. Controles, edição e validação: [STREET_HUB.md](STREET_HUB.md). Puzzles e recompensas continuam em 2.14–2.18.
+
 **Task 2.7:** a primeira chegada narrativa está ligada ao mapa: narração/tutorial únicos, objetivo, bonde, placa, janela e porta Sim/Ainda não com entrada na casa organizada. Controles, posições, retorno, preservação do mapa e pendência da gravação da risadinha: [CITY_ARRIVAL.md](CITY_ARRIVAL.md). F6 conserva a edição sem iniciar o roteiro; F5 percorre o fluxo do menu.
 
 Abra `santa_teresa_map.tscn` e pressione **F6**. A cena principal de `project.godot`, o térreo, o quarto e o quintal permanecem intactos.
@@ -20,6 +22,7 @@ A praça ocupa o centro, com duas árvores e banco; o bonde fica à esquerda; o 
 - `SpawnPoints`: chegada inicial e retorno da casa.
 - `PointsOfInterest`: posições atuais das futuras interações narrativas.
 - `Transitions/EnterHouse`: confirmação de entrada na casa.
+- `Transitions/ClimbGate`: acesso à ladeira caminhando para cima; retorno em `SpawnPoints/FromClimax`.
 - `GameplayHUD`: inventário e diálogos existentes, operados pelo teclado.
 
 As fachadas usam grade 32 × 32; os telhados modulares preservam os recortes nativos de 16 × 16. A câmera acompanha o Player, com limites de 1024 × 576, escala uniforme e filtro Nearest. A colisão de perímetro impede sair da área desenhada. O portão que lembrava degraus e as muretas diante da casa foram removidos, incluindo suas colisões: a calçada diante da entrada agora fica livre. A fachada continua sólida; os canteiros e a praça continuam transitáveis, bloqueando apenas troncos, banco e demais obstáculos.
@@ -57,20 +60,28 @@ O toldo tem cobertura, costuras e babado sombreado separados, além de placa com
 | Balcão da quitanda | (144, 536) |
 | Quitandeira | (144, 528) |
 | Passagem no bambuzal | (880, 544) |
-| Saída norte reservada à continuação | (512, 32) |
+| Saída norte / gatilho da ladeira | (512,56), subir; retorno em (512,144). |
 
-O marcador `WhirlwindBossSpawn` fica fora deste enquadramento, em (512, -96), como referência para uma futura continuação pela rua norte. Não há ladeira, terraço ou batalha implementados nesta composição. Varal, cavalo e porteira continuam no quintal.
+A rua norte liga a `saci_climax.tscn`, com ladeira, terraço, estado limpo/caótico e encontro por E. O marcador legado `WhirlwindBossSpawn`, em (512,-96), permanece sem uso e não define o spawn do novo mapa. Varal, cavalo e porteira continuam no quintal. A Task 2.19 acrescenta apenas gatilho/forma/referência e marcador à cidade, preservando os 497 blocos anteriores; detalhes em [CLIMAX_ACCESS.md](CLIMAX_ACCESS.md). A abertura da batalha e o retorno estão funcionais; turnos e resolução pertencem à Task 2.20.
 
 ## Assets e diferenças restantes da referência
 
 Os PNGs de produção e os templates não foram alterados. Calçada, meio-fio e postes usam SVGs modulares com formas alinhadas a pixels e paleta dos assets. O toldo listrado usa polígonos de pixel art editáveis na cena.
 
-Não foram localizados os seis grafites do concept: `MuralWall/Panel01` a `Panel06` são marcadores de encaixe, e o muro usa o PNG de reboco enviado. Também há diferenças entre os PNGs disponíveis e a referência nas telhas, nas copas das árvores e no bonde. A composição foi reproduzida com os recursos existentes; não é uma cópia pixel a pixel da ilustração. Os refinamentos necessários estão em [ASSETS_PENDENTES.md](../../assets/art/props/stage_01/street/ASSETS_PENDENTES.md).
+Em 23/11/2026, o muro foi substituído pelo PNG `assets/art/props/stage_01/mural/muro_vazio.png`, com tijolos e capeamento. Seus quatro segmentos mantêm a extensão horizontal e a colisão existentes. Os seis quadros e variantes de pintura também foram recebidos; sua integração narrativa nos marcadores `MuralWall/Panel01` a `Panel06` está funcional na Task 2.16 (ver [MURAL_INVESTIGATION.md](MURAL_INVESTIGATION.md)). Também há diferenças entre os PNGs disponíveis e a referência nas telhas, nas copas das árvores e no bonde. A composição foi reproduzida com os recursos existentes; não é uma cópia pixel a pixel da ilustração. Os refinamentos necessários estão em [ASSETS_PENDENTES.md](../../assets/art/props/stage_01/street/ASSETS_PENDENTES.md).
 
 ## Validação
+
+**Task 2.17:** jornais no bonde por E em (176,336), para cima, liberam confiança e página de 1917 após concluir a descrição. Gomo nativo em (872,548), sem corpo, é examinado da abertura em (880,552), para cima; libera página própria. Ler/Depois, releitura e recuperação preservam duas pistas únicas. Composições editáveis seguem os marcadores e não movem tiles/moitas/trilhos/colisões. Pulso do gomo e do quadro 2 vem do mesmo relógio. Contrato: [STREET_CLUES.md](STREET_CLUES.md).
+
+**Task 2.16 funcional:** seis pinturas reais e três escolhas do quadro 6 integradas, com textos completos, pista única, sincronismo com bambu e vento nativo pausado durante leitura. Cenas/física e PNGs originais preservados. Contrato: [MURAL_INVESTIGATION.md](MURAL_INVESTIGATION.md).
+
+A Task 2.15 usa a área existente de `NarrativeInteractions/PlazaBench` para observar o banco e investigar o cachimbo/fumo compartilhado com a casa. E a partir de (512,416), para cima; Guardar/Deixar, memória/página únicas e descrição de banco vazio após coleta/consumo. Visual/fumaça são filhos não físicos do banco. Nenhum tile, prop físico ou spawn foi movido. Contrato: [PLAZA_PIPE.md](PLAZA_PIPE.md).
 
 `tests/test_city_navigation.gd` verifica recortes e camadas, o layout atual, iluminação, câmera, caminhos reais até todos os pontos com a colisão do Player, ausência de bloqueios invisíveis na antiga mureta e no portão, conversa com a quitandeira por input, oclusão pelo balcão, confirmação de saída da casa e ida/volta preservando o estado.
 
 ```bash
 godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 ```
+
+**Task 2.18 funcional:** Quitandeira existente em idle_down, atrás do balcão, com E em (144,560) olhando para cima. Psiu! Ele foi embora?, dois ramos, história do fubá/pão e receita completa da avó. Confiança por muro OU bonde libera uma única peneira após confirmar toda a fala de entrega; cancelar permite voltar. Combinar continua na UI existente, sem nova receita ou inventário. **393/393 testes**, 27 scripts e 12.663 asserts, sem erros ou warnings de execução; **18/18 novos e 88/88 direcionados**. Nenhuma cena/colisão foi alterada. Contrato: [VENDOR_INVESTIGATION.md](VENDOR_INVESTIGATION.md).

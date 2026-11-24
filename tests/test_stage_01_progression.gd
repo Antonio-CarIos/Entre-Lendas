@@ -86,7 +86,7 @@ func test_interrupted_arrival_is_represented_without_false_completion() -> void:
 func test_initial_tram_sign_and_window_are_reachable_by_e_without_investigation_rewards() -> void:
 	await _live_city(true)
 	var positions: Dictionary[StringName, Vector2] = {
-		&"city.tram": Vector2(176, 352), &"city.sign": Vector2(624, 464), &"city.window": Vector2(792, 370)}
+		&"city.tram": Vector2(176, 336), &"city.sign": Vector2(624, 464), &"city.window": Vector2(792, 370)}
 	for id: StringName in positions:
 		await _approach(positions[id], Vector2.UP)
 		assert_true(_feet_clear(_player, _player.position), String(id))
@@ -237,7 +237,7 @@ func test_return_to_city_keeps_progress_and_uses_ordinary_door_without_repeating
 	assert_true(_player.movement_enabled)
 
 
-func test_later_phase_disables_initial_clue_variants_and_early_vendor_never_grants_sieve() -> void:
+func test_later_phase_replaces_initial_variants_and_early_vendor_never_grants_sieve() -> void:
 	await _live_city(true)
 	await _approach(Vector2(144, 560), Vector2.UP)
 	await _tap(KEY_E)
@@ -246,12 +246,15 @@ func test_later_phase_disables_initial_clue_variants_and_early_vendor_never_gran
 	await _tap(KEY_E)
 	assert_false(WorldState.inventory.has_item(&"peneira"))
 	assert_eq(WorldState.stage01.climax_attempts, 0)
-	assert_eq(_city.get_node("Transitions").get_child_count(), 1)
+	assert_is(_city.get_node("Transitions/EnterHouse"), ThresholdDoor)
+	assert_is(_city.get_node("Transitions/ClimbGate"), ClimaxGate)
 	for phase: StringName in Stage01State.PHASES.slice(2, 7):
 		assert_true(WorldState.stage01.advance_to(phase))
 	await wait_physics_frames(3)
 	for name_value: String in ["Tram", "StreetSign", "HouseWindow"]:
-		assert_false((_city.get_node("NarrativeInteractions/" + name_value) as Area2D).monitorable)
+		var area: HubObservation = _city.get_node("NarrativeInteractions/" + name_value) as HubObservation
+		assert_true(area.monitorable)
+		assert_true(String(area.entry_id).begins_with("hub."))
 	assert_null((_city.get_node("Transitions/EnterHouse") as SceneDoor).narrative)
 	assert_eq(WorldState.stage01.phase, &"scene_7_street_hub")
 	assert_true(WorldState.stage01.get_unlocked_clues().is_empty())

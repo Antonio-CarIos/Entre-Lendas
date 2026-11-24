@@ -50,6 +50,11 @@ func test_city_matches_concept_layout_and_uses_editable_production_assets() -> v
 			assert_true(Rect2i(Vector2i.ZERO,Vector2i(source.texture.get_size())).encloses(source.get_tile_texture_region(layer.get_cell_atlas_coords(cell))))
 	for node: Node in city.find_children("*", "Sprite2D", true, false):
 		var sprite: Sprite2D = node as Sprite2D
+		if sprite.texture == null:
+			# Slots condicionais do mural só aparecem após receber arte válida.
+			assert_is(sprite.get_parent(), MuralPanel)
+			assert_false(sprite.is_visible_in_tree())
+			continue
 		assert_not_null(sprite.texture)
 		if sprite.region_enabled:
 			assert_true(Rect2(Vector2.ZERO,sprite.texture.get_size()).encloses(sprite.region_rect))
@@ -175,7 +180,7 @@ func test_mural_uses_real_wall_bamboo_uses_real_assets_and_market_has_fruit_crat
 	var city: Node2D = CITY.instantiate() as Node2D
 	add_child_autofree(city)
 	var wall: StaticBody2D = city.get_node("YSortRoot/SharedProps/MuralWall") as StaticBody2D
-	assert_eq(wall.find_children("*","Sprite2D",true,false).size(),4)
+	assert_eq(wall.find_children("*","Sprite2D",false,false).size(),4)
 	for index: int in range(1,7):
 		assert_is(wall.get_node("Panel%02d" % index),Marker2D)
 	var bamboo: Node2D = city.get_node("YSortRoot/SharedProps/BambooGrove") as Node2D

@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dhy2ycp60b1oe" path="res://assets/art/tilesets/stage_01/street/colonial_structure.png" id="10_27h3o"]
 [ext_resource type="Texture2D" uid="uid://boxmgcn3rshje" path="res://assets/art/tilesets/stage_01/street/colonial_roofs_brown.png" id="11_x67hl"]
 [ext_resource type="Texture2D" uid="uid://blip1n7rs33jf" path="res://assets/art/props/stage_01/street/colonial_props_atlas.png" id="12_uck1s"]
-[ext_resource type="Texture2D" uid="uid://vrw4t4phc88n" path="res://assets/art/props/stage_01/street/long_weathered_colonial_plaste.png" id="13_yjspv"]
+[ext_resource type="Texture2D" uid="uid://bryt28gtx63h1" path="res://assets/art/props/stage_01/mural/muro_vazio.png" id="13_yjspv"]
 [ext_resource type="Texture2D" uid="uid://nnb7favi2an8" path="res://assets/art/props/stage_01/forest/tree_01.png" id="14_ncoq7"]
 [ext_resource type="Texture2D" uid="uid://bld1oea3w5rq3" path="res://assets/art/props/stage_01/street/banco_praca.png" id="15_g8xx4"]
 [ext_resource type="Texture2D" uid="uid://k1ybrcynqd87" path="res://assets/art/props/stage_01/street/bonde_santa_teresa.png" id="16_nc5y1"]
@@ -23,9 +23,24 @@
 [ext_resource type="PackedScene" path="res://components/transitions/threshold_door.tscn" id="23_25eo5"]
 [ext_resource type="PackedScene" path="res://ui/gameplay_hud.tscn" id="25_e66er"]
 [ext_resource type="FontFile" uid="uid://moj1gsku41sy" path="res://assets/fonts/entre_lendas_pixel.fnt" id="27_pixel_font"]
-[ext_resource type="Script" uid="uid://bsppxxe5dqhcf" path="res://components/interactables/dialogue_interactable.gd" id="city_interactable"]
+[ext_resource type="Script" uid="uid://ddjspgdu0b76s" path="res://components/environment/bench_pipe_visual.gd" id="bench_visual"]
 [ext_resource type="Resource" uid="uid://bhj4nki7yj2p1" path="res://core/dialogue/stage_01/stage_01_script.tres" id="city_story"]
+[ext_resource type="Script" uid="uid://c4hyp2smcvmno" path="res://components/transitions/climax_gate.gd" id="climax_gate"]
+[ext_resource type="PackedScene" path="res://components/environment/cracked_bamboo.tscn" id="cracked_bamboo"]
+[ext_resource type="Script" uid="uid://cdg3wljcvelbc" path="res://components/environment/footprint_trail_2d.gd" id="footprint_trail"]
+[ext_resource type="PackedScene" path="res://components/environment/hanging_shirt.tscn" id="hanging_shirt"]
+[ext_resource type="Texture2D" uid="uid://5kxdbtho7raa" path="res://assets/art/props/stage_01/house/house_furniture_atlas.png" id="hub_furniture"]
+[ext_resource type="Script" uid="uid://5rxrnlyqdaic" path="res://components/interactables/hub_observation.gd" id="hub_observation"]
+[ext_resource type="Script" uid="uid://kn07510ylaj4" path="res://components/environment/hub_chaos_visual.gd" id="hub_visual"]
+[ext_resource type="Resource" uid="uid://dpys6ukuf8uf3" path="res://core/dialogue/stage_01/mural_art.tres" id="mural_art"]
+[ext_resource type="Script" uid="uid://321b4c3vp11d" path="res://components/interactables/mural_investigation.gd" id="mural_investigation"]
+[ext_resource type="PackedScene" path="res://components/interactables/mural_panel.tscn" id="mural_panel"]
+[ext_resource type="Texture2D" uid="uid://bnb615wa5ngec" path="res://assets/art/items/stage_01/cachimbo_fumo.png" id="pipe_icon"]
+[ext_resource type="Shader" uid="uid://3gepxncan77s" path="res://assets/shaders/collectible_shine.gdshader" id="pipe_shine"]
+[ext_resource type="Script" uid="uid://qwx7584uoe1r" path="res://components/interactables/plaza_bench_investigation.gd" id="plaza_bench"]
 [ext_resource type="Script" uid="uid://c47x6hiqf6u8k" path="res://components/camera/room_camera.gd" id="story_camera"]
+[ext_resource type="Script" uid="uid://c3u7bprbvjtl2" path="res://components/interactables/street_clue_observation.gd" id="street_clue"]
+[ext_resource type="PackedScene" path="res://components/environment/tram_newspapers.tscn" id="tram_newspapers"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8mkip"]
 texture = ExtResource("2_ahgux")
@@ -2523,6 +2538,14 @@ size = Vector2(20, 14)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qxw0y"]
 size = Vector2(54, 14)
 
+[sub_resource type="ShaderMaterial" id="PipeShine"]
+shader = ExtResource("pipe_shine")
+shader_parameter/shine_light = Color(0.960784, 0.921569, 0.839216, 1)
+shader_parameter/shine_gold = Color(0.878431, 0.658824, 0.27451, 1)
+shader_parameter/period = 3.5
+shader_parameter/sweep_duration = 0.7
+shader_parameter/band_width = 0.14
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ycvnx"]
 size = Vector2(144, 20)
 
@@ -2595,6 +2618,9 @@ size = Vector2(32, 576)
 [sub_resource type="RectangleShape2D" id="HouseEntranceShape"]
 size = Vector2(40, 16)
 
+[sub_resource type="RectangleShape2D" id="ClimbGateReach"]
+size = Vector2(80, 80)
+
 [sub_resource type="RectangleShape2D" id="CityTramReach"]
 size = Vector2(128, 20)
 
@@ -2603,6 +2629,9 @@ size = Vector2(40, 20)
 
 [sub_resource type="RectangleShape2D" id="CityWindowReach"]
 size = Vector2(48, 20)
+
+[sub_resource type="CircleShape2D" id="HubReach"]
+radius = 18.0
 
 [node name="SantaTeresaMap" type="Node2D" unique_id=1484105154]
 texture_filter = 1
@@ -3226,28 +3255,32 @@ position = Vector2(208, -11)
 shape = SubResource("RectangleShape2D_t430o")
 
 [node name="Wall0" type="Sprite2D" parent="YSortRoot/SharedProps/MuralWall" unique_id=536775116]
-position = Vector2(60, -34)
+position = Vector2(60, -39)
+scale = Vector2(2, 2)
 texture = ExtResource("13_yjspv")
 region_enabled = true
-region_rect = Rect2(3, 39, 120, 67)
+region_rect = Rect2(2, 13, 60, 39)
 
 [node name="Wall1" type="Sprite2D" parent="YSortRoot/SharedProps/MuralWall" unique_id=2075868590]
-position = Vector2(180, -34)
+position = Vector2(180, -39)
+scale = Vector2(2, 2)
 texture = ExtResource("13_yjspv")
 region_enabled = true
-region_rect = Rect2(3, 39, 120, 67)
+region_rect = Rect2(2, 13, 60, 39)
 
 [node name="Wall2" type="Sprite2D" parent="YSortRoot/SharedProps/MuralWall" unique_id=1716249178]
-position = Vector2(300, -34)
+position = Vector2(300, -39)
+scale = Vector2(2, 2)
 texture = ExtResource("13_yjspv")
 region_enabled = true
-region_rect = Rect2(3, 39, 120, 67)
+region_rect = Rect2(2, 13, 60, 39)
 
 [node name="Wall3" type="Sprite2D" parent="YSortRoot/SharedProps/MuralWall" unique_id=1719620491]
-position = Vector2(420, -34)
+position = Vector2(420, -39)
+scale = Vector2(2, 2)
 texture = ExtResource("13_yjspv")
 region_enabled = true
-region_rect = Rect2(3, 39, 120, 67)
+region_rect = Rect2(2, 13, 60, 39)
 
 [node name="Panel01" type="Marker2D" parent="YSortRoot/SharedProps/MuralWall" unique_id=1129911752]
 position = Vector2(36, -30)
@@ -3272,6 +3305,30 @@ metadata/reserved_footprint = Rect2(-20, -24, 40, 48)
 [node name="Panel06" type="Marker2D" parent="YSortRoot/SharedProps/MuralWall" unique_id=815181941]
 position = Vector2(316, -30)
 metadata/reserved_footprint = Rect2(-20, -24, 40, 48)
+
+[node name="MuralInvestigation" type="Node2D" parent="YSortRoot/SharedProps/MuralWall" unique_id=1924096407]
+script = ExtResource("mural_investigation")
+art = ExtResource("mural_art")
+wall_path = NodePath("..")
+overview_path = NodePath("../../../../NarrativeInteractions/Mural")
+hud_path = NodePath("../../../../GameplayHUD")
+
+[node name="Panel01" parent="YSortRoot/SharedProps/MuralWall/MuralInvestigation" unique_id=133107917 instance=ExtResource("mural_panel")]
+
+[node name="Panel02" parent="YSortRoot/SharedProps/MuralWall/MuralInvestigation" unique_id=201540715 instance=ExtResource("mural_panel")]
+panel_index = 2
+
+[node name="Panel03" parent="YSortRoot/SharedProps/MuralWall/MuralInvestigation" unique_id=1810034475 instance=ExtResource("mural_panel")]
+panel_index = 3
+
+[node name="Panel04" parent="YSortRoot/SharedProps/MuralWall/MuralInvestigation" unique_id=290411668 instance=ExtResource("mural_panel")]
+panel_index = 4
+
+[node name="Panel05" parent="YSortRoot/SharedProps/MuralWall/MuralInvestigation" unique_id=1752796505 instance=ExtResource("mural_panel")]
+panel_index = 5
+
+[node name="Panel06" parent="YSortRoot/SharedProps/MuralWall/MuralInvestigation" unique_id=812204507 instance=ExtResource("mural_panel")]
+panel_index = 6
 
 [node name="PlazaTreeLeft" type="StaticBody2D" parent="YSortRoot/SharedProps" unique_id=493929636]
 position = Vector2(464, 280)
@@ -3332,6 +3389,18 @@ texture = ExtResource("15_g8xx4")
 region_enabled = true
 region_rect = Rect2(0, 12, 64, 44)
 
+[node name="BenchPipe" type="Node2D" parent="YSortRoot/SharedProps/PlazaBench" unique_id=1512641167]
+visible = false
+texture_filter = 1
+position = Vector2(-10, -18)
+script = ExtResource("bench_visual")
+anchor_path = NodePath("../../../../PointsOfInterest/PlazaBench")
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/SharedProps/PlazaBench/BenchPipe" unique_id=2080470606]
+material = SubResource("PipeShine")
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("pipe_icon")
+
 [node name="Tram" type="StaticBody2D" parent="YSortRoot/SharedProps" unique_id=1186772573]
 position = Vector2(176, 316)
 collision_mask = 2
@@ -3346,6 +3415,9 @@ scale = Vector2(1.5, 1.4)
 texture = ExtResource("16_nc5y1")
 region_enabled = true
 region_rect = Rect2(2, 27, 104, 75)
+
+[node name="Newspapers" parent="YSortRoot/SharedProps/Tram" unique_id=1357342623 instance=ExtResource("tram_newspapers")]
+anchor_path = NodePath("../../../../PointsOfInterest/Tram")
 
 [node name="StreetLamp00" type="StaticBody2D" parent="YSortRoot/SharedProps" unique_id=1009408517]
 position = Vector2(456, 124)
@@ -4026,6 +4098,79 @@ text = "RUA DO SACI"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="StreetChaos" type="Node2D" parent="YSortRoot" unique_id=1721533131]
+visible = false
+y_sort_enabled = true
+
+[node name="LaundryWest" type="Node2D" parent="YSortRoot/StreetChaos" unique_id=1483307919]
+z_index = 2
+position = Vector2(400, 328)
+script = ExtResource("hub_visual")
+anchor_path = NodePath("../../SharedProps/StreetLamp02")
+anchor_offset = Vector2(0, -80)
+motion = Vector2(1, 1)
+phase_offset = 1.3
+
+[node name="Shirt" parent="YSortRoot/StreetChaos/LaundryWest" unique_id=329672720 instance=ExtResource("hanging_shirt")]
+
+[node name="LaundryEast" type="Node2D" parent="YSortRoot/StreetChaos" unique_id=1309463667]
+z_index = 2
+position = Vector2(624, 328)
+script = ExtResource("hub_visual")
+anchor_path = NodePath("../../SharedProps/StreetLamp03")
+anchor_offset = Vector2(0, -80)
+motion = Vector2(1, 1)
+phase_offset = 1.3
+
+[node name="Shirt" parent="YSortRoot/StreetChaos/LaundryEast" unique_id=649703153 instance=ExtResource("hanging_shirt")]
+modulate = Color(0.74, 0.65, 0.76, 1)
+
+[node name="LaundryNorth" type="Node2D" parent="YSortRoot/StreetChaos" unique_id=891300322]
+z_index = 2
+position = Vector2(568, 44)
+script = ExtResource("hub_visual")
+anchor_path = NodePath("../../SharedProps/StreetLamp01")
+anchor_offset = Vector2(0, -80)
+motion = Vector2(1, 1)
+phase_offset = 1.3
+
+[node name="Shirt" parent="YSortRoot/StreetChaos/LaundryNorth" unique_id=150232409 instance=ExtResource("hanging_shirt")]
+modulate = Color(0.77, 0.86, 0.77, 1)
+
+[node name="FloatingPot" type="Node2D" parent="YSortRoot/StreetChaos" unique_id=707781731]
+z_index = 2
+position = Vector2(548, 344)
+script = ExtResource("hub_visual")
+anchor_path = NodePath("../../../PointsOfInterest/PlazaBench")
+anchor_offset = Vector2(36, -40)
+motion = Vector2(0, 3)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/StreetChaos/FloatingPot" unique_id=312601063]
+texture = ExtResource("hub_furniture")
+region_enabled = true
+region_rect = Rect2(4, 611, 24, 28)
+
+[node name="FloatingCrate" type="Node2D" parent="YSortRoot/StreetChaos" unique_id=269741030]
+z_index = 2
+position = Vector2(256, 480)
+script = ExtResource("hub_visual")
+anchor_path = NodePath("../../../PointsOfInterest/Quitanda")
+anchor_offset = Vector2(112, -56)
+phase_offset = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/StreetChaos/FloatingCrate" unique_id=504349850]
+texture = ExtResource("20_385ji")
+
+[node name="MisplacedCushion" type="Sprite2D" parent="YSortRoot/StreetChaos" unique_id=1055192067]
+position = Vector2(464, 440)
+texture = ExtResource("hub_furniture")
+region_enabled = true
+region_rect = Rect2(576, 1760, 32, 32)
+
+[node name="CrackedBamboo" parent="YSortRoot" unique_id=1142333066 instance=ExtResource("cracked_bamboo")]
+position = Vector2(872, 548)
+anchor_path = NodePath("../SharedProps/BambooGrove/CrackedBambooSpawn")
+
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=2072283520]
 
 [node name="PlayerEntrySpawn" type="Marker2D" parent="SpawnPoints" unique_id=2070245575]
@@ -4034,6 +4179,10 @@ metadata/facing_direction = Vector2(0, -1)
 
 [node name="FromHouseInterior" type="Marker2D" parent="SpawnPoints" unique_id=512439977]
 position = Vector2(856, 368)
+metadata/facing_direction = Vector2(0, 1)
+
+[node name="FromClimax" type="Marker2D" parent="SpawnPoints" unique_id=76941630]
+position = Vector2(512, 144)
 metadata/facing_direction = Vector2(0, 1)
 
 [node name="PointsOfInterest" type="Node2D" parent="." unique_id=1842525697]
@@ -4079,6 +4228,16 @@ question = "Deseja entrar na casa?"
 [node name="CollisionShape2D" parent="Transitions/EnterHouse" index="0"]
 shape = SubResource("HouseEntranceShape")
 
+[node name="ClimbGate" type="Area2D" parent="Transitions" unique_id=1414131767]
+position = Vector2(512, 56)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("climax_gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transitions/ClimbGate" unique_id=1034594155]
+shape = SubResource("ClimbGateReach")
+
 [node name="GameplayHUD" parent="." unique_id=315481279 instance=ExtResource("25_e66er")]
 player_path = NodePath("../YSortRoot/Player")
 
@@ -4089,7 +4248,11 @@ position = Vector2(176, 326)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("city_interactable")
+script = ExtResource("street_clue")
+anchor_path = NodePath("../../PointsOfInterest/Tram")
+anchor_offset = Vector2(0, 18)
+hub_entry_id = &"hub.tram"
+early_entry_id = &"city.tram"
 narrative = ExtResource("city_story")
 entry_id = &"city.tram"
 
@@ -4101,7 +4264,10 @@ position = Vector2(624, 432)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("city_interactable")
+script = ExtResource("hub_observation")
+anchor_path = NodePath("../../PointsOfInterest/StreetSign")
+hub_entry_id = &"hub.sign"
+early_entry_id = &"city.sign"
 narrative = ExtResource("city_story")
 entry_id = &"city.sign"
 
@@ -4113,12 +4279,164 @@ position = Vector2(792, 338)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("city_interactable")
+script = ExtResource("hub_observation")
+anchor_path = NodePath("../../PointsOfInterest/HouseWindow")
+anchor_offset = Vector2(0, 30)
+hub_entry_id = &"hub.window"
+early_entry_id = &"city.window"
 narrative = ExtResource("city_story")
 entry_id = &"city.window"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NarrativeInteractions/HouseWindow" unique_id=535321569]
 shape = SubResource("CityWindowReach")
+
+[node name="PlazaBench" type="Area2D" parent="NarrativeInteractions" unique_id=803886434]
+position = Vector2(512, 396)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("plaza_bench")
+anchor_path = NodePath("../../PointsOfInterest/PlazaBench")
+anchor_offset = Vector2(0, 12)
+hub_entry_id = &"hub.plaza"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NarrativeInteractions/PlazaBench" unique_id=1989582368]
+shape = SubResource("HubReach")
+
+[node name="Mural" type="Area2D" parent="NarrativeInteractions" unique_id=1390070823]
+position = Vector2(800, 168)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("hub_observation")
+anchor_path = NodePath("../../PointsOfInterest/Mural")
+anchor_offset = Vector2(0, 8)
+hub_entry_id = &"hub.mural"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NarrativeInteractions/Mural" unique_id=284794055]
+shape = SubResource("HubReach")
+
+[node name="BambooGrove" type="Area2D" parent="NarrativeInteractions" unique_id=719382379]
+position = Vector2(880, 520)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("street_clue")
+at_bamboo = true
+anchor_path = NodePath("../../PointsOfInterest/BambooGrove")
+anchor_offset = Vector2(0, -24)
+hub_entry_id = &"hub.bamboo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NarrativeInteractions/BambooGrove" unique_id=362186467]
+shape = SubResource("HubReach")
+
+[node name="NorthStreet" type="Area2D" parent="NarrativeInteractions" unique_id=1815793057]
+position = Vector2(512, 52)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("hub_observation")
+anchor_path = NodePath("../../PointsOfInterest/SlopeGate")
+anchor_offset = Vector2(0, 20)
+hub_entry_id = &"hub.north"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NarrativeInteractions/NorthStreet" unique_id=783131617]
+shape = SubResource("HubReach")
+
+[node name="Footprints" type="Node2D" parent="." unique_id=1017576324]
+visible = false
+z_index = -1
+texture_filter = 1
+
+[node name="BambooRoute" type="Node2D" parent="Footprints" unique_id=236327253]
+script = ExtResource("footprint_trail")
+marker_paths = Array[NodePath]([NodePath("../../SpawnPoints/FromHouseInterior"), NodePath("../../TrailMarkers/Point856Y552"), NodePath("../../TrailMarkers/Point880Y552")])
+
+[node name="MarketRoute" type="Node2D" parent="Footprints" unique_id=2001011271]
+script = ExtResource("footprint_trail")
+marker_paths = Array[NodePath]([NodePath("../../SpawnPoints/FromHouseInterior"), NodePath("../../TrailMarkers/Point856Y504"), NodePath("../../TrailMarkers/Point368Y504"), NodePath("../../TrailMarkers/Point368Y560"), NodePath("../../TrailMarkers/Point144Y560")])
+
+[node name="MuralRoute" type="Node2D" parent="Footprints" unique_id=1303309717]
+script = ExtResource("footprint_trail")
+marker_paths = Array[NodePath]([NodePath("../../SpawnPoints/FromHouseInterior"), NodePath("../../TrailMarkers/Point856Y360"), NodePath("../../TrailMarkers/Point720Y360"), NodePath("../../TrailMarkers/Point720Y184"), NodePath("../../TrailMarkers/Point800Y184")])
+
+[node name="NorthRoute" type="Node2D" parent="Footprints" unique_id=1530727944]
+script = ExtResource("footprint_trail")
+marker_paths = Array[NodePath]([NodePath("../../SpawnPoints/FromHouseInterior"), NodePath("../../TrailMarkers/Point856Y360"), NodePath("../../TrailMarkers/Point720Y360"), NodePath("../../TrailMarkers/Point720Y184"), NodePath("../../TrailMarkers/Point592Y184"), NodePath("../../TrailMarkers/Point592Y48"), NodePath("../../TrailMarkers/Point512Y48")])
+
+[node name="SquareRoute" type="Node2D" parent="Footprints" unique_id=1789988475]
+script = ExtResource("footprint_trail")
+marker_paths = Array[NodePath]([NodePath("../../SpawnPoints/FromHouseInterior"), NodePath("../../TrailMarkers/Point856Y400"), NodePath("../../TrailMarkers/Point600Y400"), NodePath("../../TrailMarkers/Point600Y416"), NodePath("../../TrailMarkers/Point512Y416")])
+
+[node name="TramRoute" type="Node2D" parent="Footprints" unique_id=131498655]
+script = ExtResource("footprint_trail")
+marker_paths = Array[NodePath]([NodePath("../../SpawnPoints/FromHouseInterior"), NodePath("../../TrailMarkers/Point552Y368"), NodePath("../../TrailMarkers/Point552Y336"), NodePath("../../TrailMarkers/Point176Y336")])
+
+[node name="TrailMarkers" type="Node2D" parent="." unique_id=1665636979]
+
+[node name="Point144Y560" type="Marker2D" parent="TrailMarkers" unique_id=748909138]
+position = Vector2(144, 560)
+
+[node name="Point176Y336" type="Marker2D" parent="TrailMarkers" unique_id=603093935]
+position = Vector2(176, 336)
+
+[node name="Point368Y504" type="Marker2D" parent="TrailMarkers" unique_id=1262952636]
+position = Vector2(368, 504)
+
+[node name="Point368Y560" type="Marker2D" parent="TrailMarkers" unique_id=1896911616]
+position = Vector2(368, 560)
+
+[node name="Point512Y48" type="Marker2D" parent="TrailMarkers" unique_id=1827563671]
+position = Vector2(512, 48)
+
+[node name="Point512Y416" type="Marker2D" parent="TrailMarkers" unique_id=1125351416]
+position = Vector2(512, 416)
+
+[node name="Point552Y336" type="Marker2D" parent="TrailMarkers" unique_id=366583992]
+position = Vector2(552, 336)
+
+[node name="Point552Y368" type="Marker2D" parent="TrailMarkers" unique_id=1337465910]
+position = Vector2(552, 368)
+
+[node name="Point592Y48" type="Marker2D" parent="TrailMarkers" unique_id=1967673686]
+position = Vector2(592, 48)
+
+[node name="Point592Y184" type="Marker2D" parent="TrailMarkers" unique_id=104706482]
+position = Vector2(592, 184)
+
+[node name="Point600Y400" type="Marker2D" parent="TrailMarkers" unique_id=828731919]
+position = Vector2(600, 400)
+
+[node name="Point600Y416" type="Marker2D" parent="TrailMarkers" unique_id=2102860344]
+position = Vector2(600, 416)
+
+[node name="Point720Y184" type="Marker2D" parent="TrailMarkers" unique_id=303267603]
+position = Vector2(720, 184)
+
+[node name="Point720Y360" type="Marker2D" parent="TrailMarkers" unique_id=1338076541]
+position = Vector2(720, 360)
+
+[node name="Point800Y184" type="Marker2D" parent="TrailMarkers" unique_id=498427643]
+position = Vector2(800, 184)
+
+[node name="Point856Y360" type="Marker2D" parent="TrailMarkers" unique_id=300629791]
+position = Vector2(856, 360)
+
+[node name="Point856Y400" type="Marker2D" parent="TrailMarkers" unique_id=82230]
+position = Vector2(856, 400)
+
+[node name="Point856Y504" type="Marker2D" parent="TrailMarkers" unique_id=818875902]
+position = Vector2(856, 504)
+
+[node name="Point856Y552" type="Marker2D" parent="TrailMarkers" unique_id=634120810]
+position = Vector2(856, 552)
+
+[node name="Point880Y552" type="Marker2D" parent="TrailMarkers" unique_id=1796764968]
+position = Vector2(880, 552)
 
 [editable path="YSortRoot/Player"]
 [editable path="Transitions/EnterHouse"]
