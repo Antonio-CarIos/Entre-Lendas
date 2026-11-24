@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="Stage01Narrative" format=3 uid="uid://ou5fok7l874h"]
+
+[ext_resource type="Script" uid="uid://r163n7pae7xh" path="res://core/dialogue/stage_01_narrative.gd" id="catalog"]
+[ext_resource type="Script" uid="uid://bel3mwf20p1io" path="res://core/dialogue/dialogue_choice_data.gd" id="choice"]
+[ext_resource type="Script" uid="uid://ciqmwomyuvipd" path="res://core/dialogue/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="Panel1"]
+script = ExtResource("choice")
+id = &"panel_1"
+label = "Quadro 1"
+next_id = &"mural.panel_1"
+condition_id = &"mural.panel_1_ready"
+
+[sub_resource type="Resource" id="Panel2"]
+script = ExtResource("choice")
+id = &"panel_2"
+label = "Quadro 2"
+next_id = &"mural.panel_2"
+condition_id = &"mural.panel_2_ready"
+
+[sub_resource type="Resource" id="Panel3"]
+script = ExtResource("choice")
+id = &"panel_3"
+label = "Quadro 3"
+next_id = &"mural.panel_3"
+condition_id = &"mural.panel_3_ready"
+
+[sub_resource type="Resource" id="Panel4"]
+script = ExtResource("choice")
+id = &"panel_4"
+label = "Quadro 4"
+next_id = &"mural.panel_4"
+condition_id = &"mural.panel_4_ready"
+
+[sub_resource type="Resource" id="Panel5"]
+script = ExtResource("choice")
+id = &"panel_5"
+label = "Quadro 5"
+next_id = &"mural.panel_5"
+condition_id = &"mural.panel_5_ready"
+
+[sub_resource type="Resource" id="Panel6"]
+script = ExtResource("choice")
+id = &"panel_6"
+label = "Quadro 6"
+next_id = &"mural.panel_6"
+condition_id = &"mural.panel_6_ready"
+
+[sub_resource type="Resource" id="Back"]
+script = ExtResource("choice")
+id = &"back"
+label = "Voltar"
+
+[sub_resource type="Resource" id="Menu"]
+script = ExtResource("entry")
+id = &"mural.menu"
+scene_id = &"scene_07"
+text = "Qual pintura você quer observar?"
+choices = Array[ExtResource("choice")]([SubResource("Panel1"), SubResource("Panel2"), SubResource("Panel3"), SubResource("Panel4"), SubResource("Panel5"), SubResource("Panel6"), SubResource("Back")])
+
+[resource]
+script = ExtResource("catalog")
+entries = Array[ExtResource("entry")]([SubResource("Menu")])

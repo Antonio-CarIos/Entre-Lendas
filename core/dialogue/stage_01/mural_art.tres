@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="MuralArtCatalog" format=3 uid="uid://dpys6ukuf8uf3"]
+
+[ext_resource type="Texture2D" uid="uid://cvjeuatinpesj" path="res://assets/art/props/stage_01/mural/muro_quadro_1_menino_mata.png" id="art_1"]
+[ext_resource type="Texture2D" uid="uid://jjvve13knadn" path="res://assets/art/props/stage_01/mural/muro_quadro_2_bambu.png" id="art_2"]
+[ext_resource type="Texture2D" uid="uid://vcv44viccwnp" path="res://assets/art/props/stage_01/mural/muro_quadro_3_capoeira.png" id="art_3"]
+[ext_resource type="Texture2D" uid="uid://cy8cunpvtrel7" path="res://assets/art/props/stage_01/mural/muro_quadro_4_gorro.png" id="art_4"]
+[ext_resource type="Texture2D" uid="uid://cuknixdo1ejps" path="res://assets/art/props/stage_01/mural/muro_quadro_5_redemoinho.png" id="art_5"]
+[ext_resource type="Texture2D" uid="uid://b2528x0l8i5x1" path="res://assets/art/props/stage_01/mural/muro_quadro_6_espaco_branco.png" id="art_6"]
+[ext_resource type="Texture2D" uid="uid://crvvbwae1f6fd" path="res://assets/art/props/stage_01/mural/muro_quadro_6_gorro.png" id="art_7"]
+[ext_resource type="Texture2D" uid="uid://bx0tlye7ntpgc" path="res://assets/art/props/stage_01/mural/muro_quadro_6_bambum.png" id="art_8"]
+[ext_resource type="Texture2D" uid="uid://d4e1paug2wh4d" path="res://assets/art/props/stage_01/mural/muro_quadro_6_redemoinho.png" id="art_9"]
+[ext_resource type="Texture2D" uid="uid://d2rlxhajhdg4e" path="res://assets/art/props/stage_01/mural/muro_quadro_6_flores.png" id="flowers"]
+[ext_resource type="Script" uid="uid://d2rmjo5ju1jh6" path="res://core/dialogue/stage_01/mural_art_catalog.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="FlowerPanel"]
+atlas = ExtResource("flowers")
+region = Rect2(12, 25, 40, 24)
+margin = Rect2(0, 12, 0, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Panel_7"]
+atlas = ExtResource("art_7")
+region = Rect2(12, 25, 40, 24)
+margin = Rect2(0, 12, 0, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Panel_8"]
+atlas = ExtResource("art_8")
+region = Rect2(12, 25, 40, 24)
+margin = Rect2(0, 12, 0, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Panel_9"]
+atlas = ExtResource("art_9")
+region = Rect2(12, 25, 40, 24)
+margin = Rect2(0, 12, 0, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Panel_1"]
+atlas = ExtResource("art_1")
+region = Rect2(12, 25, 40, 24)
+margin = Rect2(0, 12, 0, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Panel_2"]
+atlas = ExtResource("art_2")
+region = Rect2(12, 25, 40, 24)
+margin = Rect2(0, 12, 0, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Panel_3"]
+atlas = ExtResource("art_3")
+region = Rect2(12, 25, 40, 24)
+margin = Rect2(0, 12, 0, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Panel_4"]
+atlas = ExtResource("art_4")
+region = Rect2(12, 25, 40, 24)
+margin = Rect2(0, 12, 0, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Panel_5"]
+atlas = ExtResource("art_5")
+region = Rect2(12, 25, 40, 24)
+margin = Rect2(0, 12, 0, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Panel_6"]
+atlas = ExtResource("art_6")
+region = Rect2(12, 25, 40, 24)
+margin = Rect2(0, 12, 0, 24)
+filter_clip = true
+
+[resource]
+script = ExtResource("script")
+panel_textures = Array[Texture2D]([SubResource("Panel_1"), SubResource("Panel_2"), SubResource("Panel_3"), SubResource("Panel_4"), SubResource("Panel_5"), SubResource("Panel_6")])
+painted_panel_textures = Array[Texture2D]([SubResource("Panel_7"), SubResource("Panel_8"), SubResource("Panel_9")])
+flower_panel_texture = SubResource("FlowerPanel")
