@@ -1,0 +1,263 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/idle/frame_000.png" id="idle_000"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/idle/frame_001.png" id="idle_001"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/idle/frame_002.png" id="idle_002"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/idle/frame_003.png" id="idle_003"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/idle/frame_004.png" id="idle_004"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/idle/frame_005.png" id="idle_005"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/idle/frame_006.png" id="idle_006"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/idle/frame_007.png" id="idle_007"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_000.png" id="attack_000"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_001.png" id="attack_001"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_002.png" id="attack_002"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_003.png" id="attack_003"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_004.png" id="attack_004"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_005.png" id="attack_005"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_006.png" id="attack_006"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_007.png" id="attack_007"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_008.png" id="attack_008"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_009.png" id="attack_009"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_010.png" id="attack_010"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_011.png" id="attack_011"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/attack/frame_012.png" id="attack_012"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/hurt/frame_000.png" id="hurt_000"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/hurt/frame_001.png" id="hurt_001"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/hurt/frame_002.png" id="hurt_002"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/hurt/frame_003.png" id="hurt_003"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/hurt/frame_004.png" id="hurt_004"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/hurt/frame_005.png" id="hurt_005"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/hurt/frame_006.png" id="hurt_006"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/hurt/frame_007.png" id="hurt_007"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/hurt/frame_008.png" id="hurt_008"]
+
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/laughing/frame_000.png" id="laugh_000"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/laughing/frame_001.png" id="laugh_001"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/laughing/frame_002.png" id="laugh_002"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/laughing/frame_003.png" id="laugh_003"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/laughing/frame_004.png" id="laugh_004"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/laughing/frame_005.png" id="laugh_005"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/laughing/frame_006.png" id="laugh_006"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/laughing/frame_007.png" id="laugh_007"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/folklore/saci/battle/laughing/frame_008.png" id="laugh_008"]
+
+[sub_resource type="AtlasTexture" id="idle_000"]
+atlas = ExtResource("idle_000")
+region = Rect2(0, 0, 156, 156)
+margin = Rect2(2, 2, 4, 4)
+
+[sub_resource type="AtlasTexture" id="idle_001"]
+atlas = ExtResource("idle_001")
+region = Rect2(0, 0, 156, 156)
+margin = Rect2(2, 2, 4, 4)
+
+[sub_resource type="AtlasTexture" id="idle_002"]
+atlas = ExtResource("idle_002")
+region = Rect2(0, 0, 156, 156)
+margin = Rect2(2, 2, 4, 4)
+
+[sub_resource type="AtlasTexture" id="idle_003"]
+atlas = ExtResource("idle_003")
+region = Rect2(0, 0, 156, 156)
+margin = Rect2(2, 2, 4, 4)
+
+[sub_resource type="AtlasTexture" id="idle_004"]
+atlas = ExtResource("idle_004")
+region = Rect2(0, 0, 156, 156)
+margin = Rect2(2, 2, 4, 4)
+
+[sub_resource type="AtlasTexture" id="idle_005"]
+atlas = ExtResource("idle_005")
+region = Rect2(0, 0, 156, 156)
+margin = Rect2(2, 2, 4, 4)
+
+[sub_resource type="AtlasTexture" id="idle_006"]
+atlas = ExtResource("idle_006")
+region = Rect2(0, 0, 156, 156)
+margin = Rect2(2, 2, 4, 4)
+
+[sub_resource type="AtlasTexture" id="idle_007"]
+atlas = ExtResource("idle_007")
+region = Rect2(0, 0, 156, 156)
+margin = Rect2(2, 2, 4, 4)
+
+[sub_resource type="AtlasTexture" id="attack_000"]
+atlas = ExtResource("attack_000")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_001"]
+atlas = ExtResource("attack_001")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_002"]
+atlas = ExtResource("attack_002")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_003"]
+atlas = ExtResource("attack_003")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_004"]
+atlas = ExtResource("attack_004")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_005"]
+atlas = ExtResource("attack_005")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_006"]
+atlas = ExtResource("attack_006")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_007"]
+atlas = ExtResource("attack_007")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_008"]
+atlas = ExtResource("attack_008")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_009"]
+atlas = ExtResource("attack_009")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_010"]
+atlas = ExtResource("attack_010")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_011"]
+atlas = ExtResource("attack_011")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="attack_012"]
+atlas = ExtResource("attack_012")
+region = Rect2(0, 0, 132, 160)
+margin = Rect2(14, 0, 28, 0)
+
+[sub_resource type="AtlasTexture" id="hurt_000"]
+atlas = ExtResource("hurt_000")
+region = Rect2(0, 0, 128, 156)
+margin = Rect2(16, 2, 32, 4)
+
+[sub_resource type="AtlasTexture" id="hurt_001"]
+atlas = ExtResource("hurt_001")
+region = Rect2(0, 0, 128, 156)
+margin = Rect2(16, 2, 32, 4)
+
+[sub_resource type="AtlasTexture" id="hurt_002"]
+atlas = ExtResource("hurt_002")
+region = Rect2(0, 0, 128, 156)
+margin = Rect2(16, 2, 32, 4)
+
+[sub_resource type="AtlasTexture" id="hurt_003"]
+atlas = ExtResource("hurt_003")
+region = Rect2(0, 0, 128, 156)
+margin = Rect2(16, 2, 32, 4)
+
+[sub_resource type="AtlasTexture" id="hurt_004"]
+atlas = ExtResource("hurt_004")
+region = Rect2(0, 0, 128, 156)
+margin = Rect2(16, 2, 32, 4)
+
+[sub_resource type="AtlasTexture" id="hurt_005"]
+atlas = ExtResource("hurt_005")
+region = Rect2(0, 0, 128, 156)
+margin = Rect2(16, 2, 32, 4)
+
+[sub_resource type="AtlasTexture" id="hurt_006"]
+atlas = ExtResource("hurt_006")
+region = Rect2(0, 0, 128, 156)
+margin = Rect2(16, 2, 32, 4)
+
+[sub_resource type="AtlasTexture" id="hurt_007"]
+atlas = ExtResource("hurt_007")
+region = Rect2(0, 0, 128, 156)
+margin = Rect2(16, 2, 32, 4)
+
+[sub_resource type="AtlasTexture" id="hurt_008"]
+atlas = ExtResource("hurt_008")
+region = Rect2(0, 0, 128, 156)
+margin = Rect2(16, 2, 32, 4)
+
+[sub_resource type="AtlasTexture" id="laugh_000"]
+atlas = ExtResource("laugh_000")
+region = Rect2(0, 0, 128, 160)
+margin = Rect2(16, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="laugh_001"]
+atlas = ExtResource("laugh_001")
+region = Rect2(0, 0, 128, 160)
+margin = Rect2(16, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="laugh_002"]
+atlas = ExtResource("laugh_002")
+region = Rect2(0, 0, 128, 160)
+margin = Rect2(16, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="laugh_003"]
+atlas = ExtResource("laugh_003")
+region = Rect2(0, 0, 128, 160)
+margin = Rect2(16, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="laugh_004"]
+atlas = ExtResource("laugh_004")
+region = Rect2(0, 0, 128, 160)
+margin = Rect2(16, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="laugh_005"]
+atlas = ExtResource("laugh_005")
+region = Rect2(0, 0, 128, 160)
+margin = Rect2(16, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="laugh_006"]
+atlas = ExtResource("laugh_006")
+region = Rect2(0, 0, 128, 160)
+margin = Rect2(16, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="laugh_007"]
+atlas = ExtResource("laugh_007")
+region = Rect2(0, 0, 128, 160)
+margin = Rect2(16, 0, 32, 0)
+
+[sub_resource type="AtlasTexture" id="laugh_008"]
+atlas = ExtResource("laugh_008")
+region = Rect2(0, 0, 128, 160)
+margin = Rect2(16, 0, 32, 0)
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("idle_000")}, {"duration": 1.0, "texture": SubResource("idle_001")}, {"duration": 1.0, "texture": SubResource("idle_002")}, {"duration": 1.0, "texture": SubResource("idle_003")}, {"duration": 1.0, "texture": SubResource("idle_004")}, {"duration": 1.0, "texture": SubResource("idle_005")}, {"duration": 1.0, "texture": SubResource("idle_006")}, {"duration": 1.0, "texture": SubResource("idle_007")}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("attack_000")}, {"duration": 1.0, "texture": SubResource("attack_001")}, {"duration": 1.0, "texture": SubResource("attack_002")}, {"duration": 1.0, "texture": SubResource("attack_003")}, {"duration": 1.0, "texture": SubResource("attack_004")}, {"duration": 1.0, "texture": SubResource("attack_005")}, {"duration": 1.0, "texture": SubResource("attack_006")}, {"duration": 1.0, "texture": SubResource("attack_007")}, {"duration": 1.0, "texture": SubResource("attack_008")}, {"duration": 1.0, "texture": SubResource("attack_009")}, {"duration": 1.0, "texture": SubResource("attack_010")}, {"duration": 1.0, "texture": SubResource("attack_011")}, {"duration": 1.0, "texture": SubResource("attack_012")}],
+"loop": false,
+"name": &"attack",
+"speed": 8.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("hurt_000")}, {"duration": 1.0, "texture": SubResource("hurt_001")}, {"duration": 1.0, "texture": SubResource("hurt_002")}, {"duration": 1.0, "texture": SubResource("hurt_003")}, {"duration": 1.0, "texture": SubResource("hurt_004")}, {"duration": 1.0, "texture": SubResource("hurt_005")}, {"duration": 1.0, "texture": SubResource("hurt_006")}, {"duration": 1.0, "texture": SubResource("hurt_007")}, {"duration": 1.0, "texture": SubResource("hurt_008")}],
+"loop": false,
+"name": &"hurt",
+"speed": 8.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("laugh_000")}, {"duration": 1.0, "texture": SubResource("laugh_001")}, {"duration": 1.0, "texture": SubResource("laugh_002")}, {"duration": 1.0, "texture": SubResource("laugh_003")}, {"duration": 1.0, "texture": SubResource("laugh_004")}, {"duration": 1.0, "texture": SubResource("laugh_005")}, {"duration": 1.0, "texture": SubResource("laugh_006")}, {"duration": 1.0, "texture": SubResource("laugh_007")}, {"duration": 1.0, "texture": SubResource("laugh_008")}],
+"loop": false,
+"name": &"laugh",
+"speed": 8.0
+}]

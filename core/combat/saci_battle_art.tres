@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SaciBattleArt" format=3]
+
+[ext_resource type="Script" path="res://core/combat/saci_battle_art.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://core/combat/saci_battle_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://core/combat/saci_background_frames.tres" id="background_frames"]
+
+[resource]
+script = ExtResource("script")
+frames = ExtResource("frames")
+background_frames = ExtResource("background_frames")
