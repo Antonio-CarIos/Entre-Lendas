@@ -29,6 +29,7 @@ func before_each() -> void:
 	_actor.visuals = _test_visuals()
 	_root.add_child(_actor)
 	_director = SaciConversation.new()
+	_director.visual_form = &"one_leg"
 	_root.add_child(_director)
 
 
@@ -204,6 +205,7 @@ func test_director_or_hud_removed_mid_dialogue_restores_control() -> void:
 	assert_false(WorldState.scene_transition.has_presentation())
 	assert_eq(_actor.form, &"hidden")
 	_director = SaciConversation.new()
+	_director.visual_form = &"one_leg"
 	_root.add_child(_director)
 	assert_true(_director.start(_actor, _hud, false))
 	await _until(&"saci.greeting")

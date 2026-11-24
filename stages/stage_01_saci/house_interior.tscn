@@ -20,6 +20,19 @@
 [ext_resource type="PackedScene" path="res://components/interactables/narrative_pipe.tscn" id="narrative_pipe"]
 [ext_resource type="Script" path="res://components/interactables/dialogue_interactable.gd" id="investigation_area"]
 
+[ext_resource type="PackedScene" path="res://entities/folklore/saci/saci.tscn" id="saci_actor"]
+[ext_resource type="Script" path="res://components/transitions/saci_conversation.gd" id="saci_conversation"]
+[ext_resource type="Script" path="res://components/transitions/bottle_release_effect.gd" id="bottle_release"]
+
+[ext_resource type="Script" path="res://components/transitions/saci_departure.gd" id="saci_departure"]
+
+[ext_resource type="PackedScene" path="res://components/props/house_chaos_details.tscn" id="chaos_details"]
+[ext_resource type="Texture2D" path="res://assets/art/items/stage_01/garrafa_vazia.png" id="empty_bottle"]
+[ext_resource type="Shader" path="res://assets/shaders/collectible_shine.gdshader" id="bottle_shine"]
+
+[sub_resource type="ShaderMaterial" id="BottleShine"]
+shader = ExtResource("bottle_shine")
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y6fnx"]
 texture = ExtResource("1_x41qh")
 texture_region_size = Vector2i(32, 32)
@@ -2165,6 +2178,7 @@ size = Vector2(92, 16)
 
 [node name="HouseInterior" type="Node2D" unique_id=604944092]
 script = ExtResource("house_level")
+story_variants_ready = true
 
 [node name="OutsideDarkness" type="Polygon2D" parent="."]
 color = Color(0.06666667, 0.0627451, 0.050980393, 1)
@@ -2421,7 +2435,243 @@ width = 1.0
 default_color = Color(0.96, 0.92, 0.84, 0.65)
 
 [node name="State_Chaotic" type="Node2D" parent="YSortRoot" unique_id=324219477]
+visible = false
+process_mode = 4
 y_sort_enabled = true
+
+[node name="Door" type="StaticBody2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(36, 316)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/State_Chaotic/Door"]
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(269, 346, 38, 69)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/State_Chaotic/Door"]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_8e2yy")
+disabled = true
+
+[node name="BackyardDoor" parent="YSortRoot/State_Chaotic/Door" instance=ExtResource("backyard_door")]
+position = Vector2(0, 28)
+target_scene = "res://stages/stage_01_saci/house_backyard.tscn"
+target_spawn = &"FromHouseInterior"
+question = "Deseja sair e ir para o quintal?"
+
+[node name="Stove" type="StaticBody2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(134, 354.75)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/State_Chaotic/Stove"]
+scale = Vector2(1, 1.0294118)
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(416, 1120, 32, 51.233887)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/State_Chaotic/Stove"]
+position = Vector2(0, 4.25)
+shape = SubResource("RectangleShape2D_mjf7a")
+
+[node name="Sink" type="StaticBody2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(166, 370.18436)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/State_Chaotic/Sink"]
+position = Vector2(-5e-05, 0)
+scale = Vector2(1.0338703, 1.0300596)
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(64, 1280, 31.07769, 21.221558)
+
+[node name="Sprite2D2" type="Sprite2D" parent="YSortRoot/State_Chaotic/Sink"]
+position = Vector2(-6.1035156e-05, -25.184357)
+scale = Vector2(1.0005531, 1.0172414)
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(352, 1250.5747, 32, 29.355225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/State_Chaotic/Sink"]
+position = Vector2(0, -12.184357)
+shape = SubResource("RectangleShape2D_thakv")
+
+[node name="Refrigerator" type="StaticBody2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(92, 340)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/State_Chaotic/Refrigerator"]
+position = Vector2(0, -1)
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(425.85846, 1247.9308, 44.23758, 83.380005)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/State_Chaotic/Refrigerator"]
+position = Vector2(2, -1.25)
+shape = SubResource("RectangleShape2D_kpxmj")
+
+[node name="PlantPot" parent="YSortRoot/State_Chaotic" instance=ExtResource("3_1dugq")]
+position = Vector2(617.5, 608)
+physics_material_override = SubResource("PhysicsMaterial_8e2yy")
+
+[node name="ChairDown" parent="YSortRoot/State_Chaotic" instance=ExtResource("4_mjf7a")]
+position = Vector2(84, 458)
+disable_mode = 1
+
+[node name="ChairDown2" parent="YSortRoot/State_Chaotic" instance=ExtResource("4_mjf7a")]
+position = Vector2(145, 474)
+
+[node name="Table" type="StaticBody2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(125, 521)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/State_Chaotic/Table"]
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(7.859314, 1036, 81.66528, 83.89502)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/State_Chaotic/Table"]
+position = Vector2(-0.5, 2)
+shape = SubResource("RectangleShape2D_5yrl5")
+
+[node name="OilLamp" type="StaticBody2D" parent="YSortRoot/State_Chaotic/Table"]
+position = Vector2(-2, -17)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/State_Chaotic/Table/OilLamp"]
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(138.62993, 2148.8984, 10.497803, 24.681152)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="YSortRoot/State_Chaotic/Table/OilLamp"]
+shape = SubResource("CapsuleShape2D_d78qu")
+
+[node name="PlantPot2" parent="YSortRoot/State_Chaotic" instance=ExtResource("3_1dugq")]
+position = Vector2(26.5, 608)
+
+[node name="ChairFacingUp" parent="YSortRoot/State_Chaotic" instance=ExtResource("5_thakv")]
+position = Vector2(107, 551)
+
+[node name="ChairFacingUp2" parent="YSortRoot/State_Chaotic" instance=ExtResource("5_thakv")]
+position = Vector2(180, 570)
+
+[node name="CountertopTypeA" parent="YSortRoot/State_Chaotic" instance=ExtResource("6_kpxmj")]
+position = Vector2(198, 370)
+
+[node name="PlateRack" parent="YSortRoot/State_Chaotic" instance=ExtResource("7_8e2yy")]
+position = Vector2(230, 338)
+
+[node name="ShelfLeft" type="StaticBody2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(230, 284)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/State_Chaotic/ShelfLeft"]
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(320, 1288, 32, 24)
+
+[node name="PlateRack2" parent="YSortRoot/State_Chaotic" instance=ExtResource("7_8e2yy")]
+position = Vector2(262, 338)
+
+[node name="ShelfRight" type="StaticBody2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(262, 284)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/State_Chaotic/ShelfRight"]
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(384, 1288, 32, 24)
+
+[node name="Sofa" type="StaticBody2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(416, 376)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/State_Chaotic/Sofa"]
+position = Vector2(0, -16)
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(448, 1920, 96, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/State_Chaotic/Sofa"]
+position = Vector2(0, -8)
+shape = SubResource("SofaShape")
+
+[node name="Clock" type="Node2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(496, 304)
+
+[node name="Frame" type="Polygon2D" parent="YSortRoot/State_Chaotic/Clock"]
+polygon = PackedVector2Array(-12,-18,12,-18,16,-14,16,10,12,14,-12,14,-16,10,-16,-14)
+color = Color(0.32, 0.23, 0.13, 1)
+
+[node name="Face" type="Polygon2D" parent="YSortRoot/State_Chaotic/Clock"]
+polygon = PackedVector2Array(-10,-15,10,-15,13,-12,13,8,10,11,-10,11,-13,8,-13,-12)
+color = Color(0.88, 0.79, 0.60, 1)
+
+[node name="Hands" type="Node2D" parent="YSortRoot/State_Chaotic/Clock"]
+position = Vector2(0, -2)
+rotation = 0.8
+
+[node name="Minutes" type="Line2D" parent="YSortRoot/State_Chaotic/Clock/Hands"]
+points = PackedVector2Array(0,0,0,-10)
+width = 2.0
+default_color = Color(0.18,0.15,0.12,1)
+
+[node name="Hours" type="Line2D" parent="YSortRoot/State_Chaotic/Clock/Hands"]
+points = PackedVector2Array(0,0,7,3)
+width = 2.0
+default_color = Color(0.18,0.15,0.12,1)
+
+[node name="Milk" type="Node2D" parent="YSortRoot/State_Chaotic/Table"]
+position = Vector2(22, -16)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/State_Chaotic/Table/Milk"]
+position = Vector2(0, -5)
+rotation = 1.5707964
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(520, 1220, 16, 32)
+
+[node name="ClosedBottle" type="Node2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(560, 352)
+
+[node name="Shelf" type="Sprite2D" parent="YSortRoot/State_Chaotic/ClosedBottle"]
+position = Vector2(0, -4)
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(320, 1288, 32, 24)
+
+[node name="Chandelier" type="Node2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(440, 320)
+z_index = 2
+
+[node name="Chain" type="Line2D" parent="YSortRoot/State_Chaotic/Chandelier"]
+points = PackedVector2Array(0,-42,0,-4,-18,3,-18,8,18,8,18,3,0,-4)
+width = 2.0
+default_color = Color(0.42,0.3,0.16,1)
+
+[node name="LeftCandle" type="Polygon2D" parent="YSortRoot/State_Chaotic/Chandelier"]
+polygon = PackedVector2Array(-20,6,-16,6,-16,-4,-20,-4)
+color = Color(0.96,0.88,0.71,1)
+
+[node name="RightCandle" type="Polygon2D" parent="YSortRoot/State_Chaotic/Chandelier"]
+polygon = PackedVector2Array(16,6,20,6,20,-4,16,-4)
+color = Color(0.96,0.88,0.71,1)
+
+[node name="Cushion" type="Sprite2D" parent="YSortRoot/State_Chaotic/Chandelier"]
+position = Vector2(12, 8)
+texture = ExtResource("2_1npj7")
+region_enabled = true
+region_rect = Rect2(576, 1760, 32, 32)
+
+[node name="ChaosDetails" parent="YSortRoot/State_Chaotic" instance=ExtResource("chaos_details")]
+
+[node name="CrookedExit" type="Node2D" parent="YSortRoot/State_Chaotic"]
+position = Vector2(320, 644)
+
+[node name="Frame" type="Line2D" parent="YSortRoot/State_Chaotic/CrookedExit"]
+points = PackedVector2Array(-28,10,-24,-34,25,-30,28,10)
+width = 3.0
+default_color = Color(0.25,0.17,0.10,1)
+
+[node name="Wind" type="Node2D" parent="YSortRoot/State_Chaotic/CrookedExit"]
+
+[node name="Streak" type="Line2D" parent="YSortRoot/State_Chaotic/CrookedExit/Wind"]
+points = PackedVector2Array(-18,-3,-9,-5,2,-4,12,-7,17,-7)
+width = 1.0
+default_color = Color(0.88,0.86,0.76,0.55)
 
 [node name="SharedProps" type="Node2D" parent="YSortRoot" unique_id=1528574968]
 y_sort_enabled = true
@@ -2440,10 +2690,10 @@ shape = SubResource("FrontDoorBoundaryShape")
 position = Vector2(320, 440)
 
 [node name="PlayerWakeUpSpawn" type="Marker2D" parent="SpawnPoints" unique_id=741511850]
-position = Vector2(320, 384)
+position = Vector2(320, 440)
 
 [node name="SaciBottleSpawn" type="Marker2D" parent="SpawnPoints" unique_id=1278572812]
-position = Vector2(480, 336)
+position = Vector2(496, 416)
 
 [node name="FromBackyard" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(36, 392)
@@ -2522,7 +2772,73 @@ entry_id = &"clean.bottle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NarrativeInteractions/Bottle"]
 shape = SubResource("InvestigationShape")
 
+[node name="ChaoticInteractions" type="Node2D" parent="YSortRoot"]
+y_sort_enabled = true
+
+[node name="StairsKnot" type="Area2D" parent="YSortRoot/ChaoticInteractions"]
+position = Vector2(496, 581)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("investigation_area")
+entry_id = &"chaos.bed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/ChaoticInteractions/StairsKnot"]
+shape = SubResource("InvestigationShape")
+
+[node name="Graffiti" type="Area2D" parent="YSortRoot/ChaoticInteractions"]
+position = Vector2(608, 350)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("investigation_area")
+entry_id = &"chaos.wall"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/ChaoticInteractions/Graffiti"]
+shape = SubResource("InvestigationShape")
+
+[node name="EmptyBottle" type="Area2D" parent="YSortRoot/ChaoticInteractions"]
+position = Vector2(587, 385)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("investigation_area")
+entry_id = &"chaos.bottle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/ChaoticInteractions/EmptyBottle"]
+shape = SubResource("InvestigationShape")
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/ChaoticInteractions/EmptyBottle"]
+position = Vector2(0, -6)
+scale = Vector2(0.5, 0.5)
+rotation = 1.1
+texture = ExtResource("empty_bottle")
+material = SubResource("BottleShine")
+
 [node name="GameplayHUD" parent="." unique_id=988412147 instance=ExtResource("hud_task14")]
 player_path = NodePath("../YSortRoot/Player")
 
 [editable path="YSortRoot/Player"]
+
+[node name="Saci" parent="YSortRoot" instance=ExtResource("saci_actor")]
+position = Vector2(496, 416)
+
+[node name="SaciConversation" type="Node" parent="."]
+script = ExtResource("saci_conversation")
+
+[node name="BottleReleaseEffect" type="Node2D" parent="."]
+z_index = 2
+texture_filter = 1
+script = ExtResource("bottle_release")
+
+[node name="SaciDeparture" type="Node" parent="."]
+script = ExtResource("saci_departure")
+
+[node name="SaciDepartureTurn" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(400, 480)
+
+[node name="SaciDepartureExit" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(320, 704)

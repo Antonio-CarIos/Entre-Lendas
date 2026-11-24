@@ -248,16 +248,17 @@ func test_opening_commits_only_after_pop_once_and_never_grants_empty_bottle() ->
 	await _tap(KEY_ESCAPE)
 	assert_eq(_hud.mode, GameplayHUD.ModalMode.STORY)
 	watch_signals(_house)
-	await _finish()
+	await _until(&"saci.greeting")
 	assert_eq(WorldState.stage01.phase, &"scene_4_dialogue")
 	assert_true(WorldState.stage01.garrafa_aberta)
 	assert_signal_emit_count(_house, &"bottle_opening_completed", 1)
 	assert_false(WorldState.inventory.has_item(&"garrafa_vazia"))
 	await wait_physics_frames(3)
 	await _tap(KEY_E)
-	assert_eq(_hud.mode, GameplayHUD.ModalMode.NONE)
+	assert_eq(_hud.mode, GameplayHUD.ModalMode.STORY)
 	assert_signal_emit_count(_house, &"bottle_opening_completed", 1)
-	assert_false((_house.get_node("YSortRoot/State_Organized/ClosedBottle") as Node2D).visible)
+	assert_false((_house.get_node("YSortRoot/State_Organized/ClosedBottle/Sprite2D") as Sprite2D).visible)
+	assert_true((_house.get_node("YSortRoot/State_Organized/ClosedBottle/Shelf") as Sprite2D).is_visible_in_tree())
 
 
 func test_reduced_effects_keep_memory_and_leave_text_without_tint_or_vibration() -> void:
@@ -360,11 +361,14 @@ func _approach(at: Vector2, facing: Vector2) -> void:
 
 func _until(id: StringName, ready_choice: bool = false) -> void:
 	var limit: int = 80
-	while _hud.dialogue_session.active and limit > 0:
-		if _hud.dialogue_session.entry.id == id and (not ready_choice or \
+	while limit > 0:
+		if _hud.dialogue_session.active and _hud.dialogue_session.entry.id == id and (not ready_choice or \
 			(_hud.dialogue_session.revealed and _hud.dialogue_session.is_decision())):
 			return
-		await _tap(KEY_E)
+		if _hud.dialogue_session.active:
+			await _tap(KEY_E)
+		else:
+			await wait_process_frames(2)
 		limit -= 1
 	assert_true(false, "Trecho esperado: " + String(id))
 

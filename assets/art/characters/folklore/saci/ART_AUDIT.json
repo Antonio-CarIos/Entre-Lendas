@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "approved_for_conversation",
   "form": "whirlwind",
   "canvas": [
     64,
@@ -538,5 +538,7 @@
       "median_foot_x": 46.5
     }
   ],
-  "alignment": "Per-clip common crop; median of the last two opaque rows as X anchor, maximum opaque bottom as Y anchor. Frames keep their original intra-clip movement. No scaling or raster modification."
+  "alignment": "Per-clip common crop; median of the last two opaque rows as X anchor, maximum opaque bottom as Y anchor. Frames keep their original intra-clip movement. No scaling or raster modification.",
+  "approved_form": "whirlwind",
+  "approval_note": "Usuário confirmou o redemoinho como forma oficial; perna única deixou de ser requisito."
 }

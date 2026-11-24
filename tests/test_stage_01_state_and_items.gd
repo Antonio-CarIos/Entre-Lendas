@@ -343,9 +343,10 @@ func test_real_city_house_round_trip_reapplies_global_state_and_keeps_flags_item
 	await wait_for_signal(WorldState.scene_transition.transition_finished, 2.0)
 	var house: HouseLevel = get_tree().current_scene as HouseLevel
 	assert_eq(house.applied_story_state, &"house_chaos")
-	# Variantes de arte vazias ainda não estão prontas: não sumir com os móveis existentes.
-	assert_false(house.story_variants_ready)
-	assert_true((house.get_node("YSortRoot/State_Organized") as Node2D).visible)
+	# A fundação editável do caos agora existe; somente a variante ativa participa.
+	assert_true(house.story_variants_ready)
+	assert_false((house.get_node("YSortRoot/State_Organized") as Node2D).visible)
+	assert_true((house.get_node("YSortRoot/State_Chaotic") as Node2D).visible)
 	assert_true(WorldState.scene_transition.travel_to(house, house.player, CITY.resource_path, &"FromHouseInterior"))
 	await wait_for_signal(WorldState.scene_transition.transition_finished, 2.0)
 	city = get_tree().current_scene as HouseLevel

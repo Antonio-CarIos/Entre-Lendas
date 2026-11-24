@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/entre_lendas_pixel.fnt" id="font"]
+
+[sub_resource type="RectangleShape2D" id="KnotShape"]
+size = Vector2(64, 10)
+
+[node name="HouseChaosDetails" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+
+[node name="HorsehairKnot" type="StaticBody2D" parent="."]
+position = Vector2(496, 564)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HorsehairKnot"]
+shape = SubResource("KnotShape")
+
+[node name="BraidShadow" type="Line2D" parent="HorsehairKnot"]
+points = PackedVector2Array(-32,-1,-22,1,-12,-1,-2,1,8,-1,18,1,32,-1)
+width = 5.0
+default_color = Color(0.18,0.12,0.08,1)
+
+[node name="Braid" type="Line2D" parent="HorsehairKnot"]
+points = PackedVector2Array(-32,-2,-26,0,-20,-2,-14,0,-8,-2,-2,0,4,-2,10,0,16,-2,22,0,32,-2)
+width = 1.0
+default_color = Color(0.56,0.37,0.19,1)
+
+[node name="Loop" type="Line2D" parent="HorsehairKnot"]
+points = PackedVector2Array(0,0,-11,-9,-13,-16,-7,-18,0,-9,7,-18,13,-16,11,-9,0,0,-7,10,0,5,7,10,0,0)
+width = 3.0
+default_color = Color(0.30,0.20,0.11,1)
+
+[node name="SpilledMilk" type="Node2D" parent="."]
+position = Vector2(177, 552)
+z_index = -1
+
+[node name="Pool" type="Polygon2D" parent="SpilledMilk"]
+polygon = PackedVector2Array(-18,-4,-10,-7,-2,-6,3,-10,10,-9,12,-5,20,-3,19,2,12,4,9,9,2,8,-3,11,-9,8,-13,5,-20,3)
+color = Color(0.94,0.91,0.82,1)
+
+[node name="ShelfNote" type="Node2D" parent="."]
+position = Vector2(582, 340)
+
+[node name="Paper" type="Polygon2D" parent="ShelfNote"]
+polygon = PackedVector2Array(-10,-13,13,-11,10,13,-12,11)
+color = Color(0.85,0.78,0.59,1)
+
+[node name="Writing" type="Line2D" parent="ShelfNote"]
+points = PackedVector2Array(-6,-6,7,-5,-5,-2,5,-1,-6,3,6,4)
+width = 1.0
+default_color = Color(0.24,0.2,0.16,1)
+
+[node name="Graffiti" type="Node2D" parent="."]
+position = Vector2(600, 310)
+
+[node name="Cap" type="Line2D" parent="Graffiti"]
+points = PackedVector2Array(-9,0,-4,-13,1,-18,8,-12,6,-3,11,0,-9,0)
+width = 2.0
+default_color = Color(0.19,0.17,0.15,1)
+
+[node name="Whirlwind" type="Line2D" parent="Graffiti"]
+points = PackedVector2Array(-7,4,8,4,12,7,-12,8,-9,11,8,11,5,14,-6,15,-3,18,2,18)
+width = 1.0
+default_color = Color(0.19,0.17,0.15,1)
+
+[node name="Inscription" type="Label" parent="Graffiti"]
+offset_left = -40.0
+offset_top = 18.0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.19,0.17,0.15,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 8
+text = "Quem perde o gorro
+perde o rumo."
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Face0" type="Node2D" parent="SpilledMilk"]
+position = Vector2(-10,0)
+
+[node name="Eyes" type="Line2D" parent="SpilledMilk/Face0"]
+points = PackedVector2Array(-2,-1,-2,0,2,0,2,-1)
+width = 1.0
+default_color = Color(0.29,0.24,0.18,1)
+
+[node name="Smile" type="Line2D" parent="SpilledMilk/Face0"]
+points = PackedVector2Array(-2,1,-1,2,1,2,2,1)
+width = 1.0
+default_color = Color(0.29,0.24,0.18,1)
+
+[node name="Face1" type="Node2D" parent="SpilledMilk"]
+position = Vector2(3,-3)
+
+[node name="Eyes" type="Line2D" parent="SpilledMilk/Face1"]
+points = PackedVector2Array(-2,-1,-2,0,2,0,2,-1)
+width = 1.0
+default_color = Color(0.29,0.24,0.18,1)
+
+[node name="Smile" type="Line2D" parent="SpilledMilk/Face1"]
+points = PackedVector2Array(-2,1,-1,2,1,2,2,1)
+width = 1.0
+default_color = Color(0.29,0.24,0.18,1)
+
+[node name="Face2" type="Node2D" parent="SpilledMilk"]
+position = Vector2(9,4)
+
+[node name="Eyes" type="Line2D" parent="SpilledMilk/Face2"]
+points = PackedVector2Array(-2,-1,-2,0,2,0,2,-1)
+width = 1.0
+default_color = Color(0.29,0.24,0.18,1)
+
+[node name="Smile" type="Line2D" parent="SpilledMilk/Face2"]
+points = PackedVector2Array(-2,1,-1,2,1,2,2,1)
+width = 1.0
+default_color = Color(0.29,0.24,0.18,1)

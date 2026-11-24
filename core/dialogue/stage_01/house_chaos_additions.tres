@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Stage01Narrative" format=3 uid="uid://bb5farqli131k"]
+
+[ext_resource type="Script" uid="uid://r163n7pae7xh" path="res://core/dialogue/stage_01_narrative.gd" id="catalog"]
+[ext_resource type="Script" uid="uid://bel3mwf20p1io" path="res://core/dialogue/dialogue_choice_data.gd" id="choice"]
+[ext_resource type="Script" uid="uid://ciqmwomyuvipd" path="res://core/dialogue/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="Yes"]
+script = ExtResource("choice")
+id = &"leave"
+label = "Sim"
+next_id = &"chaos.leave"
+effect_id = &"leave_chaotic_house"
+
+[sub_resource type="Resource" id="No"]
+script = ExtResource("choice")
+id = &"stay"
+label = "Não"
+
+[sub_resource type="Resource" id="ExitChoice"]
+script = ExtResource("entry")
+id = &"chaos.exit_choice"
+scene_id = &"scene_06"
+text = "Deseja sair e ir para a cidade?"
+choices = Array[ExtResource("choice")]([SubResource("Yes"), SubResource("No")])
+
+[sub_resource type="Resource" id="Leave"]
+script = ExtResource("entry")
+id = &"chaos.leave"
+scene_id = &"scene_06"
+text = "Você segue o vento para descobrir o que aconteceu."
+cancel_allowed = false
+
+[resource]
+script = ExtResource("catalog")
+entries = Array[ExtResource("entry")]([SubResource("ExitChoice"), SubResource("Leave")])

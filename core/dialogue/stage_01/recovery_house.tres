@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Stage01Narrative" format=3 uid="uid://dd8x3gmgve3xr"]
+
+[ext_resource type="Script" uid="uid://bel3mwf20p1io" path="res://core/dialogue/dialogue_choice_data.gd" id="2_0qeip"]
+[ext_resource type="Script" uid="uid://r163n7pae7xh" path="res://core/dialogue/stage_01_narrative.gd" id="catalog"]
+[ext_resource type="Script" uid="uid://ciqmwomyuvipd" path="res://core/dialogue/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="sofa"]
+script = ExtResource("entry")
+id = &"recovery.sofa"
+scene_id = &"incomplete_recovery"
+text = "As almofadas voltaram ao sofá. A sala parece quase em ordem."
+
+[sub_resource type="Resource" id="clock"]
+script = ExtResource("entry")
+id = &"recovery.clock"
+scene_id = &"incomplete_recovery"
+text = "O relógio voltou à parede. Seus ponteiros ainda giram ao contrário."
+
+[sub_resource type="Resource" id="milk"]
+script = ExtResource("entry")
+id = &"recovery.milk"
+scene_id = &"incomplete_recovery"
+text = "O leite não está mais derramado. Resta um cheiro azedo no ar."
+
+[sub_resource type="Resource" id="bed"]
+script = ExtResource("entry")
+id = &"recovery.bed"
+scene_id = &"incomplete_recovery"
+text = "A cama está arrumada. Um fio de crina ficou preso à fronha. A passagem pela escada está livre."
+
+[sub_resource type="Resource" id="shelf"]
+script = ExtResource("entry")
+id = &"recovery.shelf"
+scene_id = &"incomplete_recovery"
+text = "A estante voltou ao lugar. O espaço da garrafa continua vazio."
+
+[resource]
+script = ExtResource("catalog")
+entries = Array[ExtResource("entry")]([SubResource("sofa"), SubResource("clock"), SubResource("milk"), SubResource("bed"), SubResource("shelf")])

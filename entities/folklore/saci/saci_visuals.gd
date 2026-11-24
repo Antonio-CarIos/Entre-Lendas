@@ -1,6 +1,6 @@
 class_name SaciVisuals
 extends Resource
-## Conjuntos separados: nunca usar o redemoinho como substituto da perna única.
+## Redemoinho oficial aprovado pelo usuário. Variante humana opcional e independente.
 
 @export var one_leg: SpriteFrames
 @export var one_leg_canvas: Vector2i = Vector2i(32, 64)
@@ -48,9 +48,12 @@ func has_directional_action(form: StringName, action: StringName) -> bool:
 	return true
 
 
-func get_missing_conversation_clips() -> PackedStringArray:
+func get_missing_conversation_clips(form: StringName = &"whirlwind") -> PackedStringArray:
 	var missing: PackedStringArray = []
-	for action: StringName in [&"appear", &"idle", &"talk", &"spin", &"depart"]:
-		if not supports(&"one_leg", action, &"down"):
-			missing.append("one_leg/%s_down" % action)
+	var actions: Array[StringName] = [&"appear", &"idle", &"talk", &"spin", &"depart"]
+	if form == &"whirlwind":
+		actions = [&"idle"]
+	for action: StringName in actions:
+		if not supports(form, action, &"down"):
+			missing.append("%s/%s_down" % [form, action])
 	return missing

@@ -70,7 +70,8 @@ func test_source_audit_matches_native_dimensions_and_keeps_foot_anchor_at_origin
 func test_unavailable_one_leg_and_special_actions_are_never_aliased_to_walking() -> void:
 	assert_null(VISUALS.one_leg)
 	assert_false(VISUALS.has_directional_action(&"one_leg", &"idle"))
-	assert_eq(VISUALS.get_missing_conversation_clips().size(), 5)
+	assert_true(VISUALS.get_missing_conversation_clips().is_empty())
+	assert_eq(VISUALS.get_missing_conversation_clips(&"one_leg").size(), 5)
 	for action: StringName in [&"appear", &"talk", &"spin", &"depart", &"run"]:
 		assert_false(VISUALS.supports(&"whirlwind", action, &"down"))
 	assert_null(VISUALS.get_frames(&"unknown"))
@@ -230,7 +231,7 @@ func test_preview_uses_all_real_views_keyboard_and_never_starts_story() -> void:
 	await wait_process_frames(2)
 	for actor: SaciActor in preview.get_node("YSortRoot").get_children():
 		assert_eq(actor.action, &"walk")
-	assert_true((preview.get_node("UI/Screen/Missing") as Label).text.contains("arte ausente"))
+	assert_true((preview.get_node("UI/Screen/Missing") as Label).text.contains("Forma oficial: Saci com redemoinho"))
 	assert_false(WorldState.stage01.active)
 	assert_eq(WorldState.stage01.get_seen_events(), before)
 	assert_true(WorldState.inventory.get_items().is_empty())
