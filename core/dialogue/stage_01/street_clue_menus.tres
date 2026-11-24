@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="Stage01Narrative" format=3 uid="uid://eu0kdq70j0qo"]
+
+[ext_resource type="Script" uid="uid://r163n7pae7xh" path="res://core/dialogue/stage_01_narrative.gd" id="catalog"]
+[ext_resource type="Script" uid="uid://bel3mwf20p1io" path="res://core/dialogue/dialogue_choice_data.gd" id="choice"]
+[ext_resource type="Script" uid="uid://ciqmwomyuvipd" path="res://core/dialogue/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="ReadInquiry"]
+script = ExtResource("choice")
+id = &"read"
+label = "Ler"
+next_id = &"journal.inquiry"
+
+[sub_resource type="Resource" id="LaterInquiry"]
+script = ExtResource("choice")
+id = &"later"
+label = "Depois"
+
+[sub_resource type="Resource" id="Inquiry"]
+script = ExtResource("entry")
+id = &"street.inquiry_page"
+scene_id = &"scene_07"
+text = "Ler a página sobre o inquérito de 1917?"
+choices = Array[ExtResource("choice")]([SubResource("ReadInquiry"), SubResource("LaterInquiry")])
+
+[sub_resource type="Resource" id="ReadBamboo"]
+script = ExtResource("choice")
+id = &"read"
+label = "Ler"
+next_id = &"journal.bamboo"
+
+[sub_resource type="Resource" id="LaterBamboo"]
+script = ExtResource("choice")
+id = &"later"
+label = "Depois"
+
+[sub_resource type="Resource" id="Bamboo"]
+script = ExtResource("entry")
+id = &"street.bamboo_page"
+scene_id = &"scene_07"
+text = "Ler a página sobre o nascimento no bambu?"
+choices = Array[ExtResource("choice")]([SubResource("ReadBamboo"), SubResource("LaterBamboo")])
+
+[resource]
+script = ExtResource("catalog")
+entries = Array[ExtResource("entry")]([SubResource("Inquiry"), SubResource("Bamboo")])
