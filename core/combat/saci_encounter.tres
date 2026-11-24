@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SaciEncounterData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/saci_encounter_data.gd" id="script"]
+[ext_resource type="Resource" path="res://core/dialogue/stage_01/stage_01_script.tres" id="story"]
+
+[resource]
+script = ExtResource("script")
+narrative = ExtResource("story")
+joke_gain = 25
+play_gain = 25
+origin_gain = 35
+praise_gain = 15
+painted_praise_gain = 25
+pipe_gain = 40
+idle_turn_limit = 3
+trick_entries = Array[StringName]([&"battle.trick_tangle", &"battle.trick_key", &"battle.trick_milk"])
