@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="Stage01Narrative" format=3 uid="uid://bd0p3333ch7q3"]
+
+[ext_resource type="Script" uid="uid://r163n7pae7xh" path="res://core/dialogue/stage_01_narrative.gd" id="catalog"]
+[ext_resource type="Script" uid="uid://bel3mwf20p1io" path="res://core/dialogue/dialogue_choice_data.gd" id="choice"]
+[ext_resource type="Script" uid="uid://ciqmwomyuvipd" path="res://core/dialogue/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="enter"]
+script = ExtResource("entry")
+id = &"climax.enter"
+scene_id = &"scene_08"
+text = "Você segue o vento pela ladeira."
+
+[sub_resource type="Resource" id="return_yes"]
+script = ExtResource("choice")
+id = &"yes"
+label = "Voltar para a cidade"
+next_id = &"climax.go_city"
+
+[sub_resource type="Resource" id="return_no"]
+script = ExtResource("choice")
+id = &"no"
+label = "Ficar"
+
+[sub_resource type="Resource" id="return"]
+script = ExtResource("entry")
+id = &"climax.return"
+scene_id = &"scene_08"
+text = "Deseja descer e voltar para Santa Teresa?"
+choices = Array[ExtResource("choice")]([SubResource("return_yes"), SubResource("return_no")])
+
+[sub_resource type="Resource" id="go_city"]
+script = ExtResource("entry")
+id = &"climax.go_city"
+scene_id = &"scene_08"
+text = "Você deixa a praça para continuar sua investigação."
+
+[sub_resource type="Resource" id="encounter_battle"]
+script = ExtResource("choice")
+id = &"battle"
+label = "Encarar o Saci"
+next_id = &"climax.begin_battle"
+condition_id = &"climax.can_battle"
+
+[sub_resource type="Resource" id="encounter_back"]
+script = ExtResource("choice")
+id = &"back"
+label = "Voltar"
+
+[sub_resource type="Resource" id="encounter"]
+script = ExtResource("entry")
+id = &"climax.encounter"
+scene_id = &"scene_08"
+text = "O vento abre uma passagem até o Saci. Você pode se aproximar ou voltar a investigar antes de encará-lo."
+choices = Array[ExtResource("choice")]([SubResource("encounter_battle"), SubResource("encounter_back")])
+
+[sub_resource type="Resource" id="begin_battle"]
+script = ExtResource("entry")
+id = &"climax.begin_battle"
+scene_id = &"scene_08"
+text = "O Saci interrompe a risada por um instante. O vento gira em volta de vocês."
+condition_id = &"climax.can_battle"
+
+[resource]
+script = ExtResource("catalog")
+entries = Array[ExtResource("entry")]([SubResource("enter"), SubResource("return"), SubResource("go_city"), SubResource("encounter"), SubResource("begin_battle")])

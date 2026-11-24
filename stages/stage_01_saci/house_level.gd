@@ -9,6 +9,7 @@ signal story_state_applied(visual_state: StringName)
 @export var story_variants_ready: bool = false
 
 var applied_story_state: StringName = &""
+var _variant_disable_modes: Dictionary[CollisionObject2D, int] = {}
 
 @onready var player: Player = $YSortRoot/Player
 @onready var _hud: GameplayHUD = $GameplayHUD
@@ -30,11 +31,16 @@ func _ready() -> void:
 		player.set_movement_enabled(false)
 	WorldState.stage01.changed.connect(apply_story_state)
 	apply_story_state()
+	var ending_visual: StageEndingVisual = StageEndingVisual.new()
+	ending_visual.name = "StageEndingVisual"
+	add_child(ending_visual)
+	ending_visual.configure(self)
 
 
 func apply_story_state() -> void:
 	applied_story_state = WorldState.stage01.get_map_visual_state(StringName(scene_file_path.get_file().get_basename()))
 	if applied_story_state == &"":
+		_apply_map_visual_state(&"house_clean")
 		return
 	_apply_map_visual_state(applied_story_state)
 	story_state_applied.emit(applied_story_state)
@@ -50,8 +56,17 @@ func _apply_map_visual_state(visual_state: StringName) -> void:
 		if group != null:
 			var enabled: bool = chaotic == (variant == "State_Chaotic")
 			group.visible = enabled
-			# CollisionObject2D.DISABLE_MODE_REMOVE remove as colisões junto do grupo.
+			# Algumas props manuais mantêm o corpo ativo ao desativar; remover durante a troca.
+			for body: CollisionObject2D in group.find_children("*", "CollisionObject2D", true, false):
+				if not enabled and not _variant_disable_modes.has(body):
+					_variant_disable_modes[body] = body.disable_mode
+					body.disable_mode = CollisionObject2D.DISABLE_MODE_REMOVE
 			group.process_mode = Node.PROCESS_MODE_INHERIT if enabled else Node.PROCESS_MODE_DISABLED
+			if enabled:
+				for body: CollisionObject2D in group.find_children("*", "CollisionObject2D", true, false):
+					if _variant_disable_modes.has(body):
+						body.disable_mode = _variant_disable_modes[body]
+						_variant_disable_modes.erase(body)
 
 
 func _on_transition_requested(traveler: Player, scene_path: String, spawn_name: StringName) -> void:

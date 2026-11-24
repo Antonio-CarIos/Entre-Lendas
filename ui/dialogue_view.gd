@@ -4,6 +4,8 @@ extends PanelContainer
 
 @export_range(1.0, 200.0) var characters_per_second: float = 45.0
 @export var cancel_hint: String = "Esc: voltar"
+@export_range(0.1, 1.0) var panel_height_ratio: float = 0.88
+@export var reserved_height: float = 166.0
 
 var session: DialogueSession
 var selected_index: int = 0
@@ -29,7 +31,7 @@ func get_page_limit() -> int:
 	# Reservar espaço para escolhas e ajuda antes de paginar, inclusive em 320×240.
 	var viewport_size: Vector2 = get_viewport_rect().size
 	var width: float = maxf(120.0, viewport_size.x - 88.0)
-	var height: float = maxf(16.0, viewport_size.y * 0.88 - 166.0)
+	var height: float = maxf(16.0, viewport_size.y * panel_height_ratio - reserved_height)
 	var font: Font = body_label.get_theme_font(&"font")
 	var font_size: int = body_label.get_theme_font_size(&"font_size")
 	var columns: int = maxi(1, int(width / font.get_string_size("M", HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x))
@@ -43,7 +45,7 @@ func can_fit_page(text: String) -> bool:
 	var font_size: int = body_label.get_theme_font_size(&"font_size")
 	var measured: Vector2 = font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT,
 		maxf(120.0, viewport_size.x - 88.0), font_size)
-	return measured.y <= maxf(16.0, viewport_size.y * 0.88 - 166.0)
+	return measured.y <= maxf(16.0, viewport_size.y * panel_height_ratio - reserved_height)
 
 
 func present(next_session: DialogueSession) -> void:

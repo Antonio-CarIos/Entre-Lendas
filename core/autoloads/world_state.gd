@@ -31,6 +31,11 @@ func _ready() -> void:
 	stage01.ending_resolved.connect(_on_stage01_ending_resolved)
 
 
+func _process(delta: float) -> void:
+	if not get_tree().paused and not scene_transition.is_transitioning:
+		stage01.advance_investigation_time(delta)
+
+
 func register_entity_outcome(entity_id: StringName, outcome: WorldStateLogic.Outcome) -> bool:
 	return _state.register_entity_outcome(entity_id, outcome)
 

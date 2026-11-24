@@ -12,6 +12,7 @@ var director: AudioDirector = AudioDirector.new()
 var catalog: AudioCatalog = DEFAULT_CATALOG
 var scene_context: String = ""
 var ambience_id: StringName = &""
+var ambience_gain: float = 1.0
 var _music: AudioStreamPlayer
 var _ambience: AudioStreamPlayer
 var _music_id: StringName = &""
@@ -96,11 +97,11 @@ func _refresh_context() -> void:
 		music = &"menu"
 	elif map_name == "scene_01_book_intro":
 		music = &"book"
-	elif map_name in ["house_interior", "house_bedroom", "house_backyard", "santa_teresa_map", "saci_climax", "saci_turn_combat"]:
+	elif map_name in ["house_interior", "house_bedroom", "house_backyard", "santa_teresa_map", "saci_climax", "saci_turn_combat", "saci_epilogue"]:
 		music = &"city_sunset" if map_name in ["santa_teresa_map", "house_backyard"] else &"house_clean"
-		ambience = &"city_wind" if map_name in ["santa_teresa_map", "house_backyard"] else &"house_ambience"
+		ambience = &"city_wind" if map_name in ["santa_teresa_map", "house_backyard", "saci_climax", "saci_turn_combat"] else &"house_ambience"
 		if map_name in ["saci_climax", "saci_turn_combat"]:
-			music = &"climax"
+			music = &"city_sunset" if ClimaxInvestigationScript.is_clean_phase(state) else &"climax"
 		if state.active:
 			match state.phase:
 				&"scene_4_dialogue": music = &"saci_conversation"
@@ -112,6 +113,10 @@ func _refresh_context() -> void:
 				&"epilogue_friendship": music = &"epilogue_friendship"
 				&"completed":
 					music = &"epilogue_friendship" if state.final_outcome == WorldStateLogic.Outcome.FRIENDSHIP else &"epilogue_capture"
+		if state.final_outcome != WorldStateLogic.Outcome.UNDECIDED:
+			ambience = &""
+			if state.final_outcome == WorldStateLogic.Outcome.CAPTURE:
+				music = &""
 	director.request_music(music)
 	set_ambience(ambience)
 
@@ -124,6 +129,14 @@ func set_ambience(cue_id: StringName) -> void:
 	_ambience.stream = _get_stream(cue_id, AudioCue.Kind.AMBIENCE)
 	if _ambience.stream != null:
 		_ambience.play()
+
+
+## Ganho cosmético da ambiência, separado dos volumes/mudos configurados pelo jogador.
+func set_ambience_gain(value: float) -> void:
+	if not is_finite(value):
+		return
+	ambience_gain = clampf(value, 0.0, 1.0)
+	_ambience.volume_linear = ambience_gain
 
 
 func begin_hat_silence() -> bool:
@@ -157,6 +170,8 @@ func stop_all() -> void:
 
 
 func play_sfx(cue_id: StringName) -> AudioStreamPlayer:
+	if cue_id == &"saci_laugh" and WorldState.stage01.final_outcome == WorldStateLogic.Outcome.CAPTURE:
+		return null
 	var stream: AudioStream = _get_stream(cue_id, AudioCue.Kind.SFX)
 	if stream == null or director.silenced:
 		return null
@@ -171,6 +186,8 @@ func play_sfx(cue_id: StringName) -> AudioStreamPlayer:
 
 
 func play_positional(cue_id: StringName, world: Node2D, position: Vector2) -> AudioStreamPlayer2D:
+	if cue_id == &"saci_laugh" and WorldState.stage01.final_outcome == WorldStateLogic.Outcome.CAPTURE:
+		return null
 	var stream: AudioStream = _get_stream(cue_id, AudioCue.Kind.SFX)
 	if stream == null or director.silenced or not is_instance_valid(world) or not world.is_inside_tree():
 		return null

@@ -4,6 +4,8 @@ extends Node
 
 signal started(sequence_id: StringName)
 signal finished(completed: bool, reason: String)
+## Última oportunidade de estabilizar o mundo antes de retirar o preto/controle modal.
+signal finishing(completed: bool, reason: String)
 
 var running: bool = false
 var step_index: int = -1
@@ -208,6 +210,7 @@ func _finish(completed: bool, reason: String) -> void:
 		return
 	running = false
 	_waiting_dialogue = false
+	finishing.emit(completed, reason)
 	_finish_visual()
 	for camera: Camera2D in _cameras:
 		if is_instance_valid(camera):

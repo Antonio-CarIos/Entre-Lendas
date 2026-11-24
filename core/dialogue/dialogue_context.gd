@@ -121,6 +121,7 @@ func _apply(effect: StringName) -> bool:
 		return state.grant_quest_item(load(path) as ItemData, inventory)
 	match effect:
 		&"mark_empathy": return state.saci_empatico or state.mark_empathy()
+		&"mark_tram_seen": return state.viu_muro_ou_bonde or state.mark_tram_seen()
 		&"paint_gorro", &"paint_bambu", &"paint_redemoinho":
 			var symbol: StringName = StringName(expression.substr(6))
 			return state.muro_simbolo_escolhido == symbol or state.paint_mural(symbol)

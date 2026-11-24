@@ -18,6 +18,7 @@ var _restore_movement: bool = true
 var dialogue_context: DialogueContext
 var dialogue_session: DialogueSession
 var _sequence_owner: Node
+var exploration_hint: String = ""
 
 @onready var _shade: ColorRect = $Screen/Shade
 @onready var _dialogue: Panel = $Screen/Dialogue
@@ -278,3 +279,11 @@ func _refresh_objective() -> void:
 	var objective: Label = $Screen/Objective
 	objective.text = "Objetivo: " + WorldState.stage01.objective
 	objective.visible = mode == ModalMode.NONE and WorldState.stage01.active
+	var hint: Label = $Screen/ExplorationHint
+	hint.text = exploration_hint
+	hint.visible = objective.visible and not exploration_hint.is_empty()
+
+
+func set_exploration_hint(message: String) -> void:
+	exploration_hint = message
+	_refresh_objective()

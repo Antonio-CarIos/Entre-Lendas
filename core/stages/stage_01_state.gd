@@ -77,6 +77,12 @@ var _claimed_items: Dictionary[StringName, bool] = {}
 var _unlocked_clues: Array[StringName] = []
 var _read_clues: Array[StringName] = []
 var _mural_panels: Array[int] = []
+## Relógio visual da investigação; não emite changed a cada frame.
+var investigation_time: float:
+	get:
+		return _investigation_time
+
+var _investigation_time: float = 0.0
 
 
 func begin() -> bool:
@@ -102,6 +108,7 @@ func reset() -> void:
 	_unlocked_clues.clear()
 	_read_clues.clear()
 	_mural_panels.clear()
+	_investigation_time = 0.0
 	if had_phase:
 		phase_changed.emit(_phase)
 	if was_dirty or had_phase:
@@ -149,7 +156,8 @@ func mark_empathy() -> bool:
 
 
 func paint_mural(symbol: StringName) -> bool:
-	if _phase != &"scene_7_street_hub" or muro_pintado or symbol not in [&"gorro", &"bambu", &"redemoinho"]:
+	if _phase not in [&"scene_7_street_hub", &"incomplete_recovery"] or muro_pintado \
+		or symbol not in [&"gorro", &"bambu", &"redemoinho"]:
 		return false
 	_mural_symbol = symbol
 	changed.emit()
@@ -157,7 +165,7 @@ func paint_mural(symbol: StringName) -> bool:
 
 
 func mark_tram_seen() -> bool:
-	if _phase != &"scene_7_street_hub" or _saw_wall_or_tram:
+	if _phase not in [&"scene_7_street_hub", &"incomplete_recovery"] or _saw_wall_or_tram:
 		return false
 	_saw_wall_or_tram = true
 	changed.emit()
@@ -166,7 +174,8 @@ func mark_tram_seen() -> bool:
 
 ## Chamar após terminar o texto do quadro, não apenas entrar na área.
 func read_mural_panel(panel: int) -> bool:
-	if _phase != &"scene_7_street_hub" or panel < 1 or panel > 6 or panel in _mural_panels:
+	if _phase not in [&"scene_7_street_hub", &"incomplete_recovery"] \
+		or panel < 1 or panel > 6 or panel in _mural_panels:
 		return false
 	_mural_panels.append(panel)
 	_saw_wall_or_tram = true
@@ -181,6 +190,16 @@ func read_mural_panel(panel: int) -> bool:
 
 func get_read_mural_panels() -> Array[int]:
 	return _mural_panels.duplicate()
+
+
+func advance_investigation_time(delta: float) -> void:
+	if _active and _phase in [&"scene_7_street_hub", &"incomplete_recovery"] \
+		and is_finite(delta) and delta > 0.0:
+		_investigation_time += delta
+
+
+func get_bamboo_resonance() -> float:
+	return (1.0 - cos(fposmod(investigation_time, 4.0) * TAU / 4.0)) * 0.5
 
 
 func unlock_clue(clue_id: StringName) -> bool:
@@ -250,22 +269,38 @@ func is_friendship_prepared(inventory: InventorySystem, pipe_offered: bool = fal
 	return inventory != null and (pipe_offered or inventory.has_item(&"cachimbo_fumo")) and pistas_saci_lidas >= 3
 
 
-## Consumo/reserva pertencem ao futuro controlador de batalha, não ao registro moral.
-func resolve_ending(result: WorldStateLogic.Outcome, inventory: InventorySystem, calm_progress: int = 0, pipe_offered: bool = false) -> bool:
+## O controlador fornece somente as reservas confirmadas. Consumo precede os sinais.
+func resolve_ending(result: WorldStateLogic.Outcome, inventory: InventorySystem, calm_progress: int = 0,
+		pipe_offered: bool = false, consumption: Dictionary[StringName, int] = {}) -> bool:
 	if _phase != &"scene_8_climax" or _outcome != WorldStateLogic.Outcome.UNDECIDED:
 		return false
+	if inventory == null or not inventory.can_consume_items(consumption):
+		return false
+	var next_phase: StringName
 	if result == WorldStateLogic.Outcome.CAPTURE:
 		if not is_capture_prepared(inventory):
 			return false
-		_phase = &"epilogue_capture"
+		next_phase = &"epilogue_capture"
 	elif result == WorldStateLogic.Outcome.FRIENDSHIP:
 		if calm_progress < 100 or not is_friendship_prepared(inventory, pipe_offered):
 			return false
-		_phase = &"epilogue_friendship"
+		next_phase = &"epilogue_friendship"
 	else:
 		return false
 	_outcome = result
+	_phase = next_phase
+	if result == WorldStateLogic.Outcome.FRIENDSHIP:
+		if consumption.has(&"cachimbo_fumo"):
+			_events[&"ending_pipe_offered"] = true
+		if consumption.has(&"gorro_saci"):
+			_events[&"ending_hat_returned"] = true
+	inventory.consume_items(consumption)
+	# Novo Jogo disparado por um observador cancela a publicação do encontro antigo.
+	if _outcome != result or _phase != next_phase or not _active:
+		return false
 	ending_resolved.emit(result)
+	if _outcome != result or _phase != next_phase or not _active:
+		return false
 	phase_changed.emit(_phase)
 	changed.emit()
 	return true
@@ -273,7 +308,7 @@ func resolve_ending(result: WorldStateLogic.Outcome, inventory: InventorySystem,
 
 ## Consulta pura: carregar mapas nunca faz advance_to() nem reinicia progresso.
 func get_map_visual_state(map_id: StringName) -> StringName:
-	if map_id not in [&"house_interior", &"house_bedroom", &"house_backyard", &"santa_teresa_map"]:
+	if map_id not in [&"house_interior", &"house_bedroom", &"house_backyard", &"santa_teresa_map", &"saci_climax"]:
 		return &""
 	if not _active:
 		return &""

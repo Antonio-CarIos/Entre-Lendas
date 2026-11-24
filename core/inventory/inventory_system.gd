@@ -39,6 +39,29 @@ func has_item(item_id: StringName) -> bool:
 	return get_quantity(item_id) > 0
 
 
+func can_consume_items(requirements: Dictionary[StringName, int]) -> bool:
+	for item_id: StringName in requirements:
+		if requirements[item_id] <= 0 or get_quantity(item_id) < requirements[item_id]:
+			return false
+	return true
+
+
+## Confirma todos os recursos antes de notificar; não publica consumo parcial.
+func consume_items(requirements: Dictionary[StringName, int]) -> bool:
+	if not can_consume_items(requirements):
+		return false
+	for item_id: StringName in requirements:
+		_quantities[item_id] -= requirements[item_id]
+		if _quantities[item_id] == 0:
+			_quantities.erase(item_id)
+			_items.erase(item_id)
+	for item_id: StringName in requirements:
+		item_removed.emit(item_id)
+	if not requirements.is_empty():
+		inventory_changed.emit()
+	return true
+
+
 func get_quantity(item_id: StringName) -> int:
 	return _quantities.get(item_id, 0)
 
