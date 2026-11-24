@@ -45,3 +45,9 @@ env XDG_DATA_HOME=/tmp/entre_lendas_task26/data XDG_CONFIG_HOME=/tmp/entre_lenda
 Validação funcional de 19/11/2026: **12/12 testes específicos e 196/196 testes do projeto**, 9.138 asserts, sem erros ou warnings na suíte completa, Godot 4.7.2 / GUT 9.6.1.
 
 A revisão auditiva com assets finais e a revisão gráfica nativa não foram realizadas neste ambiente headless. O aceite sonoro final permanece pendente; a próxima implementação narrativa é **Task 2.7 — Primeira chegada a Santa Teresa**.
+
+A saída do Saci usa `AudioManager.set_ambience_gain(value)` para um crescendo cosmético 0–1, separado dos volumes/mudos de `MenuPreferences`. O controlador captura e restaura o ganho e a ambiência ao terminar/cancelar; o novo contexto da Cena 6 continua responsável pela seleção da música. Nenhuma gravação foi adicionada pela Task 2.11.
+
+**Task 2.19:** ladeira e abertura do combate usam contexto de vento da cidade; visita limpa mantém música de entardecer. Na ladeira caótica, a intensidade da ambiência cresce de 0,35 a 1 conforme a altura, sem alterar preferências, e volta a 1 ao sair. As rajadas visuais respeitam efeitos reduzidos. Esta integração não entrega as 24 gravações ainda ausentes do catálogo; escuta/mistura continuam nas tasks de áudio/acabamento.
+
+**Task 2.21:** A/Captura pede silêncio em mapas/epílogo (BGM e ambiente vazios), mantendo Pop e bloqueando risada. B usa contexto de amizade e pede pétalas/risada no quadro final. Flags de apresentação evitam repetir esses pedidos ao recarregar conclusão. Os arquivos sonoros continuam pendentes na Task 2.6; integração não equivale a gravação/mixagem entregue.

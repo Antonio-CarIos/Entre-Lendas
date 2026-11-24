@@ -1,6 +1,6 @@
 # Arte da Fase 1 — auditoria da Task 2.9
 
-**Situação: entrega parcial. A Task 2.9 não está concluída.** A entidade reutilizável e a forma de redemoinho existente estão integradas e testáveis, mas faltam a forma de uma perna e os frames específicos de aparição/fala/giro/despedida. Não iniciar a Cena 4 mostrando o redemoinho no lugar da perna. O quadrado vermelho autorizado pelo usuário continua reservado ao combate da Task 2.20.
+**Diretriz atual do usuário:** o Saci com redemoinho desta pasta é a forma oficial. A perna única deixou de ser requisito. A entidade e a conversa estão integradas usando os PNGs fornecidos, idle real e encenação nativa de aparição/fumaça. As propostas anteriores de perna única abaixo são opcionais e não bloqueiam a progressão. A revisão de 24/11/2026 integra os sprites frontais idle/attack/hurt e o GIF fornecido. Os nove frames recebidos em battle/laughing estão ligados ao clipe laugh nas reações amigáveis; o quadrado só aparece se não houver arte válida. As pendências históricas abaixo devem ser interpretadas segundo essa atualização.
 
 ## O que foi encontrado
 
@@ -8,12 +8,12 @@
 | --- | --- |
 | Saci de exploração com redemoinho | 24 PNGs em `assets/art/characters/folklore/saci/`: quatro poses idle e cinco frames walk por direção. Todos mostram vento no lugar das pernas. |
 | Tamanhos nativos | Idle 80×80; walk_down 64×80; walk_up/left/right 96×96. O desenho visível chega a 41 px de largura e 69 px de altura; forçar recorte 32×64 apagaria pixels. |
-| Saci com uma perna | Não encontrado nos PNGs de produção. O usuário informou novos assets prontos; aguarda-se o caminho. Um cache antigo `saci_perna_unica.png` tem aparência/anatomia divergentes e não foi promovido a asset final. Não há clipes humanos aprovados de aparição, fala, giro ou despedida. |
+| Saci com uma perna | Variante opcional, não solicitada na diretriz atual. O Saci oficial tem redemoinho substituindo as pernas. |
 | Base humana obrigatória | Não existe no caminho do projeto `assets/art/_templates/character_base/body/`. Foi localizado o pacote original em Downloads, `Assets/World Build - Character Pack - 0.2/Character/Body_A/`, com Head/Chest/Legs/Arm_L/Arm_R e Idle/Walk/Run. Não foi copiado para produção; antes de gerar, inspecionar seu grid real (pranchas Idle Down de Head/Legs medem 384×128) e seus termos. |
 | Templates de cenário | Presentes em `_templates/tileset_base/`; atlas Light_Woody/Props inspecionado. Escala 32×32, madeira quente, laranja, contorno escuro e sombras simples. |
 | Inventário | Oito ícones limpos 32×32 já existem em `assets/art/items/stage_01/`. Gorro e páginas são candidatos relacionados a props estáticos; não precisam de nova geração só para aparecer na UI. Não aplicar brilho de mapa às texturas da UI. |
 | Objetos e espaços existentes | Sofá/almofada/leite e móveis no atlas da casa; relógio nativo e fio de crina da Task 2.8; pegadas em `tilesets/stage_01/forest/saci_footprints.png`; banco/bonde/quitanda/cavalo/galinhas/bambuzal já disponíveis. Preservar todos. |
-| Mural | Seis Marker2D `Panel01…Panel06`, com reserva individual de **40×48**, separados por 56 px. O muro existe; os seis desenhos narrativos não. |
+| Mural | Seis Marker2D `Panel01…Panel06`, com reserva individual de **40×48**, separados por 56 px. Muro vazio, seis desenhos e três pinturas foram recebidos/integrados em 2.16 por regiões de textura; flores disponíveis para 2.21. |
 | PixelLab conectado | A listagem completa também localizou `6a3eca75-75a1-4254-929c-ba2b30a2462b`, chamado “dark-skinned boy wearing a red”, com quatro direções e redemoinho, correspondente aos PNGs locais. A busca apenas por “Saci” omitia esse personagem. O Saci de batalha 96×96 com duas direções (`43129601-5ea4-4163-bc44-c7aab7ab4179`) também tem vento. As imagens antigas inspecionadas na galeria igualmente mostram redemoinho. Nenhum foi usado como substituto da perna única ou do quadrado vermelho de combate. |
 
 Nenhum PNG foi gerado, redesenhado, reamostrado ou sobrescrito nesta Task. O catálogo de origem/licença dos PNGs do Saci recebidos ainda precisa de confirmação do autor; não atribuir esses arquivos automaticamente a uma geração efetuada nesta sessão. O pacote de cenário tem os termos de Anokolisa já guardados em `_templates/tileset_base/_source/world_build/Terms.txt`.
@@ -36,47 +36,43 @@ Os caminhos abaixo são **destinos propostos**, não arquivos existentes nem ref
 
 | Prioridade / Task | Destino relativo a `assets/art/` | Canvas por frame / quantidade proposta | Conteúdo e pivô |
 | --- | --- | --- | --- |
-| Essencial 2.9–2.10 | `characters/folklore/saci/one_leg/idle/{down,up,left,right}/` | 32×64; 4 frames por direção; 8 FPS, loop | Mesmo menino, pele brasileira natural, gorro vermelho cônico, shorts rasgados, **uma única perna centralizada**; base dos pés no centro inferior. |
-| Essencial 2.9–2.10 | `characters/folklore/saci/one_leg/appear/down/` | 32×64; 8 frames; 8 FPS, sem loop | Gorro, olhos, sorriso e uma perna que pousa; fundo transparente. A fumaça é efeito separado. |
-| Essencial 2.9–2.10 | `characters/folklore/saci/one_leg/talk/down/` | 32×64; 4 frames; 8 FPS, loop | Boca/expressão/pequenos gestos, mesma roupa e silhueta, pé fixo. |
-| Essencial 2.9–2.11 | `characters/folklore/saci/one_leg/spin/down/` | 32×64; 8 frames; 8 FPS, sem loop | Giro sobre uma perna; manter o apoio e não desenhar segunda perna. |
-| Essencial 2.9–2.11 | `characters/folklore/saci/one_leg/depart/down/` | 32×64; 8 frames; 8 FPS, sem loop | Transição coerente para vento, final transparente. Não apenas repetir walk. |
+| Opcional — variante humana | `characters/folklore/saci/one_leg/idle/{down,up,left,right}/` | 32×64; 4 frames por direção; 8 FPS, loop | Mesmo menino, pele brasileira natural, gorro vermelho cônico, shorts rasgados, **uma única perna centralizada**; base dos pés no centro inferior. |
+| Opcional — variante humana | `characters/folklore/saci/one_leg/appear/down/` | 32×64; 8 frames; 8 FPS, sem loop | Gorro, olhos, sorriso e uma perna que pousa; fundo transparente. A fumaça é efeito separado. |
+| Opcional — variante humana | `characters/folklore/saci/one_leg/talk/down/` | 32×64; 4 frames; 8 FPS, loop | Boca/expressão/pequenos gestos, mesma roupa e silhueta, pé fixo. |
+| Opcional — variante humana | `characters/folklore/saci/one_leg/spin/down/` | 32×64; 8 frames; 8 FPS, sem loop | Giro sobre uma perna; manter o apoio e não desenhar segunda perna. |
+| Opcional — variante humana | `characters/folklore/saci/one_leg/depart/down/` | 32×64; 8 frames; 8 FPS, sem loop | Transição coerente para vento, final transparente. Não apenas repetir walk. |
 | Exploração futura | `characters/folklore/saci/one_leg/walk/{down,up,left,right}/` | 32×64; 8 frames por direção; 8 FPS, loop | Deslocamento em pequenos pulos da perna única, sem mecânica de plataforma. Side pode ser espelhado **se** esse for o layout fornecido; adaptar explicitamente o mapeamento. |
-| Essencial 2.10 | `effects/stage_01/saci/bottle_smoke/` | 64×96; 8 frames; 8 FPS, sem loop | Fumaça creme/cinza quente subindo da garrafa; origem centro inferior, não tapar todo o texto. |
-| Essencial 2.11/2.19 | `effects/stage_01/saci/whirlwind_large/` | 128×192; 8 frames; 8 FPS, loop | Furacão de poeira/vento, com objetos da casa orbitando; centro inferior. Não ampliar o Saci pequeno como se fosse esse asset. |
+| Opcional — substituição da fumaça nativa | `effects/stage_01/saci/bottle_smoke/` | 64×96; 8 frames; 8 FPS, sem loop | Fumaça creme/cinza quente subindo da garrafa; origem centro inferior, não tapar todo o texto. |
+| Opcional — acabamento 2.23 | `effects/stage_01/saci/whirlwind_large/` | Proposta 128×192; 8 frames; 8 FPS, loop | Substituição artística do cone/anéis/objetos nativos de ClimaxWhirlwind, já funcionais em 2.19 junto ao Saci original em escala nativa. Não ampliar o Saci pequeno como se fosse esse asset. |
 
-A forma de redemoinho já disponível pode servir à exploração/saída quando apropriada; não serve à conversa de perna única ou ao furacão grande. Se o objetivo for também substituir sua arte por frames estritos 32×64, criar uma variante coerente sobre a mesma base/identidade, preservando os PNGs legados até validar o novo conjunto. O slot `whirlwind_canvas` aceita o tamanho real do novo Resource, sem alterar a protagonista.
+A forma de redemoinho é a versão oficial para a conversa/exploração/saída. O furacão grande do clímax permanece um efeito separado. Se o objetivo for também substituir sua arte por frames estritos 32×64, criar uma variante coerente sobre a mesma base/identidade, preservando os PNGs legados até validar o novo conjunto. O slot `whirlwind_canvas` aceita o tamanho real do novo Resource, sem alterar a protagonista.
 
 ## Demais pendências por Task
 
 | Task | Destino proposto relativo a `assets/art/` | Medidas / frames propostos | Uso e reaproveitamento |
 | --- | --- | --- | --- |
-| 2.12 | `props/stage_01/house/spilled_milk.png` | 32×32; 2 frames | Leite derramado com carinhas. A jarra atual é reutilizável; a poça não existe. |
-| 2.12 | `props/stage_01/house/horsehair_barrier.png` | 96×32; 1 frame | Crina trançada na escada. O fio pequeno sobre a cama existe; não é a barreira da escada. |
-| 2.12 | `props/stage_01/house/gorro_graffiti.png` | 64×48; 1 frame | Gorro desenhado a carvão; frase “Quem perde o gorro perde o rumo” em Label pixel separado ou diálogo, para legibilidade. |
-| 2.12 | Sem PNG novo obrigatório | Recortes existentes | Almofada no lustre, móveis deslocados, relógio caótico, bilhete Obrigado pela rolha e estante sem garrafa podem usar atlas/nós atuais. A **variante caótica editável ainda precisa ser montada e testada**, não está pronta por esses recortes existirem. |
-| 2.13 | `props/stage_01/street/hanging_clothes/` | 32×48; 4 frames por peça | Camisa/roupa em poste. Reutilizar os mesmos tecidos do varal quando coerente. Pegadas já existem; conferir recortes e traçado na implementação. |
-| 2.14 | `props/stage_01/house/clothesline/mismatched_socks.png` | 32×32; 4 frames | Meias sem par e pingos. |
-| 2.14 | `props/stage_01/house/clothesline/shirt.png` | 32×48; 4 frames | Camisa invertida com número/buraco. Texto narrativo legível no diálogo, sem depender de letras minúsculas desenhadas. |
-| 2.14 | `props/stage_01/house/clothesline/dress_note.png` | 32×48; 4 frames | Vestido e bilhete preso; manter mesma iluminação. |
-| 2.14 | `props/stage_01/house/clothesline/fake_cap.png` | 32×32; 6 frames de balanço | Seis instâncias com fases diferentes, não seis novos itens no inventário. O gorro verdadeiro permanece parado e distinguível pelo texto/temperatura/cheiro. |
-| 2.14 | Reusar `items/stage_01/gorro_saci.png` como candidato | 32×32; 1 frame existente | Ícone relacionado e limpo; para varal, compor pregador/apoio e aprovar visualmente, sem alterar o ícone da UI. Não considerar o puzzle pronto só porque o PNG existe. |
-| 2.14 | `effects/stage_01/saci/micro_whirlwind/` | 32×32; 6 frames; sem loop | Pulso do gorro; som/silêncio já têm infraestrutura em 2.6. |
+| 2.12 | `props/stage_01/house/spilled_milk.png` | 32×32; 2 frames | Substituição artística opcional: poça e três carinhas já compostas por nós editáveis em house_chaos_details.tscn; jarra real reutilizada. |
+| 2.12 | `props/stage_01/house/horsehair_barrier.png` | 96×32; 1 frame | Substituição artística opcional: barreira de crina já composta por Line2D com colisão World independente; fio da cama preservado. |
+| 2.12 | `props/stage_01/house/gorro_graffiti.png` | 64×48; 1 frame | Substituição artística opcional: gorro/redemoinho a carvão composto por Line2D; frase em Label pixel e diálogo. |
+| 2.12 | Sem PNG novo obrigatório | Recortes existentes | Almofada no lustre, móveis deslocados, relógio caótico, bilhete Obrigado pela rolha e estante sem garrafa podem usar atlas/nós atuais. Variante caótica editável montada e testada na Task 2.12; detalhes em HOUSE_CHAOS.md. |
+| 2.13 | `props/stage_01/street/hanging_clothes/` | 32×48; 4 frames por peça | Substituição artística opcional: hanging_shirt.tscn já compõe roupa/pregador por nós editáveis, reutilizados no quintal; balanço nativo opcional. Pegadas originais inspecionadas e percursos físicos validados em 2.13. |
+| 2.14 | `props/stage_01/house/clothesline/mismatched_socks.png` | 32×32; 4 frames | Substituição artística opcional: meias sem par já compostas por Polygon2D em BackyardPuzzleDetails; narração dos pingos ligada. |
+| 2.14 | `props/stage_01/house/clothesline/shirt.png` | 32×48; 4 frames | Substituição artística opcional: camisa nativa existente invertida, com número em Line2D; descrição completa pelo teclado. |
+| 2.14 | `props/stage_01/house/clothesline/dress_note.png` | 32×48; 4 frames | Substituição artística opcional: vestido/bilhete já compostos por Polygon2D, com texto completo no diálogo. |
+| 2.14 | `props/stage_01/house/clothesline/fake_cap.png` | 32×32; 6 frames de balanço | Substituição artística opcional: seis cópias do PNG original com balanço nativo em fases diferentes; verdadeiro parado e distinguível pelo texto/temperatura/cheiro. |
+| 2.14 | Reusar `items/stage_01/gorro_saci.png` como candidato | 32×32; 1 frame existente | PNG original integrado ao puzzle com pregadores/apoio em nós, sem alterar ícone da UI. Fluxo validado na Task 2.14; revisão gráfica nativa final em 2.23. |
+| 2.14 | `effects/stage_01/saci/micro_whirlwind/` | 32×32; 6 frames; sem loop | Substituição artística opcional: HatMicroWhirlwind compõe o pulso local por geometria nativa; silêncio de 3 segundos integrado ao AudioManager em 2.14. |
 | 2.14 | Opcional `props/stage_01/house/clothesline/sheet.png` | 64×32; 4 frames | Lençol decorativo; não vira sexto requisito de investigação. |
-| 2.15 | `effects/stage_01/saci/pipe_smoke/` | 32×32; 6 frames; loop | Fumo fino sobre o banco/cachimbo. Ícone do cachimbo e identidade lógica já existem. |
-| 2.16 | `props/stage_01/street/mural/panel_01.png` | **40×48**; 1 frame | Menino da mata/Saci-Cererê entre rios e árvores. |
-| 2.16 | `props/stage_01/street/mural/panel_02.png` | **40×48**; 1 base + 4 frames de brilho | Bambu com mãozinha; brilho sincronizado pelo controlador ao bambuzal. |
-| 2.16 | `props/stage_01/street/mural/panel_03.png` | **40×48**; 1 frame | Roda de capoeira; representação de uma versão da lenda, sem impor origem única. |
-| 2.16 | `props/stage_01/street/mural/panel_04.png` | **40×48**; 1 frame | Gorro e referências a outras narrativas; manter o mesmo menino. |
-| 2.16 | `props/stage_01/street/mural/panel_05.png` | **40×48**; 6 frames; loop | Vento e travessuras/objetos. |
-| 2.16 | `props/stage_01/street/mural/panel_06.png` | **40×48**; 1 frame | Mãos nas bordas e centro vazio para pintar. Frase em Label/diálogo, sem copiar o concept. |
-| 2.16 | `props/stage_01/street/mural/symbol_{gorro,bambu,redemoinho}.png` | 32×32; 1 frame cada | Três decalques originais com transparência, margem para caber no quadro 6. Ícones da mochila não contam como seis grafites concluídos. |
-| 2.17 | `props/stage_01/street/cracked_bamboo.png` | 32×48; 1 base + 4 frames de brilho | Gomo rachado e mãozinha, coerente com quadro 2. O bambuzal atual existe, este gomo não. |
-| 2.17 | Reusar página/atlas, ou `props/stage_01/street/newspapers_1917.png` | 32×32; 1 frame | Jornais no bonde; a leitura de 1917 fica no diálogo/diário, sem exigir texto legível em 32 px. |
-| 2.19 | Usar tiles atuais de estrutura, pedra e escada | Tiles de 32×32 existentes | Ladeira/terraço ainda não montados. Só pedir peças extras se os recortes reais não resolverem; o furacão grande continua essencial. |
+| 2.15 | `effects/stage_01/saci/pipe_smoke/` | 32×32; 6 frames; loop | Substituição artística opcional: BenchPipeVisual já desenha fumaça pixelada nativa sobre o PNG original do cachimbo, só enquanto a unidade estiver disponível. Não há nova textura gerada; efeitos reduzidos mantêm os fragmentos imóveis. |
+| 2.16 | `props/stage_01/mural/muro_quadro_{1…6}_*.png` | Originais 64×64; região 40×24, canvas 40×48 | Seis quadros recebidos/integrados por AtlasTexture, sem modificar PNGs. Quadro 2 sincronizado ao bambu real. |
+| 2.16 | `props/stage_01/mural/muro_quadro_6_{gorro,bambum,redemoinho}.png` | Originais 64×64; mesmo recorte e margem | Variantes completas persistentes, sem necessidade de decalques separados. Nome bambum original preservado. |
+| 2.16 | Vento do quadro 5 | Seis poses nativas a 8 FPS | Line2D sobre a pintura original, pausa na leitura/transição e oculto com efeitos reduzidos. Não exige PNGs animados adicionais. |
+| 2.17 | Opcional `props/stage_01/street/cracked_bamboo.png` | Proposta 32×48; 1 base, brilho nativo | Gomo/marca de mãozinha já compostos por nós em cracked_bamboo.tscn, corpo horizontal 32×12, com pulso compartilhado do quadro 2. PNG dedicado seria substituição artística opcional. |
+| 2.17 | Opcional `props/stage_01/street/newspapers_1917.png` | Proposta 32×32; 1 frame | Jornais já compostos por Polygon2D/Line2D sobre os vidros do bonde; leitura de 1917 na HUD/diário, sem exigir texto legível em miniatura. |
+| 2.19 | Usar tiles atuais de estrutura, pedra e escada | Tiles de 32×32 existentes | Ladeira/terraço montados e editáveis em saci_climax.tscn. Recortes atuais suficientes; furacão grande composto por nós nativos e arte original. Sheet exclusivo é opcional no acabamento. |
 | 2.20 | Nenhuma geração agora | Quadrado vermelho autorizado | Manter ponto para futura arte de batalha. O asset remoto encontrado não substitui automaticamente a decisão do usuário. |
 | 2.21 | `effects/stage_01/saci/petals/` | 32×32; 6 frames; sem loop | Pétalas na amizade, luz quente, cores que não confundam com dano. |
-| 2.21 | `props/stage_01/street/mural/flowers.png` | 32×32; 1 frame repetível | Flores no muro após amizade. Paleta do template de vegetação. |
+| 2.21 | `props/stage_01/mural/muro_quadro_6_flores.png` | Original recebido 64×64 | Disponível para integrar no epílogo; não recriar flowers.png. |
 | 2.21 | Reusar garrafa e quadros com efeitos de paleta | Sem PNG novo obrigatório | Captura: garrafa cheia/pesada, quadros desbotados e retorno à ordem. Não apagar pintura/progresso; encenar e validar em 2.21. |
 | 2.23 | Cinco páginas da introdução e áudio | Ver `BOOK_INTRO.md` / `assets/audio/README.md` | Pendências anteriores continuam abertas; não são supridas pela entidade de exploração. |
 
@@ -105,6 +101,27 @@ godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_sac
 godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 ```
 
-Para concluir 2.9: identificar os novos assets de uma perna com as ações reais; vincular `one_leg` em `saci_visuals.tres`, respeitar canvas/pivô, rever a prévia e repetir os testes. A preparação isolada da conversa de 2.10 está em [SACI_CONVERSATION.md](SACI_CONVERSATION.md), sem ativação no mapa e sem efeitos da garrafa. Saída/desmaio de 2.11 continuam pendentes. Os marcadores de Saci/despertar documentados na Task 2.8 ainda devem ser validados nessas cenas.
+A Task 2.9 foi ajustada à confirmação do usuário sobre a forma oficial. A conversa está integrada ao mapa; detalhes em [SACI_CONVERSATION.md](SACI_CONVERSATION.md). A Task 2.11 implementou a saída/desmaio com o redemoinho oficial e efeitos nativos, e validou o marcador de despertar em (320,440). A Task 2.12 completou a variante caótica e suas interações com composição nativa editável; não foram gerados PNGs novos.
 
 **Validação de 19/11/2026:** 11/11 testes específicos do Saci e **234/234 testes do projeto**, 9.935 asserts, via Godot 4.7.2/GUT 9.6.1 headless, sem erros ou warnings. Os três scripts novos passaram em `--check-only`; a prévia iniciou com `--quit-after 3` sem erros. Comparação de hashes confirmou todos os mapas, Player, PNGs/imports originais, templates disponíveis e project.godot intactos. Inspeção de recortes por CPU não substitui a revisão gráfica nativa final. Esses resultados aprovam a infraestrutura e o material existente, não os assets ainda ausentes.
+
+Validação atual: **261/261 testes**, 19 scripts e 10.450 asserts, sem erros ou warnings. Os 11 testes reais da sequência passaram. O patch de atualização da sprint está em `/tmp/concluir_tasks_2_9_2_10.patch`, pois `.agents` permanece protegida para gravação neste ambiente.
+
+**Task 2.11:** vento/vinheta são efeitos nativos temporários; nenhuma geração de PNG foi necessária. A fundação caótica editável usa props já existentes. Furacão grande do clímax, gravações sonoras e props específicos do despertar continuam nas tasks futuras. Ver [SACI_DEPARTURE.md](SACI_DEPARTURE.md).
+
+**Task 2.12:** despertar e pistas integrados; leite/crina/grafite usam geometria nativa com a fonte pixel existente, almofada/jarra usam o atlas original. Esses nós são conteúdo editável funcional; não são novos PNGs. Sprites dedicados podem substituir a composição no acabamento. **288/288 testes** passaram, sem erros ou warnings. Rotas e montagem organizada preservadas; revisão gráfica/sonora final continua em 2.23. Contrato: [HOUSE_CHAOS.md](HOUSE_CHAOS.md).
+
+**Task 2.13:** roupa é composição nativa editável, sem sheet/frames PNG novos; vaso, caixa e almofada reutilizam PNGs de produção. Rastros usam o PNG original de um único pé com marcadores editáveis, sem alterar tiles ou colisões. Os seis grafites dedicados continuam pendentes para 2.16; esta task não os substitui por ícones ou marcadores. Revisão gráfica/sonora final continua em 2.23. Ver [STREET_HUB.md](STREET_HUB.md).
+
+**Task 2.14:** puzzle funcional entregue com PNGs originais de gorro/fita, composição nativa de roupas/crina e micro-redemoinho. Nenhum sheet/PNG novo foi gerado ou declarado entregue. 319/319 testes aprovados; revisão visual/sonora final continua em 2.23. Controles, medidas e limites em [BACKYARD_PUZZLE.md](BACKYARD_PUZZLE.md).
+
+**Task 2.16 funcional (23/11/2026):** seis quadros e três variantes de pintura recebidos em props/stage_01/mural/ e integrados por AtlasTexture, sem modificar os originais 64×64. Recorte 40×24 e margem para 40×48; brilho sincronizado ao gomo real e vento nativo em seis poses a 8 FPS. Não é necessário gerar o pacote de 14 PNGs do briefing anterior. Flores disponíveis para o epílogo. 375/375 testes aprovados; contrato: [MURAL_INVESTIGATION.md](MURAL_INVESTIGATION.md).
+
+**Task 2.19:** ladeira/terraço e estados limpo/caótico montados com os tiles/props existentes, sem novos PNGs. Furacão nativo com Saci oficial, vento e objetos orbitando; efeitos reduzidos estáticos. Não há novo asset obrigatório para continuar 2.20. O quadrado vermelho permanece na abertura de combate. Contrato e limites da revisão visual: [CLIMAX_ACCESS.md](CLIMAX_ACCESS.md).
+
+**Task 2.20 — arte de batalha:** programação/mecânica prontas com quadrado vermelho. SaciBattleArt aceita fundo e SpriteFrames sem alterar regras. Solicitação para produção pelo usuário, com canvas sugerido 128×128, clipes, fundo 640×360, pivôs e destinos: [BATTLE_ART_BRIEF.md](../../assets/art/characters/folklore/saci/BATTLE_ART_BRIEF.md). Nenhum arquivo final de batalha foi inventado ou marcado entregue. Epílogos e acabamento continuam em 2.21/2.23.
+
+**Task 2.21:** epílogo usa Saci original em escala nativa, ícones limpos de peneira/garrafa, rolha/fumaça/pétalas nativas. Flores recebidas aplicadas ao quadro 6 em branco; flores nas bordas preservam símbolos pintados. Nenhum PNG foi gerado/editado. Assets detalhados da batalha e gravações continuam pendentes para o acabamento; lógica/efeitos funcionais não aprovam a revisão gráfica/sonora final. Contrato: [SACI_ENDINGS.md](SACI_ENDINGS.md).
+
+
+**Pacote de batalha recebido (24/11/2026):** idle 8 frames, attack 13, hurt 9, laughing 9; PNGs originais preservados e alinhados com margens de Resource a 8 FPS. GIF 640×360, 30 frames a 10 FPS convertido em atlas sem perda, com efeitos reduzidos. Nenhuma nova arte foi gerada. A risada recebida já está integrada nas reações amigáveis, sem loop e com retorno a idle. Contrato atualizado: [BATTLE_ART_BRIEF.md](../../assets/art/characters/folklore/saci/BATTLE_ART_BRIEF.md). Revisão nativa/sonora final de 2.23 continua aberta.

@@ -45,3 +45,12 @@ O novo `DialogueView` usa o tema e a fonte pixel existentes, mede o texto para p
 ## Diário — Task 2.5
 
 Tab abre o inventário; J alterna Mochila/Diário. As seções também são acessíveis com ↑ na primeira linha, ←/→ e E/Enter. No diário, ↑/↓ escolhem páginas NOVA/LIDA; E abre opções, ←/→ escolhem Examinar/Ler. A última confirmação da leitura registra a pista, sem contar novamente nas releituras. Esc retorna; Tab/I fecha e restaura movimento. São sete pistas-base e uma página bônus de 31 de outubro, liberada pelas sete leituras. A distribuição das pistas nos POIs continua nas próximas tasks. Contratos, Resources e testes: [core/journal/README.md](../core/journal/README.md).
+
+**Orientação de exploração (Task 2.13):** GameplayHUD.set_exploration_hint(texto) mostra uma linha curta abaixo do objetivo, com fonte pixel/contorno e quebra responsiva. A orientação aparece somente no modo NONE com sessão ativa; diálogos, inventário, fades e reset a ocultam. Cidade/quintal fornecem o texto a partir do progresso de observação, sem receitas nem leitura automática de pistas.
+
+**Task 2.20:** SaciBattleEntry apresenta grade por teclado, foco estável por ID mesmo durante travessura, descrição de opções indisponíveis e submenus com retorno. SaciBattleHUD reutiliza diálogo paginado na metade inferior, mantendo inimigo visível e impedindo mochila/objetivo de exploração por baixo. DialogueView expõe panel_height_ratio/reserved_height com os valores antigos como padrão, preservando demais telas. Regras em [core/combat/README.md](../core/combat/README.md); arte final substitui o quadrado via Resource.
+
+**Task 2.21:** SaciEpilogue reutiliza diálogo inferior e oferece conclusão/créditos por teclado após leitura completa. Novo Jogo retorna à introdução original e limpa o estado sob fade; menu preserva resultado. SaciEpilogueHUD dá prioridade à tela de conclusão, sem inventário por trás. Contrato: [SACI_ENDINGS.md](../stages/stage_01_saci/SACI_ENDINGS.md).
+
+
+**Revisão da batalha (24/11/2026):** sprites frontais idle/attack/hurt/laugh e GIF animado integrados, com PNGs originais intactos. A risada usa os nove frames recebidos em battle/laughing, sem loop e com retorno a idle. Agir reúne ações de amizade, ofertas e Propor amizade; sem Poupar separado ou contadores visíveis. O progresso é comunicado pelos diálogos, mantendo requisitos narrativos e consumo único. Detalhes: [SACI_TURN_COMBAT.md](../stages/stage_01_saci/SACI_TURN_COMBAT.md). Tasks 2.22/2.23 continuam pendentes.
