@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[node name="HangingShirt" type="Node2D"]
+texture_filter = 1
+
+[node name="Outline" type="Polygon2D" parent="."]
+color = Color(0.23,0.18,0.14,1)
+polygon = PackedVector2Array(-5,0,-12,3,-16,12,-10,16,-8,12,-8,34,9,34,9,12,11,16,17,12,13,3,5,0,3,3,-3,3)
+
+[node name="Fabric" type="Polygon2D" parent="."]
+color = Color(0.83,0.72,0.52,1)
+polygon = PackedVector2Array(-5,2,-11,5,-13,11,-10,13,-6,8,-6,32,7,32,7,8,11,13,14,11,11,5,5,2,3,5,-3,5)
+
+[node name="Hem" type="Line2D" parent="."]
+points = PackedVector2Array(-5,29,6,29)
+width = 1.0
+default_color = Color(0.56,0.44,0.30,1)
+
+[node name="Fold" type="Line2D" parent="."]
+points = PackedVector2Array(2,10,3,24)
+width = 1.0
+default_color = Color(0.66,0.54,0.37,1)
+
+[node name="Peg" type="Polygon2D" parent="."]
+color = Color(0.4,0.27,0.15,1)
+polygon = PackedVector2Array(-2,-3,2,-3,2,4,-2,4)

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dqsi1mstvxj0q"]
 
-[ext_resource type="Script" uid="uid://bvugtxw4ndrsr" path="res://stages/stage_01_saci/house_level.gd" id="1_tmjmb"]
+[ext_resource type="Script" path="res://stages/stage_01_saci/backyard_investigation.gd" id="1_tmjmb"]
 [ext_resource type="Texture2D" uid="uid://b86ovsvsirdsj" path="res://assets/art/tilesets/stage_01/forest/forest_terrain.png" id="2_ec82k"]
 [ext_resource type="Texture2D" uid="uid://obdaaf25yb6x" path="res://assets/art/tilesets/stage_01/house/house_interior_structure.png" id="3_hm1r1"]
 [ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="4_5qpl7"]
@@ -12,6 +12,25 @@
 [ext_resource type="PackedScene" path="res://ui/gameplay_hud.tscn" id="13_x44sr"]
 [ext_resource type="PackedScene" path="res://entities/npcs/animals/horse.tscn" id="14_horse"]
 [ext_resource type="PackedScene" path="res://entities/npcs/animals/chicken.tscn" id="15_chicken"]
+
+[ext_resource type="Script" path="res://components/interactables/hub_observation.gd" id="hub_observation"]
+[ext_resource type="Script" path="res://components/environment/hub_chaos_visual.gd" id="hub_visual"]
+[ext_resource type="PackedScene" path="res://components/environment/hanging_shirt.tscn" id="hanging_shirt"]
+
+[ext_resource type="Script" path="res://components/interactables/backyard_puzzle_point.gd" id="puzzle_point"]
+[ext_resource type="Script" path="res://components/environment/hat_micro_whirlwind.gd" id="hat_micro"]
+[ext_resource type="Texture2D" path="res://assets/art/items/stage_01/gorro_saci.png" id="hat_icon"]
+[ext_resource type="Texture2D" path="res://assets/art/items/stage_01/fita_vermelha.png" id="ribbon_icon"]
+[ext_resource type="Shader" path="res://assets/shaders/collectible_shine.gdshader" id="quest_shine"]
+
+[sub_resource type="CircleShape2D" id="CapReach"]
+radius = 10.0
+
+[sub_resource type="ShaderMaterial" id="RibbonShine"]
+shader = ExtResource("quest_shine")
+
+[sub_resource type="CircleShape2D" id="HubReach"]
+radius = 18.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3kwru"]
 texture = ExtResource("2_ec82k")
@@ -3511,3 +3530,380 @@ position = Vector2(744, 600)
 player_path = NodePath("../YSortRoot/Player")
 
 [editable path="YSortRoot/Player"]
+
+[node name="BackyardModulate" type="CanvasModulate" parent="."]
+
+[node name="ClotheslinePoint" type="Marker2D" parent="YSortRoot/State_Organized/Clothesline"]
+
+[node name="HorsePoint" type="Marker2D" parent="YSortRoot/Horse"]
+
+[node name="NarrativeInteractions" type="Node2D" parent="."]
+
+[node name="Clothesline" type="Area2D" parent="NarrativeInteractions"]
+position = Vector2(84, 542)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("hub_observation")
+anchor_path = NodePath("../../YSortRoot/State_Organized/Clothesline/ClotheslinePoint")
+anchor_offset = Vector2(-128, 0)
+hub_entry_id = &"hub.clothesline"
+early_entry_id = &""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NarrativeInteractions/Clothesline"]
+shape = SubResource("HubReach")
+
+[node name="Horse" type="Area2D" parent="NarrativeInteractions"]
+position = Vector2(698, 596)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("hub_observation")
+anchor_path = NodePath("../../YSortRoot/Horse/HorsePoint")
+anchor_offset = Vector2(-46, -4)
+hub_entry_id = &"hub.horse"
+early_entry_id = &""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NarrativeInteractions/Horse"]
+shape = SubResource("HubReach")
+
+[node name="HubChaos" type="Node2D" parent="YSortRoot"]
+visible = false
+y_sort_enabled = true
+
+[node name="Laundry" type="Node2D" parent="YSortRoot/HubChaos"]
+position = Vector2(216, 486)
+z_index = 2
+script = ExtResource("hub_visual")
+anchor_path = NodePath("../../State_Organized/Clothesline/ClotheslinePoint")
+anchor_offset = Vector2(4, -56)
+motion = Vector2(1, 1)
+phase_offset = 1.3
+
+[node name="Shirt" parent="YSortRoot/HubChaos/Laundry" instance=ExtResource("hanging_shirt")]
+position = Vector2(0, 17)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+modulate = Color(1, 1, 1, 1)
+
+[node name="RibbonPoint" type="Marker2D" parent="YSortRoot/State_Organized/Gate"]
+
+[node name="HatWhirlwindPoint" type="Marker2D" parent="YSortRoot/State_Organized/Clothesline"]
+position = Vector2(156, 48)
+
+[node name="HatMicroWhirlwind" type="Node2D" parent="YSortRoot"]
+position = Vector2(368, 590)
+z_index = 2
+script = ExtResource("hat_micro")
+
+[node name="BackyardPuzzle" type="Node2D" parent="YSortRoot"]
+y_sort_enabled = true
+
+[node name="Cap01Point" type="Marker2D" parent="YSortRoot/State_Organized/Clothesline"]
+position = Vector2(-108, 0)
+
+[node name="Cap01" type="Area2D" parent="YSortRoot/BackyardPuzzle"]
+position = Vector2(104, 526)
+texture_filter = 1
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("puzzle_point")
+entry_id = &"clothes.false_cap"
+anchor_path = NodePath("../../State_Organized/Clothesline/Cap01Point")
+anchor_offset = Vector2(0, -16)
+quest_item_id = &""
+false_cap = true
+sway_phase = 0.0
+
+[node name="Art" type="Node2D" parent="YSortRoot/BackyardPuzzle/Cap01"]
+position = Vector2(0, -34)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/BackyardPuzzle/Cap01/Art"]
+texture = ExtResource("hat_icon")
+scale = Vector2(0.5, 0.5)
+
+[node name="Peg" type="Polygon2D" parent="YSortRoot/BackyardPuzzle/Cap01/Art"]
+polygon = PackedVector2Array(-1,-10,1,-10,1,-4,-1,-4)
+color = Color(0.43,0.3,0.18,1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/BackyardPuzzle/Cap01"]
+shape = SubResource("CapReach")
+
+[node name="Cap02Point" type="Marker2D" parent="YSortRoot/State_Organized/Clothesline"]
+position = Vector2(-76, 0)
+
+[node name="Cap02" type="Area2D" parent="YSortRoot/BackyardPuzzle"]
+position = Vector2(136, 526)
+texture_filter = 1
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("puzzle_point")
+entry_id = &"clothes.false_cap"
+anchor_path = NodePath("../../State_Organized/Clothesline/Cap02Point")
+anchor_offset = Vector2(0, -16)
+quest_item_id = &""
+false_cap = true
+sway_phase = 0.8
+
+[node name="Art" type="Node2D" parent="YSortRoot/BackyardPuzzle/Cap02"]
+position = Vector2(0, -34)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/BackyardPuzzle/Cap02/Art"]
+texture = ExtResource("hat_icon")
+scale = Vector2(0.5, 0.5)
+
+[node name="Peg" type="Polygon2D" parent="YSortRoot/BackyardPuzzle/Cap02/Art"]
+polygon = PackedVector2Array(-1,-10,1,-10,1,-4,-1,-4)
+color = Color(0.43,0.3,0.18,1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/BackyardPuzzle/Cap02"]
+shape = SubResource("CapReach")
+
+[node name="Cap03Point" type="Marker2D" parent="YSortRoot/State_Organized/Clothesline"]
+position = Vector2(-44, 0)
+
+[node name="Cap03" type="Area2D" parent="YSortRoot/BackyardPuzzle"]
+position = Vector2(168, 526)
+texture_filter = 1
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("puzzle_point")
+entry_id = &"clothes.false_cap"
+anchor_path = NodePath("../../State_Organized/Clothesline/Cap03Point")
+anchor_offset = Vector2(0, -16)
+quest_item_id = &""
+false_cap = true
+sway_phase = 1.6
+
+[node name="Art" type="Node2D" parent="YSortRoot/BackyardPuzzle/Cap03"]
+position = Vector2(0, -34)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/BackyardPuzzle/Cap03/Art"]
+texture = ExtResource("hat_icon")
+scale = Vector2(0.5, 0.5)
+
+[node name="Peg" type="Polygon2D" parent="YSortRoot/BackyardPuzzle/Cap03/Art"]
+polygon = PackedVector2Array(-1,-10,1,-10,1,-4,-1,-4)
+color = Color(0.43,0.3,0.18,1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/BackyardPuzzle/Cap03"]
+shape = SubResource("CapReach")
+
+[node name="Cap04Point" type="Marker2D" parent="YSortRoot/State_Organized/Clothesline"]
+position = Vector2(-12, 0)
+
+[node name="Cap04" type="Area2D" parent="YSortRoot/BackyardPuzzle"]
+position = Vector2(200, 526)
+texture_filter = 1
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("puzzle_point")
+entry_id = &"clothes.true_cap"
+anchor_path = NodePath("../../State_Organized/Clothesline/Cap04Point")
+anchor_offset = Vector2(0, -16)
+quest_item_id = &"gorro_saci"
+false_cap = false
+sway_phase = 2.4000000000000004
+
+[node name="Art" type="Node2D" parent="YSortRoot/BackyardPuzzle/Cap04"]
+position = Vector2(0, -34)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/BackyardPuzzle/Cap04/Art"]
+texture = ExtResource("hat_icon")
+scale = Vector2(0.5, 0.5)
+
+[node name="Peg" type="Polygon2D" parent="YSortRoot/BackyardPuzzle/Cap04/Art"]
+polygon = PackedVector2Array(-1,-10,1,-10,1,-4,-1,-4)
+color = Color(0.43,0.3,0.18,1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/BackyardPuzzle/Cap04"]
+shape = SubResource("CapReach")
+
+[node name="Cap05Point" type="Marker2D" parent="YSortRoot/State_Organized/Clothesline"]
+position = Vector2(20, 0)
+
+[node name="Cap05" type="Area2D" parent="YSortRoot/BackyardPuzzle"]
+position = Vector2(232, 526)
+texture_filter = 1
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("puzzle_point")
+entry_id = &"clothes.false_cap"
+anchor_path = NodePath("../../State_Organized/Clothesline/Cap05Point")
+anchor_offset = Vector2(0, -16)
+quest_item_id = &""
+false_cap = true
+sway_phase = 3.2
+
+[node name="Art" type="Node2D" parent="YSortRoot/BackyardPuzzle/Cap05"]
+position = Vector2(0, -34)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/BackyardPuzzle/Cap05/Art"]
+texture = ExtResource("hat_icon")
+scale = Vector2(0.5, 0.5)
+
+[node name="Peg" type="Polygon2D" parent="YSortRoot/BackyardPuzzle/Cap05/Art"]
+polygon = PackedVector2Array(-1,-10,1,-10,1,-4,-1,-4)
+color = Color(0.43,0.3,0.18,1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/BackyardPuzzle/Cap05"]
+shape = SubResource("CapReach")
+
+[node name="Cap06Point" type="Marker2D" parent="YSortRoot/State_Organized/Clothesline"]
+position = Vector2(52, 0)
+
+[node name="Cap06" type="Area2D" parent="YSortRoot/BackyardPuzzle"]
+position = Vector2(264, 526)
+texture_filter = 1
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("puzzle_point")
+entry_id = &"clothes.false_cap"
+anchor_path = NodePath("../../State_Organized/Clothesline/Cap06Point")
+anchor_offset = Vector2(0, -16)
+quest_item_id = &""
+false_cap = true
+sway_phase = 4.0
+
+[node name="Art" type="Node2D" parent="YSortRoot/BackyardPuzzle/Cap06"]
+position = Vector2(0, -34)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/BackyardPuzzle/Cap06/Art"]
+texture = ExtResource("hat_icon")
+scale = Vector2(0.5, 0.5)
+
+[node name="Peg" type="Polygon2D" parent="YSortRoot/BackyardPuzzle/Cap06/Art"]
+polygon = PackedVector2Array(-1,-10,1,-10,1,-4,-1,-4)
+color = Color(0.43,0.3,0.18,1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/BackyardPuzzle/Cap06"]
+shape = SubResource("CapReach")
+
+[node name="Cap07Point" type="Marker2D" parent="YSortRoot/State_Organized/Clothesline"]
+position = Vector2(84, 0)
+
+[node name="Cap07" type="Area2D" parent="YSortRoot/BackyardPuzzle"]
+position = Vector2(296, 526)
+texture_filter = 1
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("puzzle_point")
+entry_id = &"clothes.false_cap"
+anchor_path = NodePath("../../State_Organized/Clothesline/Cap07Point")
+anchor_offset = Vector2(0, -16)
+quest_item_id = &""
+false_cap = true
+sway_phase = 4.800000000000001
+
+[node name="Art" type="Node2D" parent="YSortRoot/BackyardPuzzle/Cap07"]
+position = Vector2(0, -34)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/BackyardPuzzle/Cap07/Art"]
+texture = ExtResource("hat_icon")
+scale = Vector2(0.5, 0.5)
+
+[node name="Peg" type="Polygon2D" parent="YSortRoot/BackyardPuzzle/Cap07/Art"]
+polygon = PackedVector2Array(-1,-10,1,-10,1,-4,-1,-4)
+color = Color(0.43,0.3,0.18,1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/BackyardPuzzle/Cap07"]
+shape = SubResource("CapReach")
+
+[node name="Ribbon" type="Area2D" parent="YSortRoot/BackyardPuzzle"]
+position = Vector2(416, 622)
+texture_filter = 1
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("puzzle_point")
+entry_id = &"yard.ribbon"
+anchor_path = NodePath("../../State_Organized/Gate/RibbonPoint")
+anchor_offset = Vector2(0, -18)
+quest_item_id = &"fita_vermelha"
+
+[node name="Art" type="Node2D" parent="YSortRoot/BackyardPuzzle/Ribbon"]
+position = Vector2(0, -6)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortRoot/BackyardPuzzle/Ribbon/Art"]
+texture = ExtResource("ribbon_icon")
+scale = Vector2(0.5, 0.5)
+material = SubResource("RibbonShine")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/BackyardPuzzle/Ribbon"]
+shape = SubResource("HubReach")
+
+[node name="BackyardPuzzleDetails" type="Node2D" parent="YSortRoot"]
+visible = false
+y_sort_enabled = true
+
+[node name="Garments" type="Node2D" parent="YSortRoot/BackyardPuzzleDetails"]
+position = Vector2(212, 542)
+z_index = 1
+script = ExtResource("hub_visual")
+anchor_path = NodePath("../../State_Organized/Clothesline/ClotheslinePoint")
+anchor_offset = Vector2(0, 0)
+motion = Vector2(0, 0)
+
+[node name="LeftSock" type="Polygon2D" parent="YSortRoot/BackyardPuzzleDetails/Garments"]
+position = Vector2(-92, -56)
+polygon = PackedVector2Array(-3,0,3,0,3,15,0,20,-8,20,-8,16,-3,14)
+color = Color(0.83,0.77,0.60,1)
+
+[node name="RightSock" type="Polygon2D" parent="YSortRoot/BackyardPuzzleDetails/Garments"]
+position = Vector2(68, -56)
+polygon = PackedVector2Array(-3,0,3,0,3,14,7,16,7,20,-1,20,-3,16)
+color = Color(0.46,0.51,0.41,1)
+
+[node name="Dress" type="Polygon2D" parent="YSortRoot/BackyardPuzzleDetails/Garments"]
+position = Vector2(-60, -56)
+polygon = PackedVector2Array(-3,0,3,0,5,4,3,9,8,23,-8,23,-3,9,-5,4)
+color = Color(0.60,0.46,0.45,1)
+
+[node name="DressNote" type="Polygon2D" parent="YSortRoot/BackyardPuzzleDetails/Garments"]
+position = Vector2(-58, -43)
+polygon = PackedVector2Array(-3,0,4,0,3,7,-4,6)
+color = Color(0.91,0.84,0.68,1)
+
+[node name="ShirtNumber" type="Line2D" parent="YSortRoot/BackyardPuzzleDetails/Garments"]
+position = Vector2(6, -43)
+rotation = 3.1415927
+points = PackedVector2Array(0,0,4,0,1,6)
+width = 1.0
+default_color = Color(0.24,0.18,0.14,1)
+
+[node name="PostWriting" type="Line2D" parent="YSortRoot/BackyardPuzzleDetails/Garments"]
+position = Vector2(-128, -18)
+points = PackedVector2Array(-3,-10,3,-9,-3,-5,2,-4,-3,0,3,1)
+width = 1.0
+default_color = Color(0.18,0.15,0.12,1)
+
+[node name="HorseBraid" type="Node2D" parent="YSortRoot/BackyardPuzzleDetails"]
+position = Vector2(744, 600)
+z_index = 1
+script = ExtResource("hub_visual")
+anchor_path = NodePath("../../Horse/HorsePoint")
+anchor_offset = Vector2(0, 0)
+motion = Vector2(0, 0)
+
+[node name="Knots" type="Line2D" parent="YSortRoot/BackyardPuzzleDetails/HorseBraid"]
+position = Vector2(-17, -28)
+points = PackedVector2Array(0,0,3,3,0,5,4,7,1,10,5,12)
+width = 2.0
+default_color = Color(0.27,0.18,0.10,1)

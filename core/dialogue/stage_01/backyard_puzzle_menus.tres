@@ -1,0 +1,125 @@
+[gd_resource type="Resource" script_class="Stage01Narrative" format=3 uid="uid://bn17omk4ubjni"]
+
+[ext_resource type="Script" uid="uid://r163n7pae7xh" path="res://core/dialogue/stage_01_narrative.gd" id="catalog"]
+[ext_resource type="Script" uid="uid://bel3mwf20p1io" path="res://core/dialogue/dialogue_choice_data.gd" id="choice"]
+[ext_resource type="Script" uid="uid://ciqmwomyuvipd" path="res://core/dialogue/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="clothes_menu_socks"]
+script = ExtResource("choice")
+id = &"socks"
+label = "Meias desencontradas"
+next_id = &"clothes.socks"
+
+[sub_resource type="Resource" id="clothes_menu_shirt"]
+script = ExtResource("choice")
+id = &"shirt"
+label = "Camisa invertida"
+next_id = &"clothes.shirt"
+
+[sub_resource type="Resource" id="clothes_menu_dress"]
+script = ExtResource("choice")
+id = &"dress"
+label = "Vestido e bilhete"
+next_id = &"clothes.dress"
+
+[sub_resource type="Resource" id="clothes_menu_note"]
+script = ExtResource("choice")
+id = &"note"
+label = "Escrita no poste"
+next_id = &"clothes.note"
+
+[sub_resource type="Resource" id="clothes_menu_caps"]
+script = ExtResource("choice")
+id = &"caps"
+label = "Conjunto de gorros"
+next_id = &"clothes.caps"
+
+[sub_resource type="Resource" id="clothes_menu_back"]
+script = ExtResource("choice")
+id = &"back"
+label = "Voltar"
+
+[sub_resource type="Resource" id="clothes_menu"]
+script = ExtResource("entry")
+id = &"yard.clothes_menu"
+scene_id = &"scene_07"
+text = "O que deseja examinar no varal?"
+choices = Array[ExtResource("choice")]([SubResource("clothes_menu_socks"), SubResource("clothes_menu_shirt"), SubResource("clothes_menu_dress"), SubResource("clothes_menu_note"), SubResource("clothes_menu_caps"), SubResource("clothes_menu_back")])
+
+[sub_resource type="Resource" id="caps_menu_cap_1"]
+script = ExtResource("choice")
+id = &"cap_1"
+label = "1º gorro"
+next_id = &"clothes.false_cap"
+
+[sub_resource type="Resource" id="caps_menu_cap_2"]
+script = ExtResource("choice")
+id = &"cap_2"
+label = "2º gorro"
+next_id = &"clothes.false_cap"
+
+[sub_resource type="Resource" id="caps_menu_cap_3"]
+script = ExtResource("choice")
+id = &"cap_3"
+label = "3º gorro"
+next_id = &"clothes.false_cap"
+
+[sub_resource type="Resource" id="caps_menu_cap_4"]
+script = ExtResource("choice")
+id = &"cap_4"
+label = "4º gorro"
+next_id = &"clothes.true_cap"
+condition_id = &"cap_unclaimed"
+
+[sub_resource type="Resource" id="caps_menu_cap_5"]
+script = ExtResource("choice")
+id = &"cap_5"
+label = "5º gorro"
+next_id = &"clothes.false_cap"
+
+[sub_resource type="Resource" id="caps_menu_cap_6"]
+script = ExtResource("choice")
+id = &"cap_6"
+label = "6º gorro"
+next_id = &"clothes.false_cap"
+
+[sub_resource type="Resource" id="caps_menu_cap_7"]
+script = ExtResource("choice")
+id = &"cap_7"
+label = "7º gorro"
+next_id = &"clothes.false_cap"
+
+[sub_resource type="Resource" id="caps_menu_back"]
+script = ExtResource("choice")
+id = &"back"
+label = "Voltar ao varal"
+next_id = &"yard.clothes_menu"
+
+[sub_resource type="Resource" id="caps_menu"]
+script = ExtResource("entry")
+id = &"yard.caps_menu"
+scene_id = &"scene_07"
+text = "Escolha um gorro para examinar. Você também pode se aproximar dele e pressionar E."
+choices = Array[ExtResource("choice")]([SubResource("caps_menu_cap_1"), SubResource("caps_menu_cap_2"), SubResource("caps_menu_cap_3"), SubResource("caps_menu_cap_4"), SubResource("caps_menu_cap_5"), SubResource("caps_menu_cap_6"), SubResource("caps_menu_cap_7"), SubResource("caps_menu_back")])
+
+[sub_resource type="Resource" id="horse_page_read"]
+script = ExtResource("choice")
+id = &"read"
+label = "Ler"
+next_id = &"journal.horse"
+
+[sub_resource type="Resource" id="horse_page_later"]
+script = ExtResource("choice")
+id = &"later"
+label = "Depois"
+
+[sub_resource type="Resource" id="horse_page"]
+script = ExtResource("entry")
+id = &"yard.horse_page"
+scene_id = &"scene_07"
+text = "Você anota os nós na crina e o cansaço do cavalo. Uma página sobre travessuras com animais está disponível no diário. Deseja ler?"
+choices = Array[ExtResource("choice")]([SubResource("horse_page_read"), SubResource("horse_page_later")])
+
+[resource]
+script = ExtResource("catalog")
+entries = Array[ExtResource("entry")]([SubResource("clothes_menu"), SubResource("caps_menu"), SubResource("horse_page")])

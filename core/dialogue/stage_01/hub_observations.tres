@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="Stage01Narrative" format=3 uid="uid://iu2jejq1c7ya"]
+
+[ext_resource type="Script" uid="uid://bel3mwf20p1io" path="res://core/dialogue/dialogue_choice_data.gd" id="2_aoowo"]
+[ext_resource type="Script" uid="uid://r163n7pae7xh" path="res://core/dialogue/stage_01_narrative.gd" id="catalog"]
+[ext_resource type="Script" uid="uid://ciqmwomyuvipd" path="res://core/dialogue/dialogue_entry.gd" id="entry"]
+
+[sub_resource type="Resource" id="plaza"]
+script = ExtResource("entry")
+id = &"hub.plaza"
+scene_id = &"scene_07"
+text = "O banco está fora do lugar? Não. A sombra dele é que parece ter virado para o lado errado. Um rastro de terra atravessa a praça."
+event_id = &"hub_observed_plaza"
+
+[sub_resource type="Resource" id="mural"]
+script = ExtResource("entry")
+id = &"hub.mural"
+scene_id = &"scene_07"
+text = "Há marcas recentes no muro e cheiro de tinta no ar. O vento chama sua atenção para os espaços entre as janelas."
+event_id = &"hub_observed_mural"
+
+[sub_resource type="Resource" id="tram"]
+script = ExtResource("entry")
+id = &"hub.tram"
+scene_id = &"scene_07"
+text = "O bonde continua vazio, mas agora há folhas e papéis espalhados junto ao banco quente. Marcas de terra chegam até os trilhos."
+event_id = &"hub_observed_tram"
+
+[sub_resource type="Resource" id="vendor"]
+script = ExtResource("entry")
+id = &"hub.vendor"
+scene_id = &"scene_07"
+speaker = "Quitandeira"
+text = "Psiu! Você também ouviu essa confusão? Olhe o que aconteceu com a rua! Talvez o muro, o bonde e aquele quintal ajudem a entender por onde o vento passou."
+event_id = &"hub_observed_vendor"
+
+[sub_resource type="Resource" id="bamboo"]
+script = ExtResource("entry")
+id = &"hub.bamboo"
+scene_id = &"scene_07"
+text = "As folhas roçam umas nas outras, embora o ar pareça parado. As marcas de terra chegam até a abertura do bambuzal."
+event_id = &"hub_observed_bamboo"
+
+[sub_resource type="Resource" id="clothesline"]
+script = ExtResource("entry")
+id = &"hub.clothesline"
+scene_id = &"scene_07"
+text = "O varal ficou estranhamente silencioso. Os tecidos parecem guardar a passagem do vento. Vale olhar com calma."
+event_id = &"hub_observed_clothesline"
+
+[sub_resource type="Resource" id="horse"]
+script = ExtResource("entry")
+id = &"hub.horse"
+scene_id = &"scene_07"
+text = "O cavalo continua comendo no cantinho do quintal. Há sinais de que a confusão também passou por aqui."
+event_id = &"hub_observed_horse"
+
+[sub_resource type="Resource" id="sign"]
+script = ExtResource("entry")
+id = &"hub.sign"
+scene_id = &"scene_07"
+text = "A placa ainda diz Rua do Saci. Marcas de terra seguem em várias direções, inclusive pela rua que sobe. Você pode investigar os arredores antes de seguir."
+
+[sub_resource type="Resource" id="window"]
+script = ExtResource("entry")
+id = &"hub.window"
+scene_id = &"scene_07"
+text = "A janela parou de bater. O silêncio da casa parece ainda mais estranho diante da bagunça da rua."
+
+[sub_resource type="Resource" id="north"]
+script = ExtResource("entry")
+id = &"hub.north"
+scene_id = &"scene_07"
+text = "As marcas continuam pela rua que sobe. Antes de seguir o vento, você pode conversar com os moradores e observar os sinais espalhados pela rua e pelo quintal."
+
+[resource]
+script = ExtResource("catalog")
+entries = Array[ExtResource("entry")]([SubResource("plaza"), SubResource("mural"), SubResource("tram"), SubResource("vendor"), SubResource("bamboo"), SubResource("clothesline"), SubResource("horse"), SubResource("sign"), SubResource("window"), SubResource("north")])
