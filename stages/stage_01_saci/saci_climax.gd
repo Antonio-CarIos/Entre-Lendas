@@ -98,5 +98,6 @@ func _on_dialogue_finished(completed: bool, _reason: String) -> void:
 		if not WorldState.scene_transition.open_map(self, CITY, &"FromClimax", next):
 			_hud.show_notice("Não foi possível descer agora. Tente novamente.")
 	elif id == &"climax.begin_battle" and _can_begin_battle():
+		WorldState.checkpoint_before_battle()
 		if not WorldState.scene_transition.open_scene(self, battle_scene):
 			_hud.show_notice("O vento não abriu passagem. Você pode tentar novamente.")

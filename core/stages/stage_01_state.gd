@@ -5,6 +5,7 @@ extends RefCounted
 signal changed()
 signal phase_changed(new_phase: StringName)
 signal ending_resolved(outcome: WorldStateLogic.Outcome)
+signal quest_item_granted(item_id: StringName)
 
 const BASE_CLUES: Array[StringName] = [
 	&"clue_origem_saci", &"clue_poder_gorro_parede", &"clue_gorro_vermelho",
@@ -257,6 +258,7 @@ func grant_quest_item(item: ItemData, inventory: InventorySystem) -> bool:
 	if not inventory.add_item(item):
 		_claimed_items.erase(item.id)
 		return false
+	quest_item_granted.emit(item.id)
 	changed.emit()
 	return true
 
@@ -322,3 +324,100 @@ func get_map_visual_state(map_id: StringName) -> StringName:
 	if map_id == &"santa_teresa_map":
 		return &"scene_7_street_hub" if chaotic else &"scene_2_sunset"
 	return &"house_chaos" if chaotic else &"house_clean"
+
+
+func checkpoint_data() -> Dictionary:
+	return {
+		"phase": String(_phase), "empathy": _saci_empatico, "symbol": String(_mural_symbol),
+		"saw_wall_or_tram": _saw_wall_or_tram, "attempts": _climax_attempts, "outcome": int(_outcome),
+		"events": get_seen_events().map(func(id: StringName) -> String: return String(id)),
+		"claimed": _claimed_items.keys().map(func(id: StringName) -> String: return String(id)),
+		"unlocked": _unlocked_clues.map(func(id: StringName) -> String: return String(id)),
+		"read": _read_clues.map(func(id: StringName) -> String: return String(id)),
+		"panels": _mural_panels.duplicate()
+	}
+
+
+## Restaura fatos já confirmados, sem reproduzir eventos ou resolver o encontro de novo.
+func restore_checkpoint(data: Dictionary) -> bool:
+	var phase_value: Variant = data.get("phase")
+	var symbol: Variant = data.get("symbol")
+	var attempts: Variant = data.get("attempts")
+	var outcome: Variant = data.get("outcome")
+	var empathy: Variant = data.get("empathy")
+	var saw_wall: Variant = data.get("saw_wall_or_tram")
+	if not phase_value is String or phase_value not in PHASES or not symbol is String \
+		or symbol not in ["", "gorro", "bambu", "redemoinho"] \
+		or not is_checkpoint_integer(attempts, 0, 2147483647) \
+		or not is_checkpoint_integer(outcome, 0, 2) or not empathy is bool or not saw_wall is bool:
+		return false
+	if (phase_value == "completed" and outcome == 0) \
+		or (phase_value == "epilogue_capture" and outcome != 1) \
+		or (phase_value == "epilogue_friendship" and outcome != 2) \
+		or (phase_value not in ["completed", "epilogue_capture", "epilogue_friendship"] and outcome != 0):
+		return false
+	var known_clues: Array[StringName] = BASE_CLUES.duplicate()
+	known_clues.append(BONUS_CLUE)
+	var unlocked: Array[StringName] = []
+	var read: Array[StringName] = []
+	var events: Array[StringName] = []
+	var claimed: Array[StringName] = []
+	var quest_items: Array[StringName] = [&"fita_vermelha", &"gorro_saci", &"peneira", &"cachimbo_fumo", &"garrafa_vazia"]
+	if not decode_checkpoint_ids(data.get("unlocked"), unlocked, known_clues) \
+		or not decode_checkpoint_ids(data.get("read"), read, known_clues) \
+		or not decode_checkpoint_ids(data.get("events"), events) \
+		or not decode_checkpoint_ids(data.get("claimed"), claimed, quest_items):
+		return false
+	for id: StringName in read:
+		if id not in unlocked:
+			return false
+	if (BONUS_CLUE in unlocked) != (read.size() - int(BONUS_CLUE in read) == BASE_CLUES.size()):
+		return false
+	var raw_panels: Variant = data.get("panels")
+	if not raw_panels is Array:
+		return false
+	var panels: Array[int] = []
+	for panel: Variant in raw_panels:
+		if not is_checkpoint_integer(panel, 1, 6) or int(panel) in panels:
+			return false
+		panels.append(int(panel))
+	_active = true
+	_phase = StringName(phase_value)
+	_saci_empatico = empathy
+	_mural_symbol = StringName(symbol)
+	_saw_wall_or_tram = saw_wall
+	_climax_attempts = int(attempts)
+	_outcome = int(outcome) as WorldStateLogic.Outcome
+	_events.clear()
+	for id: StringName in events:
+		_events[id] = true
+	_claimed_items.clear()
+	for id: StringName in claimed:
+		_claimed_items[id] = true
+	_unlocked_clues = unlocked
+	_read_clues = read
+	_mural_panels = panels
+	_investigation_time = 0.0
+	phase_changed.emit(_phase)
+	changed.emit()
+	return true
+
+
+static func decode_checkpoint_ids(value: Variant, target: Array[StringName],
+		allowed: Array[StringName] = []) -> bool:
+	if not value is Array or value.size() > 4096:
+		return false
+	var pattern: RegEx = RegEx.create_from_string("^[a-zA-Z0-9_][a-zA-Z0-9_./:-]{0,127}$")
+	for id: Variant in value:
+		if not id is String or pattern.search(id) == null:
+			return false
+		var key: StringName = StringName(id)
+		if key in target or (not allowed.is_empty() and key not in allowed):
+			return false
+		target.append(key)
+	return true
+
+
+static func is_checkpoint_integer(value: Variant, minimum: int, maximum: int) -> bool:
+	return (value is int or value is float) and is_finite(float(value)) \
+		and value >= minimum and value <= maximum and floorf(float(value)) == float(value)

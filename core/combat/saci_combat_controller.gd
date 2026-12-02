@@ -6,7 +6,7 @@ enum Phase { OPENING, PLAYER_TURN, ACTION_TEXT, SACI_RESPONSE, RESOLUTION, FINIS
 enum Result { NONE, CAPTURE, FRIENDSHIP, INCOMPLETE, RETREAT }
 
 const DEFAULT_DATA: SaciEncounterData = preload("res://core/combat/saci_encounter.tres")
-const MAIN_ACTIONS: Array[StringName] = [&"act", &"items", &"confront"]
+const MAIN_ACTIONS: Array[StringName] = [&"act", &"items", &"confront", &"retreat"]
 const FRIEND_ACTIONS: Array[StringName] = [&"joke", &"play", &"origin", &"praise", &"pipe", &"return_hat"]
 const ACTIONS: Array[StringName] = [&"joke", &"play", &"origin", &"praise", &"pipe", &"return_hat", &"sieve", &"show_hat", &"bottle", &"confront", &"spare"]
 
@@ -53,7 +53,7 @@ func acknowledge_opening() -> bool:
 func get_main_actions() -> Array[StringName]:
 	var actions: Array[StringName] = MAIN_ACTIONS.duplicate()
 	if shuffled:
-		actions = [&"confront", &"act", &"items"]
+		actions = [&"confront", &"act", &"items", &"retreat"]
 	return actions
 
 

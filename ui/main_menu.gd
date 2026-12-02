@@ -3,6 +3,7 @@ extends Control
 ## Entrada do jogo. Somente Novo Jogo limpa a sessão; opções não alteram progresso.
 
 signal new_game_started()
+signal options_closed()
 
 enum Page { MAIN, OPTIONS, CREDITS, QUIT, NEW_GAME_CONFIRM }
 
@@ -11,9 +12,14 @@ enum Page { MAIN, OPTIONS, CREDITS, QUIT, NEW_GAME_CONFIRM }
 ## Ponto de integração do save da Task 2.22; não presume que um save já exista.
 @export var new_game_confirmation_required: bool = false
 
+var embedded_options: bool = false
+
 var page: Page = Page.MAIN
 var preferences: MenuPreferences = MenuPreferences.new()
 var _starting: bool = false
+var _continuing: bool = false
+var _continue_game: Button
+var _save_message: String = ""
 
 @onready var _main: PanelContainer = $Main
 @onready var _buttons: GridContainer = $Main/Margin/Buttons
@@ -48,7 +54,8 @@ func _ready() -> void:
 	preferences.file_path = preferences_path
 	preferences.load_preferences()
 	_apply_preferences()
-	AudioManager.set_scene_context(scene_file_path)
+	if not embedded_options:
+		AudioManager.set_scene_context(scene_file_path)
 	_volume.set_value_no_signal(preferences.master_volume * 100.0)
 	_mute.set_pressed_no_signal(preferences.muted)
 	_music_volume.set_value_no_signal(preferences.music_volume * 100.0)
@@ -74,10 +81,17 @@ func _ready() -> void:
 	_credits_back.pressed.connect(show_page.bind(Page.MAIN))
 	_confirm_no.pressed.connect(show_page.bind(Page.MAIN))
 	_confirm_yes.pressed.connect(_on_confirmed)
-	WorldState.scene_transition.transition_finished.connect(_on_transition_finished)
+	if embedded_options:
+		for path: NodePath in [^"Backdrop", ^"Cover", ^"BottomShade"]:
+			var art: CanvasItem = get_node_or_null(path) as CanvasItem
+			if art != null:
+				art.hide()
+	else:
+		WorldState.scene_transition.transition_finished.connect(_on_transition_finished)
+		_refresh_continue()
 	resized.connect(_fit_layout)
 	_fit_layout()
-	show_page(Page.MAIN)
+	show_page(Page.OPTIONS if embedded_options else Page.MAIN)
 
 
 func _input(event: InputEvent) -> void:
@@ -109,6 +123,9 @@ func _input(event: InputEvent) -> void:
 func show_page(next_page: Page) -> void:
 	if _starting:
 		return
+	if embedded_options and next_page != Page.OPTIONS:
+		options_closed.emit()
+		return
 	var previous: Page = page
 	page = next_page
 	_main.visible = page == Page.MAIN
@@ -119,6 +136,8 @@ func show_page(next_page: Page) -> void:
 	_hint.text = "Direcionais: escolher   E/Enter: confirmar   Esc: voltar"
 	match page:
 		Page.MAIN:
+			if not _save_message.is_empty():
+				_hint.text = _save_message
 			match previous:
 				Page.OPTIONS:
 					_options_button.grab_focus()
@@ -127,7 +146,10 @@ func show_page(next_page: Page) -> void:
 				Page.QUIT:
 					_quit_button.grab_focus()
 				_:
-					_new_game.grab_focus()
+					if is_instance_valid(_continue_game):
+						_continue_game.grab_focus()
+					else:
+						_new_game.grab_focus()
 		Page.OPTIONS:
 			_volume.grab_focus()
 		Page.CREDITS:
@@ -139,21 +161,53 @@ func show_page(next_page: Page) -> void:
 			)
 			_confirm_no.grab_focus()
 	_fit_layout.call_deferred()
-	AudioManager.play_sfx(&"ui_confirm")
+	if page != previous:
+		AudioManager.play_sfx(&"ui_back" if page == Page.MAIN else &"ui_confirm")
 
 
 func request_new_game(confirmed: bool = false) -> bool:
 	if _starting or WorldState.scene_transition.is_transitioning:
 		return false
-	if new_game_confirmation_required and not confirmed:
+	if (new_game_confirmation_required or not WorldState.stage_save.read_checkpoint().is_empty()) and not confirmed:
 		show_page(Page.NEW_GAME_CONFIRM)
 		return false
 	if not WorldState.scene_transition.open_scene(self, intro_scene_path, true):
 		_hint.text = "Não foi possível abrir a introdução. Tente novamente."
 		return false
 	_starting = true
+	AudioManager.play_sfx(&"ui_confirm")
 	new_game_started.emit()
 	return true
+
+
+func _refresh_continue() -> void:
+	if is_instance_valid(_continue_game):
+		_buttons.remove_child(_continue_game)
+		_continue_game.queue_free()
+		_continue_game = null
+	_save_message = ""
+	if WorldState.stage_save.read_checkpoint().is_empty():
+		if FileAccess.file_exists(WorldState.stage_save.file_path):
+			_save_message = "Progresso salvo inválido. Você pode iniciar um Novo Jogo."
+		return
+	_continue_game = _new_game.duplicate() as Button
+	_continue_game.name = "Continue"
+	_continue_game.text = "Continuar"
+	_buttons.add_child(_continue_game)
+	_buttons.move_child(_continue_game, 0)
+	_continue_game.pressed.connect(_on_continue_pressed)
+
+
+func _on_continue_pressed() -> void:
+	var checkpoint: Dictionary = WorldState.stage_save.read_checkpoint()
+	if checkpoint.is_empty() or not WorldState.scene_transition.open_scene(self, checkpoint["scene"], false, checkpoint):
+		_refresh_continue()
+		show_page(Page.MAIN)
+		_hint.text = "Não foi possível retomar o progresso. Você pode iniciar um Novo Jogo."
+		return
+	_starting = true
+	_continuing = true
+	AudioManager.play_sfx(&"ui_confirm")
 
 
 func _on_new_game_pressed() -> void:
@@ -177,7 +231,10 @@ func _focusable_controls() -> Array[Control]:
 		Page.QUIT, Page.NEW_GAME_CONFIRM:
 			return [_confirm_no, _confirm_yes]
 		_:
-			return [_new_game, _options_button, _credits_button, _quit_button]
+			var controls: Array[Control] = [_new_game, _options_button, _credits_button, _quit_button]
+			if is_instance_valid(_continue_game):
+				controls.push_front(_continue_game)
+			return controls
 
 
 func _move_focus(direction: int) -> void:
@@ -255,13 +312,20 @@ func _on_transition_finished(scene_path: String) -> void:
 	if scene_path.is_empty():
 		_starting = false
 		show_page(Page.MAIN)
-		_hint.text = "Não foi possível abrir a introdução. Tente novamente."
+		_hint.text = "Não foi possível retomar o progresso." if _continuing \
+			else "Não foi possível iniciar uma nova partida. Tente novamente."
+		_continuing = false
 
 
 func _fit_layout() -> void:
-	var compact: bool = size.x < 520.0
-	_buttons.columns = 2 if compact else 4
-	var menu_size: Vector2 = Vector2(minf(580.0, size.x - 24.0), 96.0 if compact else 56.0)
+	var count: int = _buttons.get_child_count()
+	var has_checkpoint: bool = count == 5
+	var compact: bool = size.x < (640.0 if has_checkpoint else 520.0)
+	var compact_columns: int = 3 if has_checkpoint and size.x >= 400.0 else 2
+	_buttons.columns = compact_columns if compact else count
+	var rows: int = ceili(float(count) / _buttons.columns)
+	var menu_width: float = minf(616.0 if has_checkpoint else 580.0, size.x - 24.0)
+	var menu_size: Vector2 = Vector2(menu_width, 56.0 + 40.0 * (rows - 1))
 	_main.position = Vector2((size.x - menu_size.x) / 2.0, size.y - menu_size.y - 28.0)
 	_main.size = menu_size
 	# Mantém todos os personagens acima dos botões; o backdrop cobre a tela inteira.

@@ -114,6 +114,10 @@ func _open_page(next: StringName) -> void:
 			_title.text = "Fase do Saci concluída"
 			_options = [&"menu",&"new_game",&"credits"]
 			_hint.text = "O vento deixou uma história. A sua escolha permanece nesta partida."
+		&"confirm_new_game":
+			_title.text = "Substituir o progresso salvo?"
+			_options = [&"cancel_new_game", &"confirm_new_game"]
+			_hint.text = "Setas: escolher · E/Enter: confirmar · Esc: voltar"
 		&"credits":
 			_title.text = "Entre Lendas — Créditos"
 			_options = [&"back"]
@@ -123,7 +127,7 @@ func _open_page(next: StringName) -> void:
 			_options = [&"plaza",&"menu"]
 			_hint.text = "Este desfecho ainda não foi alcançado nesta partida."
 	selected_id = _options[0]
-	var labels: Dictionary[StringName,String] = {&"menu":"Voltar ao menu",&"new_game":"Novo Jogo",&"credits":"Créditos",&"back":"Voltar",&"plaza":"Voltar à praça"}
+	var labels: Dictionary[StringName,String] = {&"menu":"Voltar ao menu",&"new_game":"Novo Jogo",&"credits":"Créditos",&"back":"Voltar",&"plaza":"Voltar à praça", &"cancel_new_game":"Ainda não", &"confirm_new_game":"Sim, Novo Jogo"}
 	for id: StringName in _options:
 		var button: Button = Button.new()
 		button.text = labels[id]
@@ -150,7 +154,7 @@ func _input(event: InputEvent) -> void:
 		_focus()
 	elif event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_accept"):
 		_activate()
-	elif event.is_action_pressed(&"ui_cancel") and page == &"credits":
+	elif event.is_action_pressed(&"ui_cancel") and page in [&"credits", &"confirm_new_game"]:
 		_open_page(&"ending")
 	else:
 		# O inventário não abre por trás dos créditos/conclusão.
@@ -173,7 +177,15 @@ func _activate() -> void:
 			if not WorldState.scene_transition.open_scene(self,MENU):
 				_hint.text = "Não foi possível abrir o menu. Tente novamente."
 		&"new_game":
-			if not WorldState.scene_transition.open_scene(self,INTRO,true):
-				_hint.text = "Não foi possível iniciar uma nova partida. Tente novamente."
+			if WorldState.stage_save.read_checkpoint().is_empty():
+				_start_new_game()
+			else:
+				_open_page(&"confirm_new_game")
+		&"cancel_new_game": _open_page(&"ending")
+		&"confirm_new_game": _start_new_game()
 		&"plaza":
 			WorldState.scene_transition.open_map(self,CITY,&"FromClimax")
+
+func _start_new_game() -> void:
+	if not WorldState.scene_transition.open_scene(self, INTRO, true):
+		_hint.text = "Não foi possível iniciar uma nova partida. Tente novamente."

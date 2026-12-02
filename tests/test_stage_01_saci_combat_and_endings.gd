@@ -10,6 +10,7 @@ var _previous: Node
 var _screen: SaciBattleEntry
 var _fade: float
 var _reduced: bool
+var _audio_context: String
 
 
 func before_each() -> void:
@@ -20,11 +21,13 @@ func before_each() -> void:
 	_previous = get_tree().current_scene
 	_fade = WorldState.scene_transition.fade_duration
 	_reduced = AudioManager.preferences.reduced_effects
+	_audio_context = AudioManager.scene_context
 	WorldState.scene_transition.fade_duration = 0.05
 	AudioManager.preferences.reduced_effects = false
 
 
 func after_each() -> void:
+	get_tree().paused = false
 	if WorldState.scene_transition.is_transitioning:
 		await wait_for_signal(WorldState.scene_transition.transition_finished,3)
 	if get_tree().current_scene != _previous:
@@ -35,6 +38,7 @@ func after_each() -> void:
 	WorldState.reset()
 	WorldState.scene_transition.fade_duration = _fade
 	AudioManager.preferences.reduced_effects = _reduced
+	AudioManager.set_scene_context(_audio_context)
 	AudioManager.refresh_preferences()
 	await wait_process_frames(2)
 
@@ -316,7 +320,7 @@ func test_trick_shuffle_lasts_one_turn_and_preserves_action_ids() -> void:
 	_open()
 	_turn(&"joke")
 	assert_true(fight.shuffled)
-	assert_eq(fight.get_main_actions(),[&"confront",&"act",&"items"])
+	assert_eq(fight.get_main_actions(),[&"confront",&"act",&"items",&"retreat"])
 	_turn(&"play")
 	assert_false(fight.shuffled)
 	assert_eq(fight.get_main_actions(),SaciCombatController.MAIN_ACTIONS)
@@ -377,10 +381,21 @@ func test_inactive_or_wrong_phase_cannot_start_actions_or_publish_outcome() -> v
 	assert_false(fight.confirm_resolution())
 
 
+func test_sprite_is_visible_before_opening_dialogue_or_first_frame() -> void:
+	var screen: SaciBattleEntry = SCREEN.instantiate() as SaciBattleEntry
+	get_tree().root.add_child(screen)
+	var sprite: AnimatedSprite2D = screen.get_node("SaciArt") as AnimatedSprite2D
+	assert_false(screen.has_node("SaciVisual"))
+	assert_true(sprite.visible)
+	assert_true(sprite.is_playing())
+	assert_eq(sprite.animation, &"idle")
+	screen.free()
+
+
 func test_real_screen_opening_keyboard_submenus_echo_and_tab_are_safe() -> void:
 	await _load_screen()
 	assert_true((_screen.get_node("SaciArt") as AnimatedSprite2D).visible)
-	assert_false((_screen.get_node("SaciVisual") as ColorRect).visible)
+	assert_false(_screen.has_node("SaciVisual"))
 	await _finish_texts()
 	assert_eq(_screen.menu,&"main")
 	assert_eq(_screen.selected_id,&"act")
@@ -471,11 +486,26 @@ func test_real_retreat_confirmation_can_cancel_then_exit_without_losing_reservat
 	await _load_screen(["cachimbo_fumo"])
 	await _finish_texts()
 	await _act(&"pipe")
+	WorldState.checkpoints_enabled = true
 	await _tap(KEY_ESCAPE)
-	assert_eq(_screen.menu,&"retreat")
+	assert_true(get_tree().paused)
+	assert_eq(_screen.menu, &"main")
+	await _tap(KEY_ESCAPE)
+	assert_false(get_tree().paused)
+	var retreat: Button = _screen.get_node("Menu/Column/Actions/retreat") as Button
+	assert_eq(retreat.text, "Recuar")
+	await _choose(&"retreat")
+	assert_eq(_screen.menu, &"retreat")
+	assert_eq(_screen.selected_id, &"no")
+	await _tap(KEY_ESCAPE)
+	assert_eq(_screen.menu, &"main")
+	assert_eq(_screen.selected_id, &"retreat")
+	await _choose(&"retreat")
 	await _choose(&"no")
-	assert_eq(_screen.menu,&"main")
-	await _tap(KEY_ESCAPE)
+	assert_eq(_screen.menu, &"main")
+	assert_true(_screen.controller.get_reservations().has(&"cachimbo_fumo"))
+	await _choose(&"retreat")
+	WorldState.checkpoints_enabled = false
 	await _choose(&"yes")
 	await _wait_travel()
 	assert_eq(WorldState.inventory.get_quantity(&"cachimbo_fumo"),1)
@@ -493,7 +523,7 @@ func test_real_reset_during_dialogue_cancels_old_encounter_without_stale_outcome
 	assert_true(_screen.controller.get_reservations().is_empty())
 
 
-func test_reduced_effects_remove_tremor_and_green_text_without_altering_rules() -> void:
+func test_reduced_effects_freeze_background_and_remove_green_text_without_altering_rules() -> void:
 	await _load_screen()
 	await _finish_texts()
 	AudioManager.preferences.reduced_effects = true
@@ -502,25 +532,30 @@ func test_reduced_effects_remove_tremor_and_green_text_without_altering_rules() 
 	await _choose(&"joke")
 	await _finish_texts()
 	assert_eq(_screen.controller.calm,25)
-	assert_eq((_screen.get_node("SaciVisual") as ColorRect).rotation,0.0)
+	assert_false((_screen.get_node("Background/BackdropAnimation") as AnimatedSprite2D).is_playing())
 	assert_eq((_screen.get_node("GameplayHUD/Screen/Story") as Control).modulate,Color.WHITE)
 
 
-func test_optional_battle_art_swaps_placeholder_without_touching_rules_or_source_pngs() -> void:
+func test_missing_reaction_uses_idle_and_missing_art_keeps_sprite_hidden() -> void:
 	await _load_screen()
 	var image: Image = Image.create(32,32,false,Image.FORMAT_RGBA8)
 	image.fill(Color.GREEN)
 	var frames: SpriteFrames = SpriteFrames.new()
 	frames.add_animation(&"idle")
 	frames.add_frame(&"idle",ImageTexture.create_from_image(image))
+	frames.add_animation(&"remember")
 	var art: SaciBattleArt = SaciBattleArt.new()
 	art.frames = frames
 	_screen.battle_art = art
-	(_screen.get_node("SaciArt") as AnimatedSprite2D).sprite_frames = frames
-	_screen.call("_play_art",&"remember")
-	assert_false((_screen.get_node("SaciVisual") as ColorRect).visible)
-	assert_eq((_screen.get_node("SaciArt") as AnimatedSprite2D).animation,&"idle")
-	assert_eq(_screen.controller.calm,0)
+	var sprite: AnimatedSprite2D = _screen.get_node("SaciArt") as AnimatedSprite2D
+	_screen.call("_play_art", &"remember")
+	assert_true(sprite.visible)
+	assert_eq(sprite.animation, &"idle")
+	_screen.battle_art = null
+	_screen.call("_play_art", &"idle")
+	assert_false(sprite.visible)
+	assert_false(_screen.has_node("SaciVisual"))
+	assert_eq(_screen.controller.calm, 0)
 
 
 func test_real_shuffle_preserves_selected_action_id_and_enter_executes_its_label() -> void:
@@ -732,7 +767,7 @@ func test_reactions_play_once_then_return_to_default_idle() -> void:
 		_screen.call("_play_art",clip)
 		assert_eq(sprite.animation,clip)
 		assert_true(sprite.is_playing())
-		assert_false((_screen.get_node("SaciVisual") as ColorRect).visible)
+		assert_false(_screen.has_node("SaciVisual"))
 		await wait_for_signal(sprite.animation_finished,3)
 		assert_eq(sprite.animation,&"idle")
 		assert_true(sprite.is_playing())

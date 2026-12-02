@@ -55,6 +55,22 @@ func reset() -> void:
 	world_state_changed.emit()
 
 
+## O save da primeira fase guarda apenas o resultado do Saci.
+## Repõe o registro sem anunciar uma nova escolha do jogador.
+func restore_stage_01_outcome(outcome: Outcome) -> void:
+	var restored: Dictionary[StringName, Outcome] = {}
+	if outcome in [Outcome.CAPTURE, Outcome.FRIENDSHIP]:
+		restored[&"saci"] = outcome
+	if _entity_outcomes == restored:
+		return
+	_entity_outcomes = restored
+	var previous_balance: int = _nature_balance
+	_nature_balance = _outcome_weight(outcome)
+	if _nature_balance != previous_balance:
+		nature_balance_changed.emit(_nature_balance)
+	world_state_changed.emit()
+
+
 func _outcome_weight(outcome: Outcome) -> int:
 	match outcome:
 		Outcome.CAPTURE:

@@ -37,19 +37,6 @@ text = "Saci — O vento da praça"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SaciVisual" type="ColorRect" parent="."]
-layout_mode = 1
-anchor_left = 0.5
-anchor_top = 0.32
-anchor_right = 0.5
-anchor_bottom = 0.32
-offset_left = -40.0
-offset_top = -40.0
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_filter = 2
-color = Color(0.85, 0.12, 0.09, 1)
-
 [node name="SaciArt" type="AnimatedSprite2D" parent="."]
 visible = false
 position = Vector2(320,122)
@@ -92,18 +79,6 @@ size_flags_vertical = 3
 autowrap_mode = 3
 theme_override_font_sizes/font_size = 12
 vertical_alignment = 1
-
-[node name="Back" type="Button" parent="."]
-visible = false
-layout_mode = 1
-anchor_left = 0.75
-anchor_top = 0.05
-anchor_right = 1.0
-anchor_bottom = 0.13
-offset_right = -12.0
-text = "Recuar (Esc)"
-mouse_filter = 2
-focus_mode = 0
 
 [node name="GameplayHUD" parent="." instance=ExtResource("hud")]
 player_path = NodePath("")

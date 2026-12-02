@@ -6,10 +6,11 @@ Entre pelo fluxo normal: rua norte → ladeira → E junto ao furacão → Aprox
 
 - **Setas:** navegar, com foco visível; ↑/↓ percorrem linhas da grade.
 - **E ou Enter:** revelar/avançar texto ou confirmar a opção focada. A mesma confirmação não executa duas ações.
-- **Esc:** voltar de submenu; no menu principal, perguntar se deseja recuar. A confirmação começa em Continuar encontro.
+- **Esc:** volta do submenu ou abre a pausa no menu principal.
+- **Recuar:** opção no menu principal, ao lado de Agir, Item e Confrontar. A confirmação começa em **Continuar encontro**.
 - **Tab:** não abre a mochila de exploração durante a batalha. Os objetos disponíveis aparecem em **Item**.
 
-O inimigo permanece visível acima do texto. O painel inferior pagina as falas com a fonte pixel existente. Opções sem requisito ficam cinza; acioná-las dá uma resposta narrativa sem consumir objeto nem avançar contenção. Agir e Item têm retorno. Agir reúne piada, brincadeira, origem, elogio e ofertas possuídas de cachimbo/gorro. Propor amizade fica em Agir, disponível para tentar desde o início; a resposta comunica se o Saci ainda não está pronto. Não há Poupar separado. Calma, contenção e turnos não aparecem na tela; avanço e prontidão são narrados. Recusar a resolução A/B permite reconsiderar.
+A pose idle do Saci já aparece na entrada da cena. O painel inferior pagina as falas com a fonte pixel existente. Opções sem requisito ficam cinza; acioná-las dá uma resposta narrativa sem consumir objeto nem avançar contenção. Agir e Item têm retorno. Agir reúne piada, brincadeira, origem, elogio e ofertas possuídas de cachimbo/gorro. Propor amizade fica em Agir, disponível para tentar desde o início; a resposta comunica se o Saci ainda não está pronto. Não há Poupar separado. Calma, contenção e turnos não aparecem na tela; avanço e prontidão são narrados. Recusar a resolução A/B permite reconsiderar.
 
 ## Mecânicas
 

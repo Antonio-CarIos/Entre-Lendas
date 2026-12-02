@@ -52,7 +52,8 @@ func travel_to(source: Node, player: Player, scene_path: String, spawn_name: Str
 
 
 ## Entrada entre telas sem Player (menu/livro). O reset só ocorre após validar o destino.
-func open_scene(source: Node, scene_path: String, reset_session: bool = false) -> bool:
+func open_scene(source: Node, scene_path: String, reset_session: bool = false,
+		checkpoint: Dictionary = {}) -> bool:
 	if not is_instance_valid(source) or is_transitioning or has_presentation() or source != get_tree().current_scene:
 		return false
 	if not ResourceLoader.exists(scene_path, "PackedScene"):
@@ -60,13 +61,20 @@ func open_scene(source: Node, scene_path: String, reset_session: bool = false) -
 	var destination: PackedScene = load(scene_path) as PackedScene
 	if destination == null:
 		return false
+	var spawn_name: StringName = &""
+	if not checkpoint.is_empty():
+		if reset_session or not Stage01Save.is_valid(checkpoint) or checkpoint["scene"] != scene_path:
+			return false
+		spawn_name = StringName(checkpoint["spawn"])
+		if spawn_name != &"" and not _has_destination(destination, spawn_name):
+			return false
 	var source_player: Player = source.get_node_or_null(PLAYER_PATH) as Player
 	var restore_movement: bool = is_instance_valid(source_player) and source_player.movement_enabled
 	is_transitioning = true
 	_curtain.color.a = 0.0
 	_curtain.show()
 	transition_started.emit(scene_path)
-	_open_scene.call_deferred(weakref(source), destination, reset_session, &"", &"", &"", restore_movement)
+	_open_scene.call_deferred(weakref(source), destination, reset_session, spawn_name, &"", &"", restore_movement, checkpoint)
 	return true
 
 
@@ -137,7 +145,7 @@ func end_presentation(owner: Node) -> void:
 
 func _open_scene(source_ref: WeakRef, destination: PackedScene, reset_session: bool,
 		spawn_name: StringName = &"", next_phase: StringName = &"", completion_event: StringName = &"",
-		restore_movement: bool = true) -> void:
+		restore_movement: bool = true, checkpoint: Dictionary = {}) -> void:
 	var source: Node = source_ref.get_ref() as Node
 	if not is_instance_valid(source) or source != get_tree().current_scene:
 		_curtain.hide()
@@ -152,12 +160,17 @@ func _open_scene(source_ref: WeakRef, destination: PackedScene, reset_session: b
 	if not is_instance_valid(source) or source != get_tree().current_scene or not _can_advance_phase(next_phase):
 		await _restore_source(source_ref.get_ref() as Node, previous_mode, restore_movement)
 		return
+	if reset_session and WorldState.stage_save.clear() != OK:
+		await _restore_source(source, previous_mode, restore_movement)
+		return
 	var error: Error = get_tree().change_scene_to_packed(destination)
 	if error != OK:
 		await _restore_source(source, previous_mode, restore_movement)
 		return
 	if reset_session:
-		WorldState.start_new_game()
+		WorldState.start_new_game(true)
+	elif not checkpoint.is_empty():
+		WorldState.restore_saved_game(checkpoint)
 	if completion_event != &"":
 		WorldState.stage01.record_event(completion_event)
 	if next_phase != &"":

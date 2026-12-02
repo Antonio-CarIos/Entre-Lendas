@@ -366,12 +366,14 @@ Metadados de fonte/leitura/tutorial estavam ausentes do roteiro no início desta
 
 **Depende de:** 2.2–2.5, 2.20–2.21. **Entrega:** pausa e save/load de pontos narrativos estáveis.
 
-- [ ] Adicionar pausa por Esc quando não houver modal prioritário: Retomar, Opções e Voltar ao menu com confirmação. Fechar diálogo/inventário primeiro; não disparar pausa por baixo deles.
-- [ ] Salvar em `user://` uma versão de dados: fase, mapa/spawn seguro, inventário/quantidades, registros de coleta, diário, puzzles, empatia, pintura, resultado e checkpoint de conclusão. Não serializar Nodes ou recursos arbitrários como estado de sessão.
-- [ ] Criar checkpoints depois da chegada à cidade, do despertar, de marcos de investigação e da resolução. Não salvar em meio a tween, troca de cena, animação crítica ou reserva de item de batalha; ao interromper combate, retomar de estado estável sem perda/duplicação.
-- [ ] Mostrar Continuar somente com save válido; validar versão, IDs e caminhos antes de carregar. Arquivo ausente/corrompido falha com mensagem e menu utilizável, sem quebrar Novo Jogo. Gravar de modo seguro e preservar opções de áudio separadas do progresso.
-- [ ] Novo Jogo pede confirmação se substituir uma partida salva; a confirmação pertence ao jogador no menu, não a uma aprovação da implementação. Reset limpa todos os flags e não herda final anterior.
-- [ ] **Aceite/testes:** `tests/test_stage_01_save.gd` cobre round-trip, reset, save inválido, checkpoint antes do combate, retomada de epílogo sem repetir moral e retorno de C com recursos íntegros.
+- [x] Adicionar pausa por Esc quando não houver modal prioritário: Retomar, Opções e Voltar ao menu com confirmação. Fechar diálogo/inventário primeiro; não disparar pausa por baixo deles.
+- [x] Salvar em `user://` uma versão de dados: fase, mapa/spawn seguro, inventário/quantidades, registros de coleta, diário, puzzles, empatia, pintura, resultado e checkpoint de conclusão. Não serializar Nodes ou recursos arbitrários como estado de sessão.
+- [x] Criar checkpoints depois da chegada à cidade, do despertar, de marcos de investigação e da resolução. Não salvar em meio a tween, troca de cena, animação crítica ou reserva de item de batalha; ao interromper combate, retomar de estado estável sem perda/duplicação.
+- [x] Mostrar Continuar somente com save válido; validar versão, IDs e caminhos antes de carregar. Arquivo ausente/corrompido falha com mensagem e menu utilizável, sem quebrar Novo Jogo. Gravar de modo seguro e preservar opções de áudio separadas do progresso.
+- [x] Novo Jogo pede confirmação se substituir uma partida salva; a confirmação pertence ao jogador no menu, não a uma aprovação da implementação. Reset limpa todos os flags e não herda final anterior.
+- [x] **Aceite/testes:** `tests/test_stage_01_save.gd` cobre round-trip, reset, save inválido, checkpoint antes do combate, retomada de epílogo sem repetir moral e retorno de C com recursos íntegros.
+
+**Validação da Task 2.22:** pausa, gravação JSON com versão, Continuar e Novo Jogo testados por CLI headless. Os 11 testes específicos cobrem primeira chegada, prioridade de Esc, round-trip, arquivo inválido, reset, reservas de batalha, epílogo e recuperação C. Contrato de retomada e controles em `stages/stage_01_saci/CHECKPOINTS.md`. Próxima: Task 2.23.
 
 ## Task 2.23 — Acabamento de arte, áudio, texto e experiência
 

@@ -6,7 +6,7 @@ const PLAZA: String = "res://stages/stage_01_saci/saci_climax.tscn"
 const EPILOGUE: String = "res://stages/stage_01_saci/saci_epilogue.tscn"
 const CITY: String = "res://stages/stage_01_saci/santa_teresa_map.tscn"
 const LABELS: Dictionary[StringName, String] = {
-	&"act":"Agir", &"items":"Item", &"confront":"Confrontar", &"spare":"Propor amizade",
+	&"act":"Agir", &"items":"Item", &"confront":"Confrontar", &"retreat":"Recuar", &"spare":"Propor amizade",
 	&"joke":"Piada / adivinha", &"play":"Entrar na brincadeira", &"origin":"Contar a origem", &"praise":"Elogiar travessuras",
 	&"pipe":"Oferecer cachimbo", &"return_hat":"Devolver gorro", &"show_hat":"Mostrar gorro",
 	&"sieve":"Usar peneira com cruz", &"bottle":"Usar garrafa vazia", &"back":"Voltar", &"yes":"Sim, voltar", &"no":"Continuar encontro",
@@ -27,31 +27,24 @@ var _phase_reset: bool = false
 @onready var _hud: GameplayHUD = $GameplayHUD
 @onready var _actions: GridContainer = $Menu/Column/Actions
 @onready var _help: Label = $Menu/Column/Help
-@onready var _back: Button = $Back
 @onready var _art: AnimatedSprite2D = $SaciArt
-@onready var _placeholder: ColorRect = $SaciVisual
 @onready var _background: AnimatedSprite2D = $Background/BackdropAnimation
 
 
 func _ready() -> void:
 	controller = SaciCombatController.new(WorldState.stage01, WorldState.inventory, encounter)
 	AudioManager.set_scene_context(scene_file_path)
-	_back.pressed.connect(_request_retreat)
 	_art.animation_finished.connect(_on_art_finished)
 	_hud.dialogue_finished.connect(_on_dialogue_finished)
 	WorldState.scene_transition.transition_finished.connect(_on_arrival)
 	WorldState.stage01.changed.connect(_on_story_changed)
 	AudioManager.preferences_changed.connect(_refresh_effects)
 	resized.connect(_place_art)
-	_place_art()
 	if battle_art != null:
 		($Background/BackdropArt as TextureRect).texture = battle_art.background
-		_art.sprite_frames = battle_art.frames
 		_background.sprite_frames = battle_art.background_frames
-		if _background.sprite_frames != null:
-			_background.play(&"default")
 	_place_art()
-	_refresh_effects()
+	_play_art(battle_art.idle_animation if battle_art != null else &"idle")
 	_try_opening.call_deferred()
 
 
@@ -101,16 +94,16 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"ui_down"):
 		_select(_actions.columns)
 	elif event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_accept"):
+		AudioManager.play_sfx(&"ui_confirm")
 		_activate(selected_id)
 	elif event.is_action_pressed(&"ui_cancel"):
 		if menu in [&"act", &"items", &"retreat"]:
-			_open_menu(&"main", &"act")
+			_open_menu(&"main")
 		elif menu == &"resolution" and controller.cancel_resolution():
 			_open_menu(&"main", &"act")
-		elif menu == &"finished":
-			_return_to_map()
 		else:
-			_request_retreat()
+			# A camada de pausa recebe Esc no menu principal e após o desfecho.
+			return
 	else:
 		# Tab não pode abrir/combinar a mochila enquanto há reservas no encontro.
 		if not event.is_action_pressed(&"open_inventory"):
@@ -118,11 +111,21 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+func has_confirmed_result() -> bool:
+	return controller != null and controller.phase == SaciCombatController.Phase.FINISHED and menu == &"finished"
+
+
+func allows_pause() -> bool:
+	return _started and menu in [&"main", &"finished"]
+
+
 func _select(step: int) -> void:
 	if _options.is_empty():
 		return
 	var index: int = _options.find(selected_id)
-	selected_id = _options[posmod(index + step,_options.size())]
+	selected_id = _options[posmod(index + step, _options.size())]
+	if index != _options.find(selected_id):
+		AudioManager.play_sfx(&"ui_move")
 	_update_selection()
 
 
@@ -131,7 +134,11 @@ func _update_selection() -> void:
 		var button: Button = child as Button
 		if StringName(button.get_meta(&"action_id")) == selected_id:
 			button.grab_focus()
-	_help.text = "Setas: escolher · E/Enter: confirmar · Esc: voltar"
+	_help.text = "Setas: escolher · E/Enter: confirmar"
+	if menu in [&"act", &"items", &"retreat"] or (menu == &"resolution" and &"cancel" in _options):
+		_help.text += " · Esc: voltar"
+	elif allows_pause() and WorldState.checkpoints_enabled:
+		_help.text += " · Esc: pausar"
 
 
 func _open_menu(next: StringName, preferred: StringName = &"") -> void:
@@ -143,7 +150,6 @@ func _open_menu(next: StringName, preferred: StringName = &"") -> void:
 	_actions.columns = 3 if menu == &"act" else 2
 	($Menu as Control).show()
 	_play_art(&"idle")
-	_back.visible = controller.phase == SaciCombatController.Phase.PLAYER_TURN
 	for child: Node in _actions.get_children():
 		_actions.remove_child(child)
 		child.queue_free()
@@ -202,7 +208,7 @@ func _activate(id: StringName) -> void:
 			if _can_return() and controller.retreat():
 				_return_to_map()
 		else:
-			_open_menu(&"main", &"act")
+			_open_menu(&"main")
 		return
 	if menu == &"resolution":
 		if id == &"cancel":
@@ -223,6 +229,8 @@ func _activate(id: StringName) -> void:
 		_open_menu(&"main", &"items" if menu == &"items" else &"act")
 	elif id in [&"act", &"items"]:
 		_open_menu(id)
+	elif id == &"retreat":
+		_request_retreat()
 	elif controller.submit_action(id):
 		_show_controller_text()
 
@@ -235,7 +243,6 @@ func _request_retreat() -> void:
 
 func _show_controller_text() -> void:
 	($Menu as Control).hide()
-	_back.hide()
 	var script: Stage01Narrative = SaciBattleScript.create(controller.data,controller.text_ids,controller.message)
 	if script.entries.is_empty():
 		_on_dialogue_finished(true,"")
@@ -314,23 +321,30 @@ func _return_to_map() -> void:
 
 
 func _play_art(cue: StringName) -> void:
-	_art.hide()
-	_placeholder.show()
-	if battle_art != null and battle_art.frames != null:
-		_art.sprite_frames = battle_art.frames
-		var clip: StringName = cue if battle_art.frames.has_animation(cue) else battle_art.idle_animation
-		if battle_art.frames.has_animation(clip):
-			if battle_art.frames.get_frame_count(clip) == 0:
-				return
-			var first: Texture2D = battle_art.frames.get_frame_texture(clip,0)
-			if first == null:
-				return
-			_art.offset = Vector2(0,-first.get_height()/2.0)
-			_art.show()
-			_placeholder.hide()
-			_art.stop()
-			_art.play(clip)
 	_refresh_effects()
+	var frames: SpriteFrames = battle_art.frames if battle_art != null else null
+	_art.sprite_frames = frames
+	if frames == null:
+		_art.hide()
+		return
+	var clip: StringName = cue
+	var first: Texture2D = _first_frame(frames, clip)
+	if first == null:
+		clip = battle_art.idle_animation
+		first = _first_frame(frames, clip)
+	if first == null:
+		_art.hide()
+		return
+	_art.offset = Vector2(0, -first.get_height() / 2.0)
+	_art.show()
+	_art.stop()
+	_art.play(clip)
+
+
+func _first_frame(frames: SpriteFrames, clip: StringName) -> Texture2D:
+	if frames.has_animation(clip) and frames.get_frame_count(clip) > 0:
+		return frames.get_frame_texture(clip, 0)
+	return null
 
 
 func _on_art_finished() -> void:
@@ -340,10 +354,10 @@ func _on_art_finished() -> void:
 
 
 func _refresh_effects() -> void:
-	_placeholder.rotation = 0.0
 	if AudioManager.preferences.reduced_effects:
 		_background.pause()
 		_background.frame = 0
 		($GameplayHUD/Screen/Story as Control).modulate = Color.WHITE
-	elif _background.sprite_frames != null and not _background.is_playing():
+	elif _background.sprite_frames != null and _background.sprite_frames.has_animation(&"default") \
+		and not _background.is_playing():
 		_background.play(&"default")
