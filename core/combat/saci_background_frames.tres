@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bvomnk733lno1"]
 
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/stage_01/bg_battle_saci_atlas.png" id="atlas"]
+[ext_resource type="Texture2D" uid="uid://ee7y6sr12l5m" path="res://assets/art/backgrounds/stage_01/bg_battle_saci_atlas.png" id="atlas"]
 
 [sub_resource type="AtlasTexture" id="frame_000"]
 atlas = ExtResource("atlas")
@@ -124,37 +124,98 @@ region = Rect2(2560, 1800, 640, 360)
 
 [resource]
 animations = [{
-"frames": [{"duration": 1.0, "texture": SubResource("frame_000")},
-{"duration": 1.0, "texture": SubResource("frame_001")},
-{"duration": 1.0, "texture": SubResource("frame_002")},
-{"duration": 1.0, "texture": SubResource("frame_003")},
-{"duration": 1.0, "texture": SubResource("frame_004")},
-{"duration": 1.0, "texture": SubResource("frame_005")},
-{"duration": 1.0, "texture": SubResource("frame_006")},
-{"duration": 1.0, "texture": SubResource("frame_007")},
-{"duration": 1.0, "texture": SubResource("frame_008")},
-{"duration": 1.0, "texture": SubResource("frame_009")},
-{"duration": 1.0, "texture": SubResource("frame_010")},
-{"duration": 1.0, "texture": SubResource("frame_011")},
-{"duration": 1.0, "texture": SubResource("frame_012")},
-{"duration": 1.0, "texture": SubResource("frame_013")},
-{"duration": 1.0, "texture": SubResource("frame_014")},
-{"duration": 1.0, "texture": SubResource("frame_015")},
-{"duration": 1.0, "texture": SubResource("frame_016")},
-{"duration": 1.0, "texture": SubResource("frame_017")},
-{"duration": 1.0, "texture": SubResource("frame_018")},
-{"duration": 1.0, "texture": SubResource("frame_019")},
-{"duration": 1.0, "texture": SubResource("frame_020")},
-{"duration": 1.0, "texture": SubResource("frame_021")},
-{"duration": 1.0, "texture": SubResource("frame_022")},
-{"duration": 1.0, "texture": SubResource("frame_023")},
-{"duration": 1.0, "texture": SubResource("frame_024")},
-{"duration": 1.0, "texture": SubResource("frame_025")},
-{"duration": 1.0, "texture": SubResource("frame_026")},
-{"duration": 1.0, "texture": SubResource("frame_027")},
-{"duration": 1.0, "texture": SubResource("frame_028")},
-{"duration": 1.0, "texture": SubResource("frame_029")}],
-"loop": true,
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("frame_000")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_001")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_002")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_003")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_004")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_005")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_006")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_007")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_008")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_009")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_010")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_011")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_012")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_013")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_014")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_015")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_016")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_017")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_018")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_019")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_020")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_021")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_022")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_023")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_024")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_025")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_026")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_027")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_028")
+}, {
+"duration": 1.0,
+"texture": SubResource("frame_029")
+}],
+"loop": 1,
 "name": &"default",
 "speed": 10.0
 }]
