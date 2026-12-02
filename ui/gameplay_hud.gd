@@ -72,16 +72,19 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed(&"open_inventory"):
 		if mode == ModalMode.INVENTORY:
+			AudioManager.play_sfx(&"ui_close")
 			_close_modal()
 		else:
 			_pending_item = null
 			_pending_door = null
 			_set_mode(ModalMode.INVENTORY)
 			_inventory_panel.open_inventory()
+			AudioManager.play_sfx(&"ui_open")
 		get_viewport().set_input_as_handled()
 	elif mode == ModalMode.INVENTORY and _inventory_panel.handle_input(event):
 		get_viewport().set_input_as_handled()
 	elif mode != ModalMode.NONE and event.is_action_pressed(&"ui_cancel"):
+		AudioManager.play_sfx(&"ui_close" if mode == ModalMode.INVENTORY else &"ui_back")
 		_close_modal()
 		get_viewport().set_input_as_handled()
 	elif mode != ModalMode.NONE and event.is_action_pressed(&"interact"):
@@ -116,12 +119,15 @@ func _on_interaction_requested(target: Area2D) -> void:
 		var conversation: DialogueInteractable = target as DialogueInteractable
 		if conversation.narrative != null:
 			if start_dialogue(conversation.narrative, conversation.entry_id):
+				AudioManager.play_sfx(&"interact")
 				conversation.interacted.emit()
 		else:
+			AudioManager.play_sfx(&"interact")
 			show_notice(conversation.get_dialogue_text())
 			conversation.interacted.emit()
 		return
 	if target is SceneDoor:
+		AudioManager.play_sfx(&"interact")
 		_pending_door = target as SceneDoor
 		if _pending_door.narrative != null:
 			start_dialogue(_pending_door.narrative, _pending_door.entry_id)
@@ -138,6 +144,7 @@ func _on_interaction_requested(target: Area2D) -> void:
 		return
 	if collectible.item_data == null:
 		return
+	AudioManager.play_sfx(&"interact")
 	_pending_item = collectible
 	_text.text = "Deseja pegar %s?" % collectible.item_data.display_name
 	_set_mode(ModalMode.CONFIRM)
@@ -162,7 +169,7 @@ func _confirm_selection() -> void:
 		"Você coletou %s! Pressione TAB para abrir o inventário."
 		% item.display_name
 	)
-	AudioManager.play_sfx(&"ui_confirm")
+	AudioManager.play_sfx(&"item_pickup")
 	_set_mode(ModalMode.NOTICE)
 	_continue.grab_focus()
 
@@ -181,7 +188,6 @@ func _confirm_door() -> void:
 		return
 	var scene_path: String = _pending_door.target_scene
 	var spawn_name: StringName = _pending_door.target_spawn
-	AudioManager.play_sfx(&"door_open")
 	# Restaurar a movimentação permite ao serviço adquirir o bloqueio do fade.
 	_close_modal()
 	travel_requested.emit(scene_path, spawn_name)

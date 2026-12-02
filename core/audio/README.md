@@ -2,7 +2,7 @@
 
 No menu, **Opções** oferece volume geral, música, efeitos sonoros, mudo por canal, velocidade do texto (15–120 caracteres/s) e redução de tremor/flashes. ↑/↓ navegam, ←/→ ajustam sliders, E/Enter alternam seleções e Esc retorna. A lista rola acompanhando o foco, inclusive em janelas pequenas. As preferências ficam em `user://preferences.cfg`, separadas do progresso e preservadas em Novo Jogo.
 
-**Situação da entrega:** controle e integração funcionais, com catálogo de **24 arquivos ainda ausentes**. O jogo continua silencioso até esses streams serem atribuídos. Não há áudio final nem mistura aprovada nesta entrega. Caminhos, usos, duração, origem/licença e revisão pendente: [assets/audio/README.md](../../assets/audio/README.md).
+A integração de 26/11 conecta duas músicas e treze efeitos fornecidos. Cada cue pode definir ganho independente e intervalo mínimo entre disparos. Master, Music e SFX mantêm os controles do jogador. O bus SFX corta subgraves abaixo de 65 Hz e o Master limita picos em −1 dBFS. A pausa reduz a BGM em 4 dB, com retorno suave. Veja a tabela de níveis, origens e pendências. [Catálogo de produção](../../assets/audio/README.md).
 
 ## Serviço e dados
 
@@ -44,10 +44,10 @@ env XDG_DATA_HOME=/tmp/entre_lendas_task26/data XDG_CONFIG_HOME=/tmp/entre_lenda
 
 Validação funcional de 19/11/2026: **12/12 testes específicos e 196/196 testes do projeto**, 9.138 asserts, sem erros ou warnings na suíte completa, Godot 4.7.2 / GUT 9.6.1.
 
-A revisão auditiva com assets finais e a revisão gráfica nativa não foram realizadas neste ambiente headless. O aceite sonoro final permanece pendente; a próxima implementação narrativa é **Task 2.7 — Primeira chegada a Santa Teresa**.
+A revisão auditiva no jogo depende de reprodução com dispositivo de áudio. A validação automatizada cobre roteamento, fades, ganhos e proteção contra picos. A Task 2.23 ainda abrange a revisão audiovisual e os arquivos específicos que faltam.
 
 A saída do Saci usa `AudioManager.set_ambience_gain(value)` para um crescendo cosmético 0–1, separado dos volumes/mudos de `MenuPreferences`. O controlador captura e restaura o ganho e a ambiência ao terminar/cancelar; o novo contexto da Cena 6 continua responsável pela seleção da música. Nenhuma gravação foi adicionada pela Task 2.11.
 
-**Task 2.19:** ladeira e abertura do combate usam contexto de vento da cidade; visita limpa mantém música de entardecer. Na ladeira caótica, a intensidade da ambiência cresce de 0,35 a 1 conforme a altura, sem alterar preferências, e volta a 1 ao sair. As rajadas visuais respeitam efeitos reduzidos. Esta integração não entrega as 24 gravações ainda ausentes do catálogo; escuta/mistura continuam nas tasks de áudio/acabamento.
+**Task 2.19:** ladeira e abertura do combate usam contexto de vento da cidade; visita limpa mantém música de entardecer. Na ladeira caótica, a intensidade da ambiência cresce de 0,35 a 1 conforme a altura, sem alterar preferências, e volta a 1 ao sair. As rajadas visuais respeitam efeitos reduzidos. A partir de 26/11 a faixa de batalha tem um cue próprio. O ambiente e a trilha próprios da ladeira continuam pendentes.
 
-**Task 2.21:** A/Captura pede silêncio em mapas/epílogo (BGM e ambiente vazios), mantendo Pop e bloqueando risada. B usa contexto de amizade e pede pétalas/risada no quadro final. Flags de apresentação evitam repetir esses pedidos ao recarregar conclusão. Os arquivos sonoros continuam pendentes na Task 2.6; integração não equivale a gravação/mixagem entregue.
+**Task 2.21:** A/Captura pede silêncio em mapas/epílogo (BGM e ambiente vazios), mantendo Pop e bloqueando risada. B usa contexto de amizade e pede pétalas/risada no quadro final. Flags de apresentação evitam repetir esses pedidos ao recarregar conclusão. O Pop usa o efeito selecionado do pack fornecido. A gravação de risada e o som de pétalas seguem pendentes.

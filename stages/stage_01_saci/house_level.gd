@@ -74,7 +74,9 @@ func _on_transition_requested(traveler: Player, scene_path: String, spawn_name: 
 
 
 func _on_door_travel_requested(scene_path: String, spawn_name: StringName) -> void:
-	if not WorldState.scene_transition.travel_to(self, player, scene_path, spawn_name):
+	if WorldState.scene_transition.travel_to(self, player, scene_path, spawn_name):
+		AudioManager.play_sfx(&"door_open")
+	else:
 		_hud.show_notice("Não foi possível atravessar esta porta agora.")
 
 

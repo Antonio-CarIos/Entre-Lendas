@@ -54,6 +54,7 @@ func handle_input(event: InputEvent) -> bool:
 		close_reading()
 		zone = Zone.PAGES if zone == Zone.ACTIONS else Zone.ACTIONS
 		_render_selection()
+		AudioManager.play_sfx(&"ui_back")
 		return true
 	var direction: Vector2i = Vector2i.ZERO
 	if event.is_action_pressed(&"ui_up"):
@@ -65,15 +66,22 @@ func handle_input(event: InputEvent) -> bool:
 	elif event.is_action_pressed(&"ui_right"):
 		direction = Vector2i.RIGHT
 	if direction != Vector2i.ZERO:
+		var previous: Vector3i = Vector3i(selected_index, action_index, zone)
 		_navigate(direction)
+		if previous != Vector3i(selected_index, action_index, zone):
+			AudioManager.play_sfx(&"ui_move")
 		return true
 	if event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_accept"):
+		var previous: Zone = zone
 		_activate()
+		if previous != zone:
+			AudioManager.play_sfx(&"ui_confirm")
 	return true
 
 
 func _navigate(direction: Vector2i) -> void:
 	if zone == Zone.PAGES and direction == Vector2i.UP and selected_index == 0:
+		AudioManager.play_sfx(&"ui_move")
 		section_requested.emit()
 		return
 	if _entries.is_empty():
@@ -115,7 +123,8 @@ func _activate() -> void:
 				_begin_reading()
 		Zone.READING:
 			if reading != null and reading.active:
-				reading.advance()
+				if reading.advance() and reading.active:
+					AudioManager.play_sfx(&"page_turn")
 				_show_page()
 			else:
 				zone = Zone.ACTIONS

@@ -73,14 +73,17 @@ func handle_input(event: InputEvent) -> bool:
 	if event.is_echo():
 		return true
 	if event.is_action_pressed(&"ui_cancel"):
-		session.cancel()
+		if session.cancel():
+			AudioManager.play_sfx(&"ui_back")
 	elif event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_accept"):
 		if not session.revealed or not session.is_decision():
-			session.advance()
+			var was_revealed: bool = session.revealed
+			if session.advance() and was_revealed:
+				AudioManager.play_sfx(&"interact")
 		else:
 			var choices: Array[DialogueChoiceData] = session.get_choices()
 			if not choices.is_empty():
-				session.choose(choices[clampi(selected_index, 0, choices.size() - 1)].id)
+				_choose(choices[clampi(selected_index, 0, choices.size() - 1)].id)
 	elif session.revealed and session.is_decision():
 		var step: int = 0
 		if event.is_action_pressed(&"ui_down") or event.is_action_pressed(&"ui_right"):
@@ -88,7 +91,8 @@ func handle_input(event: InputEvent) -> bool:
 		elif event.is_action_pressed(&"ui_up") or event.is_action_pressed(&"ui_left"):
 			step = -1
 		var count: int = choices_box.get_child_count()
-		if step != 0 and count > 0:
+		if step != 0 and count > 1:
+			AudioManager.play_sfx(&"ui_move")
 			selected_index = posmod(selected_index + step, count)
 			(choices_box.get_child(selected_index) as Button).grab_focus()
 	return true
@@ -130,5 +134,5 @@ func _refresh() -> void:
 
 
 func _choose(choice_id: StringName) -> void:
-	if session != null:
-		session.choose(choice_id)
+	if session != null and session.choose(choice_id):
+		AudioManager.play_sfx(&"ui_confirm")

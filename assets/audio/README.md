@@ -1,40 +1,64 @@
-# Áudio da Fase 1 — inventário e pendências
+# Áudio da fase do Saci
 
-Auditoria de 19/11/2026: `assets/audio/` continha somente `.keep`; não foram encontrados WAV/OGG/MP3/FLAC/OPUS/AIFF de produção no projeto. **Os 24 sons abaixo ainda não foram fornecidos.** Não há trilha final ou mistura sonora aprovada. Nenhum áudio foi baixado, gerado ou presumido livre de direitos.
+O catálogo [stage_01_audio.tres](../../core/audio/stage_01_audio.tres) usa os
+MP3 e OGG fornecidos diretamente. Os ajustes de mixagem ficam no Godot.
 
-O catálogo editável é `res://core/audio/stage_01_audio.tres`. Cada `AudioCue` tem ID, categoria, `stream`, `source` e `license`. Neste momento todos os streams estão vazios; origem e licença estão pendentes para todos. Ao receber o arquivo original, guardá-lo no caminho indicado, atribuí-lo ao `stream` correspondente e registrar autor/origem e licença/permissão. O catálogo pode referenciar WAV, OGG ou MP3; os caminhos abaixo são nomes propostos para organizar a entrega, não arquivos já existentes nem carregamentos obrigatórios.
+## Música
 
-| ID no catálogo | Caminho proposto sob `assets/audio/` | Conteúdo / duração aproximada | Situação / origem / licença |
-| --- | --- | --- | --- |
-| `menu` | `music/menu.ogg` | Tema de abertura, loop 30–90 s | Ausente / não informada / não informada |
-| `book` | `music/stage_01/book.ogg` | Leitura e suspense do livro, loop 30–60 s | Ausente / não informada / não informada |
-| `city_sunset` | `music/stage_01/city_sunset.ogg` | Chegada a Santa Teresa, loop 30–90 s | Ausente / não informada / não informada |
-| `house_clean` | `music/stage_01/house_clean.ogg` | Casa silenciosa e fumo, loop 30–60 s | Ausente / não informada / não informada |
-| `saci_conversation` | `music/stage_01/saci_conversation.ogg` | Capoeira/berimbau e percussão na conversa, loop 30–90 s | Ausente / não informada / não informada |
-| `whirlwind` | `music/stage_01/whirlwind.ogg` | Vento crescente e desmaio, loop 15–30 s | Ausente / não informada / não informada |
-| `investigation` | `music/stage_01/investigation.ogg` | Investigação livre, loop 45–90 s | Ausente / não informada / não informada |
-| `climax` | `music/stage_01/climax.ogg` | Subida e confronto por turnos, loop 45–90 s | Ausente / não informada / não informada |
-| `epilogue_capture` | `music/stage_01/epilogue_capture.ogg` | Consequência da captura, loop 30–60 s | Ausente / não informada / não informada |
-| `epilogue_friendship` | `music/stage_01/epilogue_friendship.ogg` | Amizade e pétalas, loop 30–60 s | Ausente / não informada / não informada |
-| `recovery` | `music/stage_01/recovery.ogg` | Retorno recuperável à investigação, loop 30–60 s | Ausente / não informada / não informada |
-| `city_wind` | `ambience/stage_01/city_wind.ogg` | Ambiente/vento da rua e quintal, loop 15–45 s | Ausente / não informada / não informada |
-| `house_ambience` | `ambience/stage_01/house.ogg` | Madeira e ambiente da casa, loop 15–45 s | Ausente / não informada / não informada |
-| `bamboo_wind` | `ambience/stage_01/bamboo_wind.ogg` | Vento nos gomos do bambu, loop 15–30 s | Ausente / não informada / não informada |
-| `ui_move` | `sfx/ui/move.wav` | Movimento de foco, 0,03–0,15 s | Ausente / não informada / não informada |
-| `ui_confirm` | `sfx/ui/confirm.wav` | Confirmação/coleta, 0,1–0,3 s | Ausente / não informada / não informada |
-| `page_turn` | `sfx/stage_01/page_turn.wav` | Virada de página, 0,2–0,6 s | Ausente / não informada / não informada |
-| `door_open` | `sfx/stage_01/door_open.wav` | Porta de madeira, 0,3–1 s | Ausente / não informada / não informada |
-| `saci_laugh` | `sfx/stage_01/saci_laugh.wav` | Risadinha espacializada, 0,5–2 s | Ausente / não informada / não informada |
-| `cork_pop` | `sfx/stage_01/cork_pop.wav` | Rolha / Pop, 0,1–0,5 s | Ausente / não informada / não informada |
-| `bamboo_crack` | `sfx/stage_01/bamboo_crack.wav` | Bambu / Tec, 0,1–0,8 s | Ausente / não informada / não informada |
-| `hat_pulse` | `sfx/stage_01/hat_pulse.wav` | Micro-redemoinho antes do silêncio, 0,3–1 s | Ausente / não informada / não informada |
-| `furniture_move` | `sfx/stage_01/furniture_move.wav` | Objetos deslocados, 0,3–1,5 s | Ausente / não informada / não informada |
-| `petals` | `sfx/stage_01/petals.wav` | Vento suave / pétalas, 0,5–2 s | Ausente / não informada / não informada |
+| Arquivo em `bgm/` | Uso | Original | Ganho no Godot | Nível previsto com música a 80% |
+| --- | --- | --- | ---: | ---: |
+| `bgm_stage_01_exploration.mp3` | Santa Teresa, da chegada à investigação e ao retorno após C | −13,6 LUFS / +0,2 dBTP | −8 dB | −23,5 LUFS |
+| `bgm_stage_01_saci_battle.mp3` | Tela da batalha do Saci | −15,4 LUFS / +0,4 dBTP | −4 dB | −21,3 LUFS |
 
-Produção: música/ambiente em loop sem estalos; efeitos pontuais sem loop. Usar arquivos originais com taxa de amostragem consistente (44,1 ou 48 kHz); efeitos posicionais podem ser mono e músicas estéreo. Ajustar níveis na revisão auditiva com os assets reais, mantendo fala textual e pistas compreensíveis com áudio mudo. A risada pode indicar posição, mas não pode ser a única indicação de um POI.
+Medição dos originais com FFmpeg, EBU R128 e true peak. Os valores previstos
+são para reprodução no ganho estável com Master a 100%. A diferença de cerca
+de 2 dB dá presença à batalha sem um salto brusco de volume. As faixas têm
+loop e conservam o final gravado. Alterações narrativas na cidade mantêm a
+mesma reprodução em andamento. A troca de faixa usa o fade do AudioManager.
 
-## Integração e revisão pendente
+Os metadados dos MP3 identificam *Curious Walk* e *Berimbau Boss Battle*,
+geradas no Suno. A permissão de distribuição dessas duas faixas ainda
+precisa ser confirmada para o lançamento.
+[Informações oficiais de uso do Suno](https://help.suno.com/en/articles/2416769).
 
-O menu, livro, mapas e fases já selecionam os IDs corretos pelo `AudioManager`, e confirmações/portas/páginas chamam os SFX correspondentes. Os POIs, a risada posicional, o berimbau da aparição e os epílogos serão encenados nas Tasks 2.7–2.21. Não colocar os sons restantes indiscriminadamente nos mapas antes dessas cenas.
+## Efeitos usados
 
-Com os arquivos finais, revisar manualmente: volumes Master/Music/SFX e mudo, loops, transições entre mapas, inteligibilidade sem som, posição da risada, pausa de três segundos do gorro e retorno mais grave, som dos epílogos e retorno ao menu. **A revisão auditiva da mistura e a aprovação gráfica no editor continuam pendentes.** A suíte headless valida o controle, não a qualidade sonora. Detalhes técnicos e testes: [core/audio/README.md](../../core/audio/README.md).
+| Uso | Arquivo em `sfx/` | Ganho |
+| --- | --- | ---: |
+| Navegação de foco | `interface-sounds/click_001.ogg` | −12 dB |
+| Confirmar seleção | `interface-sounds/select_008.ogg` | −11 dB |
+| Voltar | `interface-sounds/back_001.ogg` | −12 dB |
+| Abrir inventário ou pausa | `interface-sounds/open_001.ogg` | −17 dB |
+| Fechar inventário ou pausa | `interface-sounds/close_001.ogg` | −18 dB |
+| Interagir ou avançar diálogo | `interface-sounds/tick_002.ogg` | −11 dB |
+| Obter ou combinar itens | `interface-sounds/confirmation_001.ogg` | −18 dB |
+| Abrir o livro | `rpg-audio/bookOpen.ogg` | −3 dB |
+| Virar páginas | `rpg-audio/bookFlip3.ogg` | −7 dB |
+| Abrir uma porta da casa | `rpg-audio/doorOpen_1.ogg` | −18 dB |
+| Pop da rolha | `interface-sounds/pluck_001.ogg` | −18 dB |
+| Estalo da pista | `rpg-audio/creak3.ogg` | −15 dB |
+| Objetos deslocados pelo vento | `rpg-audio/creak2.ogg` | −12 dB |
+
+Os packs originais são do Kenney, sob CC0. [Interface Sounds](https://kenney.nl/assets/interface-sounds)
+e [RPG Audio](https://kenney.nl/assets/rpg-audio). Os arquivos de passos do
+pack ficam disponíveis para edição e estão fora do catálogo do jogo.
+
+Os cliques mais frequentes têm intervalos mínimos para evitar acúmulo quando
+uma tecla é mantida. Os efeitos passam por um filtro de subgraves em 65 Hz.
+O Master tem um limitador com teto em −1 dBFS. Durante a pausa, a música recua
+4 dB para dar espaço à interface e recupera o volume ao retomar. Cada
+controle de volume e mudo mantém a preferência do jogador.
+
+A gravação da saída Master no Godot, com porta, coleta, clique, confirmação e
+rangido sobrepostos, mediu picos de −8,0 dBTP na cidade e −7,4 dBTP na batalha
+com os volumes padrão. A revisão auditiva em caixas e fones segue como parte
+do acabamento da fase.
+
+## Gravações pendentes
+
+Ainda faltam músicas próprias de menu, livro, casa, conversa com o Saci,
+redemoinho, ladeira, amizade e momentos internos da investigação/recuperação.
+Os ambientes de vento e casa, e sons específicos de risada, chapéu e pétalas,
+também continuam pendentes. O fim de captura mantém o silêncio previsto.
+O estado completo de cada cue está no catálogo. Ver também
+[serviço de áudio e validação](../../core/audio/README.md).

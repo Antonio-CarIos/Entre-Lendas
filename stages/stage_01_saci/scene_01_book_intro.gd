@@ -137,6 +137,7 @@ func get_missing_art() -> PackedStringArray:
 
 
 func _start_reading() -> void:
+	AudioManager.play_sfx(&"book_open")
 	_set_step(Step.READING)
 	clique_atual = 1
 	if _art.has(1) and _material != null:
@@ -174,7 +175,8 @@ func _on_page_changed() -> void:
 
 
 func virar_pagina(proxima_imagem: Texture2D) -> void:
-	AudioManager.play_sfx(&"page_turn")
+	if not _opening_book and clique_atual > 1:
+		AudioManager.play_sfx(&"page_turn")
 	if proxima_imagem == null:
 		return
 	trocando_pagina = true

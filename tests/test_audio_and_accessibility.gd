@@ -378,6 +378,66 @@ func test_reduced_sequence_omits_flash_but_runs_logical_effect_and_restores_moda
 	assert_false(WorldState.scene_transition.has_presentation())
 
 
+func test_production_tracks_enter_on_the_right_scene_without_restarting_city_music() -> void:
+	var city: String = "res://stages/stage_01_saci/santa_teresa_map.tscn"
+	var battle: String = "res://stages/stage_01_saci/saci_turn_combat.tscn"
+	AudioManager.set_scene_context(city)
+	AudioManager.director.advance(1.0)
+	AudioManager.director.advance(0.5)
+	AudioManager.call("_sync_music")
+	var music: AudioStreamPlayer = AudioManager.get_node("Music") as AudioStreamPlayer
+	var exploration_stream: AudioStreamMP3 = music.stream as AudioStreamMP3
+	assert_not_null(exploration_stream)
+	assert_true(exploration_stream.loop)
+	assert_true(music.playing)
+	assert_almost_eq(music.volume_db, -8.0, 0.01)
+
+	WorldState.start_new_game()
+	for phase: StringName in [
+		&"scene_2_sunset", &"scene_3_house_clean", &"scene_4_dialogue", &"scene_5_whirlwind",
+		&"scene_6_house_chaos", &"scene_7_street_hub", &"scene_8_climax"
+	]:
+		WorldState.stage01.advance_to(phase)
+	AudioManager.call("_sync_music")
+	assert_eq(music.stream, exploration_stream)
+	AudioManager.set_scene_context(battle)
+	AudioManager.director.advance(1.2)
+	AudioManager.director.advance(0.5)
+	AudioManager.call("_sync_music")
+	assert_eq(AudioManager.director.current_music, &"saci_battle")
+	assert_ne(music.stream, exploration_stream)
+	assert_true((music.stream as AudioStreamMP3).loop)
+	assert_almost_eq(music.volume_db, -4.0, 0.01)
+	AudioManager.set_scene_context(city)
+	AudioManager.director.advance(1.2)
+	AudioManager.director.advance(0.5)
+	AudioManager.call("_sync_music")
+	assert_eq(AudioManager.director.current_music, &"city_sunset")
+
+
+func test_production_effects_use_calibrated_levels_and_respect_repeated_navigation() -> void:
+	var navigation: AudioStreamPlayer = AudioManager.play_sfx(&"ui_move")
+	assert_not_null(navigation)
+	assert_almost_eq(navigation.volume_db, -12.0, 0.01)
+	assert_false((navigation.stream as AudioStreamOggVorbis).loop)
+	assert_null(AudioManager.play_sfx(&"ui_move"))
+	var pickup: AudioStreamPlayer = AudioManager.play_sfx(&"item_pickup")
+	assert_not_null(pickup, "Outro efeito não deve esperar a navegação.")
+	assert_almost_eq(pickup.volume_db, -18.0, 0.01)
+	var world: Node2D = Node2D.new()
+	_track(world)
+	var door: AudioStreamPlayer2D = AudioManager.play_positional(&"door_open", world, Vector2.ZERO)
+	assert_not_null(door)
+	assert_almost_eq(door.volume_db, -18.0, 0.01)
+	var ceiling: AudioEffectHardLimiter = AudioServer.get_bus_effect(0, 0) as AudioEffectHardLimiter
+	assert_not_null(ceiling)
+	assert_almost_eq(ceiling.ceiling_db, -1.0, 0.01)
+	var sfx: int = AudioServer.get_bus_index(&"SFX")
+	var cutoff: AudioEffectHighPassFilter = AudioServer.get_bus_effect(sfx, 0) as AudioEffectHighPassFilter
+	assert_not_null(cutoff)
+	assert_almost_eq(cutoff.cutoff_hz, 65.0, 0.01)
+
+
 func _track(node: Node) -> void:
 	get_tree().root.add_child(node)
 	_nodes.append(node)

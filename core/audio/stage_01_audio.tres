@@ -2,6 +2,21 @@
 
 [ext_resource type="Script" uid="uid://d2aphdapnugis" path="res://core/audio/audio_catalog.gd" id="catalog"]
 [ext_resource type="Script" uid="uid://tkv5qokl5dve" path="res://core/audio/audio_cue.gd" id="cue"]
+[ext_resource type="AudioStream" uid="uid://bek1rxxxh3wys" path="res://assets/audio/sfx/rpg-audio/creak3.ogg" id="stream_bamboo_crack"]
+[ext_resource type="AudioStream" uid="uid://cbvhw1fl8wl4b" path="res://assets/audio/sfx/rpg-audio/bookOpen.ogg" id="stream_book_open"]
+[ext_resource type="AudioStream" uid="uid://calay5av8hxxl" path="res://assets/audio/bgm/bgm_stage_01_exploration.mp3" id="stream_city_sunset"]
+[ext_resource type="AudioStream" uid="uid://op0ikuoplbyu" path="res://assets/audio/sfx/interface-sounds/pluck_001.ogg" id="stream_cork_pop"]
+[ext_resource type="AudioStream" uid="uid://b2toq1qgkv3r3" path="res://assets/audio/sfx/rpg-audio/doorOpen_1.ogg" id="stream_door_open"]
+[ext_resource type="AudioStream" uid="uid://6kiw4vonlfby" path="res://assets/audio/sfx/rpg-audio/creak2.ogg" id="stream_furniture_move"]
+[ext_resource type="AudioStream" uid="uid://b6i6db4yomu3s" path="res://assets/audio/sfx/interface-sounds/tick_002.ogg" id="stream_interact"]
+[ext_resource type="AudioStream" uid="uid://b5g1hr85ubm4i" path="res://assets/audio/sfx/interface-sounds/confirmation_001.ogg" id="stream_item_pickup"]
+[ext_resource type="AudioStream" uid="uid://dpmmanq32ognx" path="res://assets/audio/sfx/rpg-audio/bookFlip3.ogg" id="stream_page_turn"]
+[ext_resource type="AudioStream" uid="uid://cxan31rvpi3vk" path="res://assets/audio/bgm/bgm_stage_01_saci_battle.mp3" id="stream_saci_battle"]
+[ext_resource type="AudioStream" uid="uid://2yabsy1ow0ts" path="res://assets/audio/sfx/interface-sounds/back_001.ogg" id="stream_ui_back"]
+[ext_resource type="AudioStream" uid="uid://bf43dd556iyhv" path="res://assets/audio/sfx/interface-sounds/close_001.ogg" id="stream_ui_close"]
+[ext_resource type="AudioStream" uid="uid://wh2axgjgbf2u" path="res://assets/audio/sfx/interface-sounds/select_008.ogg" id="stream_ui_confirm"]
+[ext_resource type="AudioStream" uid="uid://cxeco1yb85uox" path="res://assets/audio/sfx/interface-sounds/click_001.ogg" id="stream_ui_move"]
+[ext_resource type="AudioStream" uid="uid://c4p0w43xmid8b" path="res://assets/audio/sfx/interface-sounds/open_001.ogg" id="stream_ui_open"]
 
 [sub_resource type="Resource" id="menu"]
 script = ExtResource("cue")
@@ -17,6 +32,10 @@ kind = 0
 script = ExtResource("cue")
 id = &"city_sunset"
 kind = 0
+stream = ExtResource("stream_city_sunset")
+gain_db = -8.0
+source = "Curious Walk — Suno (metadados do arquivo fornecido)"
+license = "Permissão de distribuição a confirmar"
 
 [sub_resource type="Resource" id="house_clean"]
 script = ExtResource("cue")
@@ -76,18 +95,36 @@ kind = 1
 [sub_resource type="Resource" id="ui_move"]
 script = ExtResource("cue")
 id = &"ui_move"
+stream = ExtResource("stream_ui_move")
+gain_db = -12.0
+minimum_interval_ms = 90
+source = "Kenney — Interface Sounds"
+license = "CC0 1.0"
 
 [sub_resource type="Resource" id="ui_confirm"]
 script = ExtResource("cue")
 id = &"ui_confirm"
+stream = ExtResource("stream_ui_confirm")
+gain_db = -11.0
+minimum_interval_ms = 90
+source = "Kenney — Interface Sounds"
+license = "CC0 1.0"
 
 [sub_resource type="Resource" id="page_turn"]
 script = ExtResource("cue")
 id = &"page_turn"
+stream = ExtResource("stream_page_turn")
+gain_db = -7.0
+source = "Kenney — RPG Audio"
+license = "CC0 1.0"
 
 [sub_resource type="Resource" id="door_open"]
 script = ExtResource("cue")
 id = &"door_open"
+stream = ExtResource("stream_door_open")
+gain_db = -18.0
+source = "Kenney — RPG Audio"
+license = "CC0 1.0"
 
 [sub_resource type="Resource" id="saci_laugh"]
 script = ExtResource("cue")
@@ -96,10 +133,18 @@ id = &"saci_laugh"
 [sub_resource type="Resource" id="cork_pop"]
 script = ExtResource("cue")
 id = &"cork_pop"
+stream = ExtResource("stream_cork_pop")
+gain_db = -18.0
+source = "Kenney — Interface Sounds"
+license = "CC0 1.0"
 
 [sub_resource type="Resource" id="bamboo_crack"]
 script = ExtResource("cue")
 id = &"bamboo_crack"
+stream = ExtResource("stream_bamboo_crack")
+gain_db = -15.0
+source = "Kenney — RPG Audio"
+license = "CC0 1.0"
 
 [sub_resource type="Resource" id="hat_pulse"]
 script = ExtResource("cue")
@@ -108,11 +153,77 @@ id = &"hat_pulse"
 [sub_resource type="Resource" id="furniture_move"]
 script = ExtResource("cue")
 id = &"furniture_move"
+stream = ExtResource("stream_furniture_move")
+gain_db = -12.0
+source = "Kenney — RPG Audio"
+license = "CC0 1.0"
 
 [sub_resource type="Resource" id="petals"]
 script = ExtResource("cue")
 id = &"petals"
 
+[sub_resource type="Resource" id="saci_battle"]
+script = ExtResource("cue")
+id = &"saci_battle"
+kind = 0
+stream = ExtResource("stream_saci_battle")
+gain_db = -4.0
+source = "Berimbau Boss Battle — Suno (metadados do arquivo fornecido)"
+license = "Permissão de distribuição a confirmar"
+
+[sub_resource type="Resource" id="ui_back"]
+script = ExtResource("cue")
+id = &"ui_back"
+stream = ExtResource("stream_ui_back")
+gain_db = -12.0
+minimum_interval_ms = 90
+source = "Kenney — Interface Sounds"
+license = "CC0 1.0"
+
+[sub_resource type="Resource" id="ui_open"]
+script = ExtResource("cue")
+id = &"ui_open"
+stream = ExtResource("stream_ui_open")
+gain_db = -17.0
+minimum_interval_ms = 90
+source = "Kenney — Interface Sounds"
+license = "CC0 1.0"
+
+[sub_resource type="Resource" id="ui_close"]
+script = ExtResource("cue")
+id = &"ui_close"
+stream = ExtResource("stream_ui_close")
+gain_db = -18.0
+minimum_interval_ms = 90
+source = "Kenney — Interface Sounds"
+license = "CC0 1.0"
+
+[sub_resource type="Resource" id="interact"]
+script = ExtResource("cue")
+id = &"interact"
+stream = ExtResource("stream_interact")
+gain_db = -11.0
+minimum_interval_ms = 100
+source = "Kenney — Interface Sounds"
+license = "CC0 1.0"
+
+[sub_resource type="Resource" id="item_pickup"]
+script = ExtResource("cue")
+id = &"item_pickup"
+stream = ExtResource("stream_item_pickup")
+gain_db = -18.0
+minimum_interval_ms = 140
+source = "Kenney — Interface Sounds"
+license = "CC0 1.0"
+
+[sub_resource type="Resource" id="book_open"]
+script = ExtResource("cue")
+id = &"book_open"
+stream = ExtResource("stream_book_open")
+gain_db = -3.0
+source = "Kenney — RPG Audio"
+license = "CC0 1.0"
+
 [resource]
 script = ExtResource("catalog")
-cues = Array[ExtResource("cue")]([SubResource("menu"), SubResource("book"), SubResource("city_sunset"), SubResource("house_clean"), SubResource("saci_conversation"), SubResource("whirlwind"), SubResource("investigation"), SubResource("climax"), SubResource("epilogue_capture"), SubResource("epilogue_friendship"), SubResource("recovery"), SubResource("city_wind"), SubResource("house_ambience"), SubResource("bamboo_wind"), SubResource("ui_move"), SubResource("ui_confirm"), SubResource("page_turn"), SubResource("door_open"), SubResource("saci_laugh"), SubResource("cork_pop"), SubResource("bamboo_crack"), SubResource("hat_pulse"), SubResource("furniture_move"), SubResource("petals")])
+cues = Array[ExtResource("cue")]([SubResource("menu"), SubResource("book"), SubResource("city_sunset"), SubResource("house_clean"), SubResource("saci_conversation"), SubResource("whirlwind"), SubResource("investigation"), SubResource("climax"), SubResource("epilogue_capture"), SubResource("epilogue_friendship"), SubResource("recovery"), SubResource("city_wind"), SubResource("house_ambience"), SubResource("bamboo_wind"), SubResource("ui_move"), SubResource("ui_confirm"), SubResource("page_turn"), SubResource("door_open"), SubResource("saci_laugh"), SubResource("cork_pop"), SubResource("bamboo_crack"), SubResource("hat_pulse"), SubResource("furniture_move"), SubResource("petals"), SubResource("saci_battle"), SubResource("ui_back"), SubResource("ui_open"), SubResource("ui_close"), SubResource("interact"), SubResource("item_pickup"), SubResource("book_open")])

@@ -16,6 +16,9 @@ var ambience_gain: float = 1.0
 var _music: AudioStreamPlayer
 var _ambience: AudioStreamPlayer
 var _music_id: StringName = &""
+var _music_trim: float = 1.0
+var _music_pause_gain: float = 1.0
+var _last_sfx_ms: Dictionary[StringName, int] = {}
 var _voices: Array[WeakRef] = []
 var _last_tick: int = 0
 var _silence_applied: bool = false
@@ -35,16 +38,19 @@ func _ready() -> void:
 	add_child(_ambience)
 	refresh_preferences()
 	WorldState.stage01.changed.connect(_on_stage_changed)
+	WorldState.stage01.quest_item_granted.connect(_on_quest_item_granted)
 	WorldState.scene_transition.transition_finished.connect(_on_travel_finished)
 	_last_tick = Time.get_ticks_usec()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var now: int = Time.get_ticks_usec()
 	var seconds: float = float(now - _last_tick) / 1000000.0
 	_last_tick = now
 	var was_silenced: bool = director.silenced
 	director.advance(seconds)
+	var pause_gain: float = db_to_linear(-4.0) if get_tree().paused else 1.0
+	_music_pause_gain = move_toward(_music_pause_gain, pause_gain, delta * 3.0)
 	_sync_music()
 	_sync_gates()
 	if was_silenced and not director.silenced:
@@ -88,6 +94,11 @@ func _on_stage_changed() -> void:
 	_refresh_context()
 
 
+func _on_quest_item_granted(item_id: StringName) -> void:
+	if item_id != &"gorro_saci":
+		play_sfx(&"item_pickup")
+
+
 func _refresh_context() -> void:
 	var state: Stage01State = WorldState.stage01
 	var music: StringName = &""
@@ -113,7 +124,11 @@ func _refresh_context() -> void:
 				&"epilogue_friendship": music = &"epilogue_friendship"
 				&"completed":
 					music = &"epilogue_friendship" if state.final_outcome == WorldStateLogic.Outcome.FRIENDSHIP else &"epilogue_capture"
-		if state.final_outcome != WorldStateLogic.Outcome.UNDECIDED:
+		if state.final_outcome == WorldStateLogic.Outcome.UNDECIDED:
+			match map_name:
+				"santa_teresa_map": music = &"city_sunset"
+				"saci_turn_combat": music = &"saci_battle"
+		else:
 			ambience = &""
 			if state.final_outcome == WorldStateLogic.Outcome.CAPTURE:
 				music = &""
@@ -125,6 +140,7 @@ func set_ambience(cue_id: StringName) -> void:
 	if ambience_id == cue_id:
 		return
 	ambience_id = cue_id
+	_update_ambience_gain()
 	_ambience.stop()
 	_ambience.stream = _get_stream(cue_id, AudioCue.Kind.AMBIENCE)
 	if _ambience.stream != null:
@@ -136,7 +152,11 @@ func set_ambience_gain(value: float) -> void:
 	if not is_finite(value):
 		return
 	ambience_gain = clampf(value, 0.0, 1.0)
-	_ambience.volume_linear = ambience_gain
+	_update_ambience_gain()
+
+
+func _update_ambience_gain() -> void:
+	_ambience.volume_linear = ambience_gain * db_to_linear(_cue_gain_db(ambience_id))
 
 
 func begin_hat_silence() -> bool:
@@ -166,6 +186,9 @@ func stop_all() -> void:
 		if is_instance_valid(node):
 			node.queue_free()
 	_voices.clear()
+	_last_sfx_ms.clear()
+	_music_pause_gain = 1.0
+	_music_trim = 1.0
 	_sync_gates(true)
 
 
@@ -175,7 +198,14 @@ func play_sfx(cue_id: StringName) -> AudioStreamPlayer:
 	var stream: AudioStream = _get_stream(cue_id, AudioCue.Kind.SFX)
 	if stream == null or director.silenced:
 		return null
+	var cue: AudioCue = catalog.find_cue(cue_id)
+	var now_ms: int = Time.get_ticks_msec()
+	if cue.minimum_interval_ms > 0:
+		if now_ms - _last_sfx_ms.get(cue_id, -cue.minimum_interval_ms) < cue.minimum_interval_ms:
+			return null
+		_last_sfx_ms[cue_id] = now_ms
 	var voice: AudioStreamPlayer = AudioStreamPlayer.new()
+	voice.volume_db = cue.gain_db
 	voice.stream = stream
 	voice.bus = &"SFX"
 	add_child(voice)
@@ -192,6 +222,7 @@ func play_positional(cue_id: StringName, world: Node2D, position: Vector2) -> Au
 	if stream == null or director.silenced or not is_instance_valid(world) or not world.is_inside_tree():
 		return null
 	var voice: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+	voice.volume_db = _cue_gain_db(cue_id)
 	voice.stream = stream
 	voice.bus = &"SFX"
 	voice.max_distance = 480.0
@@ -231,14 +262,22 @@ func _get_stream(cue_id: StringName, kind: AudioCue.Kind) -> AudioStream:
 	return stream
 
 
+func _cue_gain_db(cue_id: StringName) -> float:
+	var cue: AudioCue = catalog.find_cue(cue_id) if catalog != null else null
+	return cue.gain_db if cue != null else 0.0
+
+
 func _sync_music() -> void:
 	if _music_id != director.current_music:
 		_music_id = director.current_music
+		_music_trim = db_to_linear(_cue_gain_db(_music_id))
 		_music.stop()
 		_music.stream = _get_stream(_music_id, AudioCue.Kind.MUSIC)
+		_music.volume_linear = director.music_gain * _music_trim * _music_pause_gain
 		if _music.stream != null:
 			_music.play()
-	_music.volume_linear = director.music_gain
+	else:
+		_music.volume_linear = director.music_gain * _music_trim * _music_pause_gain
 	_music.pitch_scale = director.return_pitch
 
 

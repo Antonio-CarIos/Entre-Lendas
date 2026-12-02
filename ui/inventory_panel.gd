@@ -91,6 +91,7 @@ func handle_input(event: InputEvent) -> bool:
 		return true
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_J or event.physical_keycode == KEY_J:
+			AudioManager.play_sfx(&"ui_confirm")
 			_set_journal(not journal_open)
 			return true
 	if _section_focus:
@@ -118,6 +119,7 @@ func handle_input(event: InputEvent) -> bool:
 			_:
 				focus_zone = FocusZone.ITEMS
 		_update_highlights()
+		AudioManager.play_sfx(&"ui_back")
 		return true
 	var direction: Vector2i = Vector2i.ZERO
 	if event.is_action_pressed(&"ui_left", true):
@@ -129,10 +131,17 @@ func handle_input(event: InputEvent) -> bool:
 	elif event.is_action_pressed(&"ui_down", true):
 		direction = Vector2i.DOWN
 	if direction != Vector2i.ZERO:
+		var previous: Vector4i = Vector4i(selected_index, _action_index, int(_confirm_yes), int(_section_focus))
 		_navigate(direction)
+		if previous != Vector4i(selected_index, _action_index, int(_confirm_yes), int(_section_focus)):
+			AudioManager.play_sfx(&"ui_move")
 		return true
 	if event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_accept"):
+		var previous: FocusZone = focus_zone
 		_activate()
+		if previous != focus_zone:
+			var cue: StringName = &"item_pickup" if focus_zone == FocusZone.RESULT else &"ui_confirm"
+			AudioManager.play_sfx(cue)
 		return true
 	return false
 
@@ -179,12 +188,14 @@ func _handle_section_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed(&"ui_left") or event.is_action_pressed(&"ui_right"):
 		_section_index = 1 - _section_index
+		AudioManager.play_sfx(&"ui_move")
 	elif event.is_action_pressed(&"ui_cancel"):
 		_section_focus = false
 	elif event.is_action_pressed(&"ui_down"):
 		_section_focus = false
 	elif event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_accept"):
 		_set_journal(_section_index == 1)
+		AudioManager.play_sfx(&"ui_confirm")
 	_update_journal_hint()
 
 
