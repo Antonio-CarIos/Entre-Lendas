@@ -143,7 +143,7 @@ theme_override_font_sizes/font_size = 24
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
-text = "Criação e desenvolvimento\nEquipe Entre Lendas\n\nIntrodução do livro e cutscene de abertura\nArte, composição e shaders: colaboração da equipe\n\nCenários\nAnokolisa — World Build: Environment Pack\n\nFonte e interface\nProjeto Entre Lendas\n\nSprites e ilustrações\nAssets fornecidos pela equipe Entre Lendas"
+text = "Criação e desenvolvimento\nEquipe Entre Lendas\n\nAntonio Carlos Monteiro\nGabryelle Ingride França\nMaria Luiza Freitas\n\nIntrodução do livro e cutscene de abertura\nArte, composição e shaders: colaboração da equipe\n\nCenários\nAnokolisa — World Build: Environment Pack\n\nFonte e interface\nProjeto Entre Lendas\n\nSprites e ilustrações\nAssets fornecidos pela equipe Entre Lendas"
 
 [node name="Hint" type="Label" parent="Completion/Screen/Panel/Content"]
 layout_mode = 2

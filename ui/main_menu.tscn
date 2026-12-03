@@ -242,7 +242,7 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/normal = SubResource("CreditsText")
-text = "Criação e desenvolvimento\nEquipe Entre Lendas\n\nIntrodução do livro\nArte, composição e shaders: colaboração da equipe\n\nCenários\nAnokolisa — World Build: Environment Pack\n\nFonte e interface\nProjeto Entre Lendas"
+text = "Criação e desenvolvimento\nEquipe Entre Lendas\n\nAntonio Carlos Monteiro\nGabryelle Ingride França\nMaria Luiza Freitas\n\nIntrodução do livro\nArte, composição e shaders: colaboração da equipe\n\nCenários\nAnokolisa — World Build: Environment Pack\n\nFonte e interface\nProjeto Entre Lendas"
 scroll_active = true
 
 [node name="Back" type="Button" parent="Credits/Margin/Content"]
