@@ -22,8 +22,12 @@ static func is_clean_phase(state: Stage01State) -> bool:
 	return state.active and state.phase in [&"scene_2_sunset", &"scene_3_house_clean", &"scene_4_dialogue", &"scene_5_whirlwind"]
 
 
+static func can_visit_freely(state: Stage01State) -> bool:
+	return is_clean_phase(state) or (state.active and state.final_outcome != WorldStateLogic.Outcome.UNDECIDED)
+
+
 static func can_visit(state: Stage01State) -> bool:
-	return is_clean_phase(state) or (state.active and state.phase in [&"scene_7_street_hub", &"incomplete_recovery", &"scene_8_climax"])
+	return can_visit_freely(state) or (state.active and state.phase in [&"scene_7_street_hub", &"incomplete_recovery", &"scene_8_climax"])
 
 
 static func is_prepared(state: Stage01State, inventory: InventorySystem) -> bool:

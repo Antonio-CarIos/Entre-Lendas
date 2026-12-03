@@ -20,7 +20,7 @@ A câmera do Player usa `RoomCamera`, zoom inteiro e limites derivados do piso. 
 
 Na cidade, caminhar para cima em **(512,56)** aciona `Transitions/ClimbGate`. O caminho de observação por E na saída norte também chega ao mesmo controle. `SpawnPoints/FromClimax`, em **(512,144)**, fica fora do gatilho.
 
-Antes do caos, a visita é limpa, sem Saci, pegadas ou avanço da fase. Durante a investigação/recuperação, aparecem rastros de um único pé, rajadas e o furacão no terraço. Preparação aceita **peneira com cruz + garrafa vazia OU cachimbo + três pistas-base lidas**. Sem preparação, a advertência oferece Subir/Voltar. Recusar/Esc devolve o movimento e não repete a pergunta enquanto o Player permanecer na área; sair e se aproximar permite tentar novamente.
+Antes do caos, a visita é limpa e preserva a fase atual. Na subida para o clímax, aparecem rastros de um único pé e rajadas. O Saci e o furacão no terraço ficam ativos durante o encontro. Preparação aceita **peneira com cruz + garrafa vazia OU cachimbo + três pistas-base lidas**. Sem preparação, a advertência na cidade oferece Subir/Voltar. Recusar ou apertar Esc devolve o movimento. Sair do gatilho e voltar permite tentar novamente.
 
 A narrativa da subida usa cópia local do roteiro completo, adaptando a forma oficial do Saci com redemoinho. `intro_climb` e `intro_climax` só são registrados ao confirmar seus textos. A narração do topo começa ao chegar a **y ≤ 480**, não na base da escadaria.
 
@@ -30,16 +30,17 @@ O avanço para `scene_8_climax` pertence à viagem válida, nunca à simples car
 | --- | --- |
 | `SpawnPoints/FromCity` | (512,1200), olhando para cima; fora da saída manual. |
 | `Interactions/ReturnCity` | Centro (512,1248); E a partir de (512,1208), olhando para baixo. Pergunta antes de descer. |
-| `YSortRoot/State_Chaotic/Furacao` | (512,352); E ao se aproximar pelo sul abre Aproximar/Voltar. |
+| `YSortRoot/State_Chaotic/Furacao` | (512,352). A decisão aparece ao chegar a y ≤ 432. |
+| `SummitBarrier` | Faixa de colisão na largura do mapa em y = 400, ativa enquanto o Saci está presente. |
 | `SpawnPoints/FromBattle` | (512,464), olhando para baixo; livre de colisão e da área do encontro. |
 
-Descer durante o clímax leva à recuperação investigativa, sem resultado moral ou perda de recursos. Descer na visita limpa conserva a fase atual.
+Descer durante o clímax leva à recuperação investigativa, sem resultado moral ou perda de recursos. Antes do encontro e após captura ou amizade, o topo fica livre e a viagem entre cidade e ladeira conserva a fase atual.
 
 ## Furacão e abertura da batalha
 
 `ClimaxWhirlwind` combina o **Saci original em escala nativa** com cone, anéis de vento e quatro objetos orbitando (banco, página, gorro, sapato). As poses variam a 8 FPS; efeitos reduzidos deixam a composição estática e removem as rajadas da subida. O efeito não tem corpo ofensivo, dano, sobrevivência ou minigame de reflexo. A intensidade de ambiência cresce conforme a subida e é restaurada ao sair; gravações continuam pendentes no catálogo de áudio da Task 2.6.
 
-E no furacão oferece aproximação e transfere com fade para **`saci_turn_combat.tscn`**, uma cena `Control` real com o quadrado vermelho autorizado. A Task 2.20 integrou os turnos, calma, captura, amizade e recuperação C, com confirmação do consumo e retorno seguro. Recuar volta à praça; C volta à cidade. A Task 2.21 integrou epílogos completos, créditos e conclusão; detalhes em [SACI_ENDINGS.md](SACI_ENDINGS.md). Controles e regras em [SACI_TURN_COMBAT.md](SACI_TURN_COMBAT.md).
+Caminhar além do ponto de narração abre a pergunta **Deseja enfrentar o Saci?**. A resposta **Sim, enfrentar** segue a fala de abertura e o fade para **`saci_turn_combat.tscn`**. A resposta **Não, voltar** ou Esc faz o jogador caminhar 36 pixels para o sul. Manter o comando de subida pressionado durante o recuo não reabre a pergunta. Recuar na batalha volta à praça, e a recuperação C leva à cidade. Consulte [SACI_ENDINGS.md](SACI_ENDINGS.md) para os epílogos e [SACI_TURN_COMBAT.md](SACI_TURN_COMBAT.md) para as regras do combate.
 
 Os assets atuais foram suficientes para esta montagem. Um sheet exclusivo para o furacão grande pode substituir a composição nativa no acabamento, mas não é dependência funcional para continuar. Nenhum PNG original foi modificado ou gerado.
 

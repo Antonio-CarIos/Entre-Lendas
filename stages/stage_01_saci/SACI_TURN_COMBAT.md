@@ -1,6 +1,6 @@
 # Batalha narrativa do Saci — Task 2.20
 
-Entre pelo fluxo normal: rua norte → ladeira → E junto ao furacão → Aproximar. O encontro usa `saci_turn_combat.tscn`, com os sprites frontais fornecidos e o fundo animado. F6 isolado não inventa progresso nem itens; oferece retorno à praça quando a história ainda não chegou ao clímax.
+Pela rua norte, suba a ladeira até a narração do furacão. Avance mais um pouco e escolha **Sim, enfrentar**. O encontro usa `saci_turn_combat.tscn`, com os sprites frontais fornecidos e o fundo animado. Ao abrir a cena isolada com F6, é possível voltar à praça se a história ainda não chegou ao clímax.
 
 ## Teclado
 

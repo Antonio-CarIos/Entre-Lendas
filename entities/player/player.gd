@@ -11,6 +11,7 @@ const INTERACTION_ORIGIN: Vector2 = Vector2(0.0, -8.0)
 
 var facing_direction: Vector2 = Vector2.DOWN
 var movement_enabled: bool = true
+var _scripted_motion: Vector2 = Vector2.ZERO
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var interaction_area: Area2D = $InteractionArea
@@ -22,9 +23,18 @@ func _ready() -> void:
 	camera.make_current()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not movement_enabled:
 		velocity = Vector2.ZERO
+		return
+	if not _scripted_motion.is_zero_approx():
+		velocity = Vector2.ZERO
+		var step: Vector2 = _scripted_motion.limit_length(move_speed * delta)
+		_update_presentation(step.normalized())
+		if move_and_collide(step) != null:
+			_scripted_motion = Vector2.ZERO
+		else:
+			_scripted_motion -= step
 		return
 	var direction: Vector2 = Input.get_vector(
 		&"move_left", &"move_right", &"move_up", &"move_down"
@@ -35,12 +45,20 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not movement_enabled or not event.is_action_pressed(&"interact"):
+	if not movement_enabled or is_walking_scripted() or not event.is_action_pressed(&"interact"):
 		return
 	var target: Area2D = _nearest_interactable()
 	if target != null:
 		interaction_requested.emit(target)
 		get_viewport().set_input_as_handled()
+
+
+func walk_scripted(motion: Vector2) -> void:
+	_scripted_motion = motion
+
+
+func is_walking_scripted() -> bool:
+	return not _scripted_motion.is_zero_approx()
 
 
 func set_movement_enabled(enabled: bool) -> void:

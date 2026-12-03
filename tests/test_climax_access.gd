@@ -123,7 +123,7 @@ func test_clean_and_chaotic_states_follow_story_without_loading_advancing_it() -
 	assert_false((_level.get_node("YSortRoot/State_Organized") as Node2D).visible)
 	assert_true((_level.get_node("YSortRoot/State_Chaotic") as Node2D).visible)
 	assert_true((_level.get_node("Footprints") as FootprintTrail2D).get_stamps().size()>10)
-	assert_true((_level.get_node("YSortRoot/State_Chaotic/Furacao/InteractionArea") as Area2D).monitorable)
+	assert_false((_level.get_node("SummitBarrier/CollisionShape2D") as CollisionShape2D).disabled)
 	assert_eq(WorldState.stage01.climax_attempts,1)
 
 
@@ -134,7 +134,7 @@ func test_f6_inactive_keeps_clean_preview_without_reward_or_narration() -> void:
 	assert_false(WorldState.stage01.active)
 	assert_eq(WorldState.stage01.climax_attempts,0)
 	assert_false((_level.get_node("Footprints") as Node2D).visible)
-	assert_false((_level.get_node("YSortRoot/State_Chaotic/Furacao/InteractionArea") as Area2D).monitorable)
+	assert_true((_level.get_node("SummitBarrier/CollisionShape2D") as CollisionShape2D).disabled)
 	assert_true(WorldState.inventory.get_items().is_empty())
 
 
@@ -251,29 +251,37 @@ func test_return_to_investigate_and_reentry_follow_legal_recovery_edges_once() -
 	assert_eq(WorldState.inventory.get_quantity(&"garrafa_vazia"),1)
 
 
-func test_arrival_narration_waits_for_top_and_last_ack_then_does_not_repeat() -> void:
+func test_walking_triggers_narration_then_encounter_at_a_second_point() -> void:
 	WorldState.stage01.advance_to(&"scene_8_climax")
 	await _load(PLAZA)
+	_level.player.position = Vector2(512, 504)
 	assert_eq(_hud.mode,GameplayHUD.ModalMode.NONE)
-	_level.player.position = Vector2(512,480)
-	await wait_process_frames(3)
+	await _walk_until_dialogue()
 	assert_eq(_hud.dialogue_session.entry.id,&"climax.arrival")
 	assert_false(WorldState.stage01.has_event(&"intro_climax"))
 	assert_true(_hud.dialogue_session.entry.text.contains("furacão"))
 	await _finish()
 	assert_true(WorldState.stage01.has_event(&"intro_climax"))
+	await wait_physics_frames(8)
+	assert_eq(_hud.mode, GameplayHUD.ModalMode.NONE)
+	await _tap(KEY_E)
+	assert_eq(_hud.mode, GameplayHUD.ModalMode.NONE)
+	await _walk_until_dialogue()
+	assert_eq(_hud.dialogue_session.entry.id, &"climax.encounter")
+	assert_true(_level.player.position.y <= SaciClimax.ENCOUNTER_Y)
 	await _load(PLAZA)
 	_level.player.position = Vector2(512,480)
 	await wait_process_frames(3)
 	assert_eq(_hud.mode,GameplayHUD.ModalMode.NONE)
 
 
-func test_whirlwind_e_enters_control_opening_then_returns_to_free_spawn_without_consumption() -> void:
+func test_walking_to_saci_enters_control_opening_then_returns_to_free_spawn_without_consumption() -> void:
 	WorldState.stage01.advance_to(&"scene_8_climax")
 	WorldState.stage01.record_event(&"intro_climax")
 	_add("cachimbo_fumo")
 	await _load(PLAZA)
-	await _interact(Vector2(512,464),Vector2.UP)
+	_level.player.position = Vector2(512, 464)
+	await _walk_until_dialogue()
 	assert_eq(_hud.dialogue_session.entry.id,&"climax.encounter")
 	await _until(&"climax.encounter",true)
 	await _tap(KEY_E)
@@ -300,30 +308,93 @@ func test_whirlwind_e_enters_control_opening_then_returns_to_free_spawn_without_
 	assert_eq(_level.scene_file_path,PLAZA.resource_path)
 	assert_eq(_level.player.position,Vector2(512,464))
 	assert_true(_clear(_level.player.position))
+	assert_eq(_hud.mode, GameplayHUD.ModalMode.NONE)
 	assert_eq(WorldState.stage01.phase,&"scene_8_climax")
 	assert_eq(WorldState.inventory.get_quantity(&"cachimbo_fumo"),1)
 
 
-func test_encounter_back_and_missing_battle_destination_never_lock_or_spend() -> void:
+func test_refusal_walks_back_and_held_up_does_not_loop() -> void:
 	WorldState.stage01.advance_to(&"scene_8_climax")
 	WorldState.stage01.record_event(&"intro_climax")
 	await _load(PLAZA)
-	await _interact(Vector2(512,464),Vector2.UP)
+	_level.player.position = Vector2(512, 464)
+	await _walk_until_dialogue()
 	await _until(&"climax.encounter",true)
+	var encounter: DialogueSession = _hud.dialogue_session
+	var approach_y: float = _level.player.position.y
+	Input.action_press(&"move_up")
 	await _tap(KEY_DOWN)
 	await _tap(KEY_E)
 	assert_eq(_hud.mode,GameplayHUD.ModalMode.NONE)
-	assert_true(_level.player.movement_enabled)
+	await wait_until(func() -> bool: return not _level.player.is_walking_scripted(), 1.0)
+	assert_gt(_level.player.position.y, approach_y + 28.0)
+	await wait_physics_frames(42)
+	assert_eq(_hud.dialogue_session, encounter)
+	assert_eq(_hud.mode, GameplayHUD.ModalMode.NONE)
+	Input.action_release(&"move_up")
+	await wait_process_frames(3)
+	assert_eq(_hud.mode, GameplayHUD.ModalMode.NONE)
+	await _walk_until_dialogue()
+	assert_ne(_hud.dialogue_session, encounter)
+	assert_eq(_hud.dialogue_session.entry.id, &"climax.encounter")
+
+
+func test_missing_battle_destination_can_cancel_and_retreat_without_lock_or_spend() -> void:
+	WorldState.stage01.advance_to(&"scene_8_climax")
+	WorldState.stage01.record_event(&"intro_climax")
+	await _load(PLAZA)
 	(_level as SaciClimax).battle_scene = "res://missing_battle.tscn"
-	await _interact(Vector2(512,464),Vector2.UP)
+	_level.player.position = Vector2(512, 464)
+	await _walk_until_dialogue()
 	await _until(&"climax.encounter",true)
 	var choices: Array[DialogueChoiceData] = _hud.dialogue_session.get_choices()
 	assert_eq(choices.size(),1)
 	assert_eq(choices[0].id,&"back")
 	assert_false(_hud.dialogue_session.choose(&"battle"))
+	var approach_y: float = _level.player.position.y
 	await _tap(KEY_ESCAPE)
+	await wait_until(func() -> bool: return not _level.player.is_walking_scripted(), 1.0)
+	assert_gt(_level.player.position.y, approach_y + 28.0)
 	assert_true(_level.player.movement_enabled)
 	assert_eq(WorldState.stage01.climax_attempts,1)
+
+
+func test_summit_is_blocked_on_both_sides_and_in_the_center_only_with_saci() -> void:
+	WorldState.start_new_game()
+	WorldState.stage01.advance_to(&"scene_2_sunset")
+	await _load(PLAZA)
+	_assert_summit_routes(false)
+	_quest()
+	WorldState.stage01.advance_to(&"scene_8_climax")
+	WorldState.stage01.record_event(&"intro_climax")
+	await wait_physics_frames(3)
+	_assert_summit_routes(true)
+	for x: float in [208.0, 816.0]:
+		await _load(PLAZA)
+		_level.player.position = Vector2(x, 452)
+		await _walk_until_dialogue()
+		assert_eq(_hud.dialogue_session.entry.id, &"climax.encounter")
+
+
+func test_capture_and_friendship_reopen_summit_and_allow_return_from_city() -> void:
+	for outcome: WorldStateLogic.Outcome in [WorldStateLogic.Outcome.CAPTURE, WorldStateLogic.Outcome.FRIENDSHIP]:
+		_quest()
+		WorldState.stage01.advance_to(&"scene_8_climax")
+		_add("cachimbo_fumo")
+		_add("peneira_cruz")
+		_add("garrafa_vazia")
+		_read_three()
+		await _load(PLAZA)
+		assert_true(WorldState.stage01.resolve_ending(outcome, WorldState.inventory, 100))
+		await wait_physics_frames(3)
+		assert_false((_level.get_node("YSortRoot/State_Chaotic/Furacao") as Node2D).is_visible_in_tree())
+		_assert_summit_routes(false)
+		await _load(CITY)
+		await _approach_gate()
+		await _travel()
+		assert_eq(_level.scene_file_path, PLAZA.resource_path)
+		assert_eq(WorldState.stage01.final_outcome, outcome)
+		_assert_summit_routes(false)
 
 
 func test_bad_slope_destination_fails_before_story_or_phase_and_can_retry_after_repair() -> void:
@@ -369,7 +440,7 @@ func test_native_wind_has_no_damage_body_and_reduced_effects_keep_static_art() -
 	assert_eq(first.position,initial)
 	assert_eq(first.rotation,0.0)
 	assert_true((storm.get_node("Saci") as Sprite2D).texture.resource_path.ends_with("saci/idle/down.png"))
-	assert_eq((storm.get_node("InteractionArea") as Area2D).collision_layer,4)
+	assert_false(storm.has_node("InteractionArea"))
 	_level.player.position = Vector2(512,1200)
 	(_level as SaciClimax)._process(0)
 	var low: float = AudioManager.ambience_gain
@@ -431,6 +502,19 @@ func _approach_gate() -> void:
 	await wait_until(func() -> bool: return _hud.mode != GameplayHUD.ModalMode.NONE or WorldState.scene_transition.is_transitioning,1.5)
 	Input.action_release(&"move_up")
 	await wait_process_frames(2)
+
+
+func _walk_until_dialogue() -> void:
+	Input.action_press(&"move_up")
+	await wait_until(func() -> bool: return _hud.mode == GameplayHUD.ModalMode.STORY, 1.5)
+	Input.action_release(&"move_up")
+	assert_eq(_hud.mode, GameplayHUD.ModalMode.STORY)
+
+
+func _assert_summit_routes(blocked: bool) -> void:
+	for x: float in [208.0, 512.0, 816.0]:
+		var start: Transform2D = Transform2D(0, Vector2(x, 432))
+		assert_eq(_level.player.test_move(start, Vector2.UP * 48.0), blocked, "Faixa em x=%s" % x)
 
 
 func _leave_gate() -> void:

@@ -21,7 +21,6 @@ var _catalog: Stage01Narrative
 
 func _ready() -> void:
 	super._ready()
-	_hud.set_exploration_hint("")
 	_completion.hide()
 	_hud.dialogue_context.conditions[&"ending.active"] = func() -> bool: return Stage01EndingScript.is_epilogue(WorldState.stage01)
 	_hud.dialogue_finished.connect(_on_ending_finished)
@@ -39,6 +38,7 @@ func _process(_delta: float) -> void:
 
 func _apply_map_visual_state(_visual_state: StringName) -> void:
 	super._apply_map_visual_state(WorldState.stage01.get_map_visual_state(&"saci_climax"))
+	_hud.set_exploration_hint("")
 
 
 func _on_transition_finished(_path: String) -> void:

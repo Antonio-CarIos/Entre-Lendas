@@ -37,20 +37,20 @@ text = "Você deixa a praça para continuar sua investigação."
 [sub_resource type="Resource" id="encounter_battle"]
 script = ExtResource("choice")
 id = &"battle"
-label = "Encarar o Saci"
+label = "Sim, enfrentar"
 next_id = &"climax.begin_battle"
 condition_id = &"climax.can_battle"
 
 [sub_resource type="Resource" id="encounter_back"]
 script = ExtResource("choice")
 id = &"back"
-label = "Voltar"
+label = "Não, voltar"
 
 [sub_resource type="Resource" id="encounter"]
 script = ExtResource("entry")
 id = &"climax.encounter"
 scene_id = &"scene_08"
-text = "O vento abre uma passagem até o Saci. Você pode se aproximar ou voltar a investigar antes de encará-lo."
+text = "Deseja enfrentar o Saci?"
 choices = Array[ExtResource("choice")]([SubResource("encounter_battle"), SubResource("encounter_back")])
 
 [sub_resource type="Resource" id="begin_battle"]

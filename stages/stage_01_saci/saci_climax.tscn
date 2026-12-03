@@ -3153,8 +3153,8 @@ size = Vector2(32, 1280)
 atlas = ExtResource("6_re5tk")
 region = Rect2(0, 12, 64, 44)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_o5g2k"]
-radius = 72.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_summit"]
+size = Vector2(1056, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bar5n"]
 size = Vector2(128, 40)
@@ -4478,17 +4478,6 @@ points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 width = 1.0
 default_color = Color(0.8980392, 0.83137256, 0.68235296, 1)
 
-[node name="InteractionArea" type="Area2D" parent="YSortRoot/State_Chaotic/Furacao" unique_id=706858849]
-position = Vector2(0, 28)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-monitorable = false
-script = ExtResource("16_etlf1")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortRoot/State_Chaotic/Furacao/InteractionArea" unique_id=959930250]
-shape = SubResource("CircleShape2D_o5g2k")
-
 [node name="SlopeWind" type="Node2D" parent="YSortRoot/State_Chaotic" unique_id=1615441999]
 z_index = -1
 
@@ -4524,6 +4513,14 @@ metadata/facing_direction = Vector2(0, -1)
 [node name="FromBattle" type="Marker2D" parent="SpawnPoints" unique_id=882173667]
 position = Vector2(512, 464)
 metadata/facing_direction = Vector2(0, 1)
+
+[node name="SummitBarrier" type="StaticBody2D" parent="."]
+position = Vector2(512, 400)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SummitBarrier"]
+shape = SubResource("RectangleShape2D_summit")
+disabled = true
 
 [node name="TrailMarkers" type="Node2D" parent="." unique_id=1923212154]
 

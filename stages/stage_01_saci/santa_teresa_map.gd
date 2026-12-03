@@ -194,7 +194,7 @@ func _on_climb_requested(traveler: Player) -> void:
 	if not WorldState.scene_transition.can_open_map(self, climax_scene, &"FromCity", ClimaxInvestigationScript.entry_phase(state)):
 		_hud.show_notice("Não foi possível subir agora. Você pode tentar novamente.")
 		return
-	if ClimaxInvestigationScript.is_clean_phase(state) or state.phase == &"scene_8_climax" \
+	if ClimaxInvestigationScript.can_visit_freely(state) or state.phase == &"scene_8_climax" \
 		or (ClimaxInvestigationScript.is_prepared(state, WorldState.inventory) and state.has_event(&"intro_climb")):
 		_travel_to_climax()
 		return
