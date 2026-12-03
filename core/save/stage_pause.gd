@@ -142,6 +142,7 @@ func _resume(restore_focus: bool = true) -> void:
 
 
 func _leave() -> void:
+	WorldState.flush_play_time()
 	if WorldState.scene_transition.open_scene(get_tree().current_scene, MENU):
 		_resume(false)
 	else:

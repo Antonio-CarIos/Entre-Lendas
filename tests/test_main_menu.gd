@@ -9,6 +9,8 @@ var _previous_volume: float
 var _previous_mute: bool
 var _previous_fade: float
 var _previous_size: Vector2i
+var _previous_save_path: String
+var _previous_slot: int
 
 
 func before_each() -> void:
@@ -19,6 +21,12 @@ func before_each() -> void:
 	_previous_size = get_tree().root.size
 	WorldState.scene_transition.fade_duration = 0.12
 	WorldState.reset()
+	_previous_save_path = WorldState.stage_save.file_path
+	_previous_slot = WorldState.stage_save.active_slot
+	WorldState.stage_save.file_path = "user://test_main_menu_slots.json"
+	WorldState.stage_save.active_slot = 1
+	for slot: int in range(1, 4):
+		WorldState.stage_save.clear(slot)
 	if FileAccess.file_exists(PREFS_FILE):
 		DirAccess.remove_absolute(PREFS_FILE)
 	get_tree().root.size = Vector2i(640, 360)
@@ -37,21 +45,23 @@ func after_each() -> void:
 	AudioServer.set_bus_mute(0, _previous_mute)
 	WorldState.scene_transition.fade_duration = _previous_fade
 	WorldState.reset()
+	for slot: int in range(1, 4):
+		WorldState.stage_save.clear(slot)
+	WorldState.stage_save.file_path = _previous_save_path
+	WorldState.stage_save.active_slot = _previous_slot
 	get_tree().root.size = _previous_size
 	if FileAccess.file_exists(PREFS_FILE):
 		DirAccess.remove_absolute(PREFS_FILE)
 
 
-func test_project_starts_at_menu_with_all_actions_and_original_cover() -> void:
+func test_project_starts_at_animated_desk_menu() -> void:
 	var menu: MainMenu = _live_menu()
 	await wait_process_frames(2)
 	assert_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/main_menu.tscn")
-	var cover: TextureRect = menu.get_node("Cover") as TextureRect
-	assert_eq(cover.texture.resource_path, "res://assets/art/menu/menu_cover.jpeg")
-	assert_eq(cover.stretch_mode, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
-	assert_eq(cover.size.x, menu.size.x)
-	assert_lte(cover.get_global_rect().end.y, (menu.get_node("Main") as Control).get_global_rect().position.y)
-	assert_eq((menu.get_node("Backdrop") as Control).get_global_rect(), menu.get_global_rect())
+	var art: Control = menu.get_node("JourneyArt") as Control
+	assert_true(art.visible)
+	assert_false(art.book_open)
+	assert_eq(art.get_global_rect(), menu.get_global_rect())
 	assert_true((menu.get_node("Main/Margin/Buttons/NewGame") as Button).has_focus())
 	var buttons: GridContainer = menu.get_node("Main/Margin/Buttons") as GridContainer
 	assert_eq(buttons.get_child_count(), 4)
@@ -115,6 +125,9 @@ func test_new_game_enters_original_intro_once_clears_session_and_blocks_input_du
 	WorldState.register_entity_outcome(&"saci", WorldStateLogic.Outcome.CAPTURE)
 	watch_signals(menu)
 	watch_signals(WorldState.scene_transition)
+	await _tap_key(KEY_E)
+	await wait_until(func() -> bool: return not menu._book_busy, 1.0)
+	assert_eq(menu.page, MainMenu.Page.SLOTS)
 	await _tap_key(KEY_E)
 	assert_true(WorldState.scene_transition.is_transitioning)
 	assert_false(menu.request_new_game())

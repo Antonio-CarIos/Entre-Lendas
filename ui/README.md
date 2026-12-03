@@ -54,3 +54,16 @@ Tab abre o inventário; J alterna Mochila/Diário. As seções também são aces
 
 
 **Revisão da batalha (24/11/2026):** sprites frontais idle/attack/hurt/laugh e GIF animado integrados, com PNGs originais intactos. A risada usa os nove frames recebidos em battle/laughing, sem loop e com retorno a idle. Agir reúne ações de amizade, ofertas e Propor amizade; sem Poupar separado ou contadores visíveis. O progresso é comunicado pelos diálogos, mantendo requisitos narrativos e consumo único. Detalhes: [SACI_TURN_COMBAT.md](../stages/stage_01_saci/SACI_TURN_COMBAT.md). Tasks 2.22/2.23 continuam pendentes.
+
+## Escrivaninha e livro de jornadas
+
+O menu usa a arte da escrivaninha com os 24 quadros do abajur e a interface de
+640 × 360. Em **Novo Jogo** e **Continuar**, o fade revela o livro com três
+marcadores. Setas escolhem o slot, E ou Enter confirma e Esc volta. O mouse
+também permite escolher. Um slot ocupado pede confirmação antes de iniciar
+outra jornada. Em Continuar, slots vazios ou inválidos ficam indisponíveis.
+Opções, Créditos e Sair continuam disponíveis na escrivaninha.
+
+O atlas `abajur_atlas.png` reúne os 24 PNGs em quatro colunas, na ordem
+original. Cada quadro tem 640 × 360. Os arquivos de conceito e as prévias
+em vídeo servem como referência visual.

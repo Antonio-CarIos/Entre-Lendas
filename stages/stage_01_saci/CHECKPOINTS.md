@@ -4,9 +4,13 @@ Esc fecha primeiro a interface que está em uso. Na exploração ou no turno liv
 da batalha, Esc abre a pausa. Use as setas e E/Enter para retomar, abrir as
 mesmas opções do menu principal ou confirmar o retorno ao menu.
 
-A sessão iniciada por Novo Jogo ou Continuar grava automaticamente em
-`user://stage_01_checkpoint.json`. O primeiro checkpoint fica disponível após
-a chegada narrada à cidade. O jogo grava novamente em pontos estáveis, como
+O livro de jornadas oferece três slots. O slot 1 usa
+`user://stage_01_checkpoint.json` e reconhece o save anterior à atualização.
+Os slots 2 e 3 usam `stage_01_checkpoint_slot_2.json` e
+`stage_01_checkpoint_slot_3.json` no mesmo diretório. Novo Jogo grava um
+ponto de retorno no início da introdução. Continuar abre o último checkpoint
+do slot escolhido. Durante a partida, só esse slot recebe checkpoints. O
+tempo mostrado no livro acompanha a duração gravada na jornada. O jogo grava novamente em pontos estáveis, como
 a chegada à casa, o despertar, a conclusão de interações da investigação e
 a resolução da fase. Retomar usa o marcador seguro do mapa, em vez da
 posição exata onde a protagonista estava. O relógio visual da investigação

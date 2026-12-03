@@ -14,6 +14,7 @@ var scene_transition: SceneTransition
 var stage_save: Stage01Save = Stage01Save.new()
 var checkpoints_enabled: bool = false
 
+var _play_seconds: float = 0.0
 var _checkpoint_pending: bool = false
 var _last_checkpoint: Dictionary = {}
 
@@ -44,6 +45,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not get_tree().paused and not scene_transition.is_transitioning:
 		stage01.advance_investigation_time(delta)
+		var current: Node = get_tree().current_scene
+		if checkpoints_enabled and stage01.active and current != null \
+				and current.scene_file_path != "res://ui/main_menu.tscn":
+			_play_seconds += delta
 		if _checkpoint_pending and checkpoints_enabled:
 			_save_when_stable()
 
@@ -62,6 +67,7 @@ func get_entity_outcomes() -> Dictionary[StringName, WorldStateLogic.Outcome]:
 
 func reset(preserve_morality: bool = false) -> void:
 	checkpoints_enabled = false
+	_play_seconds = 0.0
 	_checkpoint_pending = false
 	_last_checkpoint.clear()
 	if not preserve_morality:
@@ -81,6 +87,7 @@ func restore_saved_game(data: Dictionary) -> bool:
 	if not Stage01Save.is_valid(data):
 		return false
 	reset(true)
+	_play_seconds = float(data.get("play_seconds", 0))
 	stage01.restore_checkpoint(data["story"])
 	for id: String in data["inventory"]:
 		inventory.add_item(Stage01Save.ITEMS[StringName(id)], int(data["inventory"][id]))
@@ -144,6 +151,7 @@ func _write_checkpoint(path: String, notify_failure: bool = true) -> Error:
 	for id: StringName in _collected_pickups:
 		pickups.append(String(id))
 	var data: Dictionary = Stage01Save.make_checkpoint(stage01, inventory, pickups, path)
+	data["play_seconds"] = int(_play_seconds)
 	_checkpoint_pending = false
 	if data == _last_checkpoint:
 		return OK
@@ -156,6 +164,21 @@ func _write_checkpoint(path: String, notify_failure: bool = true) -> Error:
 		if is_instance_valid(hud) and hud.mode == GameplayHUD.ModalMode.NONE:
 			hud.show_notice("Não foi possível salvar o progresso. O último checkpoint foi preservado.")
 	return error
+
+
+## Atualiza a duração sem substituir o último ponto seguro de retomada.
+func flush_play_time() -> void:
+	if not checkpoints_enabled or not stage01.active:
+		return
+	var checkpoint: Dictionary = stage_save.read_checkpoint()
+	if not checkpoint.is_empty() and int(_play_seconds) > int(checkpoint.get("play_seconds", 0)):
+		checkpoint["play_seconds"] = int(_play_seconds)
+		stage_save.write_checkpoint(checkpoint)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		flush_play_time()
 
 
 func is_pickup_collected(pickup_id: StringName) -> bool:

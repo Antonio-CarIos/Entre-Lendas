@@ -2,8 +2,10 @@ class_name Stage01Save
 extends RefCounted
 ## O disco guarda dados JSON; caminhos e Resources vêm do catálogo do jogo.
 
+const SLOT_COUNT: int = 3
 const VERSION: int = 1
 const DIRECTORY: String = "res://stages/stage_01_saci/"
+const INTRO: String = DIRECTORY + "scene_01_book_intro.tscn"
 const CITY: String = DIRECTORY + "santa_teresa_map.tscn"
 const HOUSE: String = DIRECTORY + "house_interior.tscn"
 const BEDROOM: String = DIRECTORY + "house_bedroom.tscn"
@@ -22,6 +24,7 @@ const ITEMS: Dictionary[StringName, ItemData] = {
 	&"pagina_livro": preload("res://core/inventory/items/stage_01/pagina_livro.tres")
 }
 
+var active_slot: int = 1
 var file_path: String = "user://stage_01_checkpoint.json"
 
 
@@ -54,8 +57,14 @@ static func make_checkpoint(state: Stage01State, inventory: InventorySystem,
 		"inventory": items, "pickups": pickups}
 
 
-func read_checkpoint() -> Dictionary:
-	var file: FileAccess = FileAccess.open(file_path, FileAccess.READ)
+func path_for_slot(slot: int) -> String:
+	assert(slot >= 1 and slot <= SLOT_COUNT)
+	# O checkpoint anterior já ocupa o primeiro slot, sem migração destrutiva.
+	return file_path if slot == 1 else "%s_slot_%d.json" % [file_path.get_basename(), slot]
+
+
+func read_checkpoint(slot: int = 0) -> Dictionary:
+	var file: FileAccess = FileAccess.open(path_for_slot(active_slot if slot == 0 else slot), FileAccess.READ)
 	if file == null or file.get_length() > 524288:
 		return {}
 	var parser: JSON = JSON.new()
@@ -67,10 +76,11 @@ func read_checkpoint() -> Dictionary:
 	return decoded
 
 
-func write_checkpoint(data: Dictionary) -> Error:
+func write_checkpoint(data: Dictionary, slot: int = 0) -> Error:
 	if not is_valid(data):
 		return ERR_INVALID_DATA
-	var temporary: String = file_path + ".tmp"
+	var path: String = path_for_slot(active_slot if slot == 0 else slot)
+	var temporary: String = path + ".tmp"
 	var file: FileAccess = FileAccess.open(temporary, FileAccess.WRITE)
 	if file == null:
 		return FileAccess.get_open_error()
@@ -79,14 +89,15 @@ func write_checkpoint(data: Dictionary) -> Error:
 	var result: Error = file.get_error()
 	file.close()
 	if result == OK:
-		result = DirAccess.rename_absolute(temporary, file_path)
+		result = DirAccess.rename_absolute(temporary, path)
 	if result != OK:
 		DirAccess.remove_absolute(temporary)
 	return result
 
 
-func clear() -> Error:
-	return DirAccess.remove_absolute(file_path) if FileAccess.file_exists(file_path) else OK
+func clear(slot: int = 0) -> Error:
+	var path: String = path_for_slot(active_slot if slot == 0 else slot)
+	return DirAccess.remove_absolute(path) if FileAccess.file_exists(path) else OK
 
 
 static func is_valid(data: Dictionary) -> bool:
@@ -102,7 +113,12 @@ static func is_valid(data: Dictionary) -> bool:
 	var safe_state: Stage01State = Stage01State.new()
 	if not safe_state.restore_checkpoint(story):
 		return false
-	if path == EPILOGUE:
+	if not Stage01State.is_checkpoint_integer(data.get("play_seconds", 0), 0, 2147483647):
+		return false
+	if path == INTRO:
+		if safe_state.phase != &"book_intro" or spawn != "":
+			return false
+	elif path == EPILOGUE:
 		if safe_state.phase not in [&"epilogue_capture", &"epilogue_friendship", &"completed"] or spawn != "":
 			return false
 	else:

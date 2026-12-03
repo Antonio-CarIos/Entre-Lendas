@@ -174,6 +174,7 @@ func _activate() -> void:
 		&"credits": _open_page(&"credits")
 		&"back": _open_page(&"ending")
 		&"menu":
+			WorldState.flush_play_time()
 			if not WorldState.scene_transition.open_scene(self,MENU):
 				_hint.text = "Não foi possível abrir o menu. Tente novamente."
 		&"new_game":

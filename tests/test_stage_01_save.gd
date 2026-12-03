@@ -7,15 +7,19 @@ const PREFS: String = "user://test_stage_01_save_preferences.cfg"
 var _previous: Node
 var _path: String
 var _fade: float
+var _active_slot: int
 
 
 func before_each() -> void:
 	_previous = get_tree().current_scene
 	_path = WorldState.stage_save.file_path
 	_fade = WorldState.scene_transition.fade_duration
+	_active_slot = WorldState.stage_save.active_slot
+	WorldState.stage_save.active_slot = 1
 	WorldState.stage_save.file_path = CHECKPOINT
 	WorldState.scene_transition.fade_duration = 0.05
-	WorldState.stage_save.clear()
+	for slot: int in range(1, 4):
+		WorldState.stage_save.clear(slot)
 	WorldState.reset()
 
 
@@ -29,8 +33,10 @@ func after_each() -> void:
 	if is_instance_valid(current) and current != _previous:
 		current.queue_free()
 	WorldState.reset()
-	WorldState.stage_save.clear()
+	for slot: int in range(1, 4):
+		WorldState.stage_save.clear(slot)
 	WorldState.stage_save.file_path = _path
+	WorldState.stage_save.active_slot = _active_slot
 	WorldState.scene_transition.fade_duration = _fade
 	await wait_process_frames(2)
 
@@ -130,6 +136,9 @@ func test_keyboard_continue_and_new_game_confirmation_reset_flags() -> void:
 	assert_eq(menu.page, MainMenu.Page.NEW_GAME_CONFIRM)
 	await _tap(KEY_ESCAPE)
 	await _tap(KEY_E)
+	await wait_until(func() -> bool: return not menu._book_busy, 1.0)
+	assert_eq(menu.page, MainMenu.Page.SLOTS)
+	await _tap(KEY_E)
 	await _wait_transition()
 	var city: HouseLevel = get_tree().current_scene as HouseLevel
 	assert_not_null(city)
@@ -152,6 +161,70 @@ func test_keyboard_continue_and_new_game_confirmation_reset_flags() -> void:
 	assert_true(WorldState.inventory.get_items().is_empty())
 	assert_true(WorldState.stage01.get_seen_events().is_empty())
 	assert_false(FileAccess.file_exists(CHECKPOINT))
+
+
+func test_three_slots_choose_resume_and_replace_only_selected_journey() -> void:
+	_reach(&"scene_2_sunset")
+	WorldState.stage01.record_event(&"intro_city")
+	for slot: int in range(1, 4):
+		assert_eq(WorldState.stage_save.write_checkpoint(_snapshot(Stage01Save.CITY,
+			["pickup_%d" % slot]), slot), OK)
+
+	var menu: MainMenu = _mount_menu()
+	await _tap(KEY_E)
+	await wait_until(func() -> bool: return not menu._book_busy, 1.0)
+	await _tap(KEY_DOWN)
+	await _tap(KEY_DOWN)
+	await _tap(KEY_ENTER)
+	await _wait_transition()
+	assert_eq(WorldState.stage_save.active_slot, 3)
+	assert_true(WorldState.is_pickup_collected(&"pickup_3"))
+	assert_false(WorldState.is_pickup_collected(&"pickup_1"))
+	await _tap(KEY_ESCAPE)
+	await _tap(KEY_UP)
+	await _tap(KEY_ENTER)
+	await _tap(KEY_DOWN)
+	await _tap(KEY_ENTER)
+	await _wait_transition()
+
+	menu = get_tree().current_scene as MainMenu
+	await _tap(KEY_DOWN)
+	await _tap(KEY_ENTER)
+	await wait_until(func() -> bool: return not menu._book_busy, 1.0)
+	await _tap(KEY_DOWN)
+	await _tap(KEY_ENTER)
+	assert_true(menu._art.confirm_replace)
+	await _tap(KEY_ENTER)
+	assert_false(menu._art.confirm_replace)
+	assert_eq(WorldState.stage_save.read_checkpoint(2).get("pickups"), ["pickup_2"])
+	await _tap(KEY_ENTER)
+	await _tap(KEY_RIGHT)
+	await _tap(KEY_ENTER)
+	await _wait_transition()
+	assert_eq(WorldState.stage_save.active_slot, 2)
+	assert_eq(WorldState.stage_save.read_checkpoint(2).get("scene"), Stage01Save.INTRO)
+	assert_eq(WorldState.stage_save.read_checkpoint(1).get("pickups"), ["pickup_1"])
+	assert_eq(WorldState.stage_save.read_checkpoint(3).get("pickups"), ["pickup_3"])
+
+
+func test_continue_finds_slot_two_without_slot_one_and_reopens_intro() -> void:
+	WorldState.start_new_game()
+	assert_eq(WorldState.stage_save.write_checkpoint(_snapshot(Stage01Save.INTRO), 2), OK)
+	var menu: MainMenu = _mount_menu()
+	await _tap(KEY_ENTER)
+	await wait_until(func() -> bool: return not menu._book_busy, 1.0)
+	assert_eq(menu.page, MainMenu.Page.SLOTS)
+	assert_eq(menu._art.selected_slot, 2)
+	await _tap(KEY_UP)
+	await _tap(KEY_ENTER)
+	assert_false(WorldState.scene_transition.is_transitioning)
+	assert_string_contains(menu._art.message, "não tem uma jornada")
+	await _tap(KEY_DOWN)
+	await _tap(KEY_ENTER)
+	await _wait_transition()
+	assert_eq(get_tree().current_scene.scene_file_path, Stage01Save.INTRO)
+	assert_eq(WorldState.stage_save.active_slot, 2)
+	assert_true(WorldState.stage_save.read_checkpoint(1).is_empty())
 
 
 func test_pause_follows_inventory_and_dialogue_and_shares_options() -> void:
